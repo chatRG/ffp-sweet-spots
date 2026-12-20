@@ -1,0 +1,1591 @@
+# FFP sweet spots — award prices across loyalty programmes
+# Aeroplan rows as of 2026-12-18: https://captaintorch.in/guide/airlines/aeroplan (award data: Miles2Go)
+# Maharaja Club rows pulled 2026-12-19: https://captaintorch.in/guide/airlines/maharaja-club (600-route chart; data: Miles2Go Maharaja Points Matrix)
+# KrisFlyer rows pulled 2026-12-19: https://captaintorch.in/guide/airlines/krisflyer (priced route by route from India; data: Miles2Go)
+# Flying Club rows pulled 2026-12-19: https://x.com/PointsPro/status/2090074223255728516 (Ashwin @PointsPro thread, 2026-08-19; routes/prices from screenshots + text)
+# Flying Club intra-Europe rows pulled 2026-12-19: https://x.com/PointsPro/status/2095143958297133065 (Ashwin @PointsPro, 2026-09-02; Air France/KLM booked with Virgin Points; screenshot)
+# Miles & More rows pulled 2026-12-19: https://x.com/cards_wizard/status/2129449262551580968 (Harshit Bohra @cards_wizard, 2026-12-06; 8 infographic images + thread text; live miles-and-more.com searches, Jan-Apr 2027 dates)
+# one row per route+cabin · points = programme points per person, one way · taxes_inr = taxes in rupees per person, one way (blank = source lists no amount)
+# from_iata/to_iata = airport codes · via = nonstop, connection city, or blank when the source does not say · cabin = economy | premium economy | business | first (first = Singapore Airlines Suites)
+# space = how often an award seat was open across a year of searches: Wide (most days) > Regular (most weeks) > Some (a handful of dates a month) > Thin (few dates a year); blank = no data
+# Aeroplan: no fuel surcharges; CAD 39 partner booking fee per ticket; one stopover per direction costs +5,000 points; economy is worth points on long flights, pay cash under 4 hours
+# Maharaja Club: Air India's own programme; chart quotes points only - no taxes or seat-availability data published. Cheapest awards are short domestic hops (1,500-2,500 economy); use it when Aeroplan cannot show enough seats
+# KrisFlyer: no fuel surcharge on Singapore Airlines awards - partners pass theirs on (same 91,000 to Tokyo: ANA ~₹31,000 taxes vs Air India ~₹2,500); Spontaneous Escapes takes 30% off SQ Saver awards, released 14-15th each month for travel the next month; "widely open"/"open almost daily" stored as Wide, "mostly waitlist" left blank and noted
+# Flying Club = Virgin Atlantic's programme (Virgin Points); no space ratings in the thread (blank); screenshots quote cash in £/€ on the UK site - only the thread's rupee figures are in taxes_inr (London from ₹9,000, Iceland ₹4,000), other screenshot taxes sit verbatim in note and are not converted; London return is the same miles but UK APD makes taxes much higher; infant awards from 1,000 Virgin Points; also books SkyTeam partners Air France and KLM intra-Europe - baggage included, taxes can be high, check the cash fare
+# Miles & More: notes keep the thread's verdicts (sweetest/sweet/decent/bitter); no space ratings (blank); rupee taxes on India-origin rows are in taxes_inr, foreign-origin cash (JPY/IDR/MUR/PLN/EUR/CHF/TRY/USD) sits verbatim in note and is not converted; Air India domestic connections add no miles - any Indian start prices the same as Delhi/Mumbai; European Economy Light fares are backpack only and a checked bag raises the miles; Lufthansa/Swiss own-metal pricing is dynamic
+program	airline	from	from_iata	to	to_iata	via	cabin	points	taxes_inr	space	note
+Aeroplan	Air India	Delhi	DEL	Frankfurt	FRA	nonstop	business	40000	4800	Some	3,807 mi - inside the 40,000 band; same seat is 68,000 on KrisFlyer
+Aeroplan	Air India	Delhi	DEL	Amsterdam	AMS	nonstop	business	40000	4800	Wide	
+Aeroplan	Air India	Delhi	DEL	Milan	MXP	nonstop	business	40000	4800	Regular	
+Aeroplan	Air India	Delhi	DEL	Rome	FCO	nonstop	business	40000	4800	Regular	
+Aeroplan	Air India, Swiss	Delhi	DEL	Zurich	ZRH	nonstop	business	40000	4800	Some	
+Aeroplan	Air India	Delhi	DEL	Paris	CDG	nonstop	business	70000	4700	Regular	
+Aeroplan	Air India	Delhi	DEL	London	LHR	nonstop	business	70000	4800	Regular	
+Aeroplan	Air India	Mumbai	BOM	Frankfurt	FRA	nonstop	business	70000	4700	Some	4,086 mi - crosses the 4,000-mile line into the 70,000 band
+Aeroplan	Air India	Mumbai	BOM	London	LHR	nonstop	business	70000	4700	Some	
+Aeroplan	Air India	Bengaluru	BLR	London	LHR	nonstop	business	70000	5000	Regular	
+Aeroplan	Air India, Flydubai	Delhi	DEL	Dubai	DXB	nonstop	business	22500	4900	Regular	
+Aeroplan	Air India, Flydubai	Mumbai	BOM	Dubai	DXB	nonstop	business	22500	4700	Regular	
+Aeroplan	Air India	Delhi	DEL	Doha	DOH	nonstop	business	22500	4900	Wide	
+Aeroplan	Air India	Delhi	DEL	Maldives	MLE	nonstop	business	22500	4700	Some	
+Aeroplan	Air India	Delhi	DEL	Colombo	CMB	nonstop	business	22500	4700	Regular	
+Aeroplan	Air India	Mumbai	BOM	Colombo	CMB	nonstop	business	12500	4700	Regular	
+Aeroplan	Air India	Delhi	DEL	Kathmandu	KTM	nonstop	business	12500	4700	Wide	
+Aeroplan	Air India, Thai	Delhi	DEL	Bangkok	BKK	nonstop	business	47500	4900	Regular	
+Aeroplan	Air India, Thai	Mumbai	BOM	Bangkok	BKK	nonstop	business	47500	4800	Regular	
+Aeroplan	Air India	Delhi	DEL	Hong Kong	HKG	nonstop	business	47500	4700	Wide	
+Aeroplan	Air India	Delhi	DEL	Kuala Lumpur	KUL	nonstop	business	47500	4700	Wide	
+Aeroplan	Air India	Delhi	DEL	Ho Chi Minh City	SGN	nonstop	business	47500	4800	Wide	
+Aeroplan	Air India	Delhi	DEL	Hanoi	HAN	nonstop	business	47500	4700	Regular	
+Aeroplan	Air India, Singapore Airlines	Mumbai	BOM	Singapore	SIN	nonstop	business	47500	4700	Regular	
+Aeroplan	Air India	Delhi	DEL	Manila	MNL	nonstop	business	75000	4800	Wide	
+Aeroplan	Air India, Singapore Airlines	Delhi	DEL	Singapore	SIN	nonstop	business	75000	4800	Regular	2,587 mi - 75,000 band; Mumbai-Singapore (2,439 mi) is 47,500 and KrisFlyer prices Delhi-Singapore at 45,000
+Aeroplan	Air India	Delhi	DEL	Tokyo Haneda	HND	nonstop	business	75000	4800	Regular	
+Aeroplan	Air India	Delhi	DEL	Seoul	ICN	nonstop	business	75000	4800	Wide	
+Aeroplan	Air India	Delhi	DEL	Shanghai	PVG	nonstop	business	75000	4800	Regular	
+Aeroplan	Air India	Delhi	DEL	New York JFK	JFK	nonstop	business	90000	8700	Some	
+Aeroplan	Air India	Mumbai	BOM	New York JFK	JFK	nonstop	business	90000	8500	Some	
+Aeroplan	Air India	Delhi	DEL	Newark	EWR	nonstop	business	90000	8700	Thin	
+Aeroplan	Air India	Mumbai	BOM	Newark	EWR	nonstop	business	90000	8500	Thin	
+Aeroplan	Air India	Delhi	DEL	San Francisco	SFO	nonstop	business	90000	8700	Regular	7,701 mi - inside the 90,000 band; connections from Mumbai/Bengaluru price 110,000
+Aeroplan	Air India	Delhi	DEL	Vancouver	YVR	nonstop	business	90000	4800	Regular	Canadian gateway - ₹4,800 taxes vs ₹8,700 to the US
+Aeroplan	Air India	Delhi	DEL	Sydney	SYD	nonstop	business	92500	8200	Wide	
+Aeroplan	Air India	Delhi	DEL	Melbourne	MEL	nonstop	business	92500	7100	Regular	
+Aeroplan	Air India, Air Mauritius	Mumbai	BOM	Mauritius	MRU	nonstop	business	40000	4600	Regular	
+Aeroplan	Air India	Delhi	DEL	Mumbai	BOM	nonstop	business	12500	3000	Wide	A350-1000 on some services (~₹2,500 taxes); Maharaja Club ~26,000 on the A350 (20,000 standard) if Aeroplan shows only one seat
+Aeroplan	Air India	Mumbai	BOM	Bengaluru	BLR	nonstop	business	12500	3100	Wide	
+Aeroplan	Air India	Delhi	DEL	Amsterdam	AMS	nonstop	economy	30000	4600	Wide	
+Aeroplan	Air India	Delhi	DEL	Frankfurt	FRA	nonstop	economy	30000	4600	Wide	
+Aeroplan	Air India	Delhi	DEL	Rome	FCO	nonstop	economy	30000	4600	Wide	
+Aeroplan	Air India	Delhi	DEL	Milan	MXP	nonstop	economy	30000	4600	Wide	
+Aeroplan	Air India, Swiss	Delhi	DEL	Zurich	ZRH	nonstop	economy	30000	4600	Some	
+Aeroplan	Air India, Thai	Delhi	DEL	Bangkok	BKK	nonstop	economy	25000	4500	Wide	
+Aeroplan	Air India	Delhi	DEL	Hong Kong	HKG	nonstop	economy	25000	4500	Wide	
+Aeroplan	Air India	Delhi	DEL	Kuala Lumpur	KUL	nonstop	economy	25000	4500	Wide	
+Aeroplan	Air India	Delhi	DEL	Ho Chi Minh City	SGN	nonstop	economy	25000	4500	Wide	
+Aeroplan	Air India, Singapore Airlines	Mumbai	BOM	Singapore	SIN	nonstop	economy	25000	4600	Regular	
+Aeroplan	Air India, Thai	Mumbai	BOM	Bangkok	BKK	nonstop	economy	25000	4600	Regular	
+Aeroplan	Air India	Delhi	DEL	Dubai	DXB	nonstop	economy	15000	4600	Wide	
+Aeroplan	Air India	Delhi	DEL	Doha	DOH	nonstop	economy	15000	4600	Wide	
+Aeroplan	Air India	Delhi	DEL	Maldives	MLE	nonstop	economy	15000	4600	Wide	
+Aeroplan	Air India	Mumbai	BOM	Colombo	CMB	nonstop	economy	7500	4600	Wide	
+Aeroplan	Air India	Delhi	DEL	Kathmandu	KTM	nonstop	economy	7500	4600	Wide	
+Aeroplan	Air India	Delhi	DEL	Sydney	SYD	nonstop	economy	60000	7000	Wide	
+Aeroplan	Air India	Delhi	DEL	Melbourne	MEL	nonstop	economy	60000	7000	Wide	
+Maharaja Club	Air India	Abu Dhabi	AUH	Bengaluru	BLR		economy	12000			
+Maharaja Club	Air India	Abu Dhabi	AUH	Bengaluru	BLR		business	50000			
+Maharaja Club	Air India	Abu Dhabi	AUH	Delhi	DEL		economy	12000			
+Maharaja Club	Air India	Abu Dhabi	AUH	Delhi	DEL		business	50000			
+Maharaja Club	Air India	Abu Dhabi	AUH	Goa	GOX		economy	12000			
+Maharaja Club	Air India	Abu Dhabi	AUH	Guwahati	GAU		economy	12000			
+Maharaja Club	Air India	Abu Dhabi	AUH	Hyderabad	HYD		economy	12000			
+Maharaja Club	Air India	Abu Dhabi	AUH	Hyderabad	HYD		business	50000			
+Maharaja Club	Air India	Abu Dhabi	AUH	Kannur	CNN		economy	12000			
+Maharaja Club	Air India	Abu Dhabi	AUH	Kannur	CNN		business	50000			
+Maharaja Club	Air India	Abu Dhabi	AUH	Kochi	COK		economy	12000			
+Maharaja Club	Air India	Abu Dhabi	AUH	Kochi	COK		business	50000			
+Maharaja Club	Air India	Abu Dhabi	AUH	Kozhikode	CCJ		economy	12000			
+Maharaja Club	Air India	Abu Dhabi	AUH	Kozhikode	CCJ		business	50000			
+Maharaja Club	Air India	Abu Dhabi	AUH	Mumbai	BOM		economy	12000			
+Maharaja Club	Air India	Abu Dhabi	AUH	Mumbai	BOM		business	50000			
+Maharaja Club	Air India	Abu Dhabi	AUH	Navi Mumbai	NMI		economy	12000			
+Maharaja Club	Air India	Abu Dhabi	AUH	Pune	PNQ		economy	12000			
+Maharaja Club	Air India	Abu Dhabi	AUH	Pune	PNQ		business	50000			
+Maharaja Club	Air India	Abu Dhabi	AUH	Thiruvananthapuram	TRV		economy	12000			
+Maharaja Club	Air India	Abu Dhabi	AUH	Thiruvananthapuram	TRV		business	50000			
+Maharaja Club	Air India	Abu Dhabi	AUH	Amritsar	ATQ		economy	12000			
+Maharaja Club	Air India	Agartala	IXA	Kolkata	CCU		economy	4500			
+Maharaja Club	Air India	Agartala	IXA	Kolkata	CCU		business	10000			
+Maharaja Club	Air India	Ahmedabad	AMD	Mumbai	BOM		economy	4000			
+Maharaja Club	Air India	Ahmedabad	AMD	Mumbai	BOM		premium economy	10000			
+Maharaja Club	Air India	Ahmedabad	AMD	Mumbai	BOM		business	12000			
+Maharaja Club	Air India	Ahmedabad	AMD	Delhi	DEL		economy	3500			
+Maharaja Club	Air India	Ahmedabad	AMD	Delhi	DEL		premium economy	10000			
+Maharaja Club	Air India	Ahmedabad	AMD	Delhi	DEL		business	17000			
+Maharaja Club	Air India	Ahmedabad	AMD	London	LGW		economy	35000			
+Maharaja Club	Air India	Ahmedabad	AMD	London	LGW		premium economy	85000			
+Maharaja Club	Air India	Ahmedabad	AMD	London	LGW		business	100000			
+Maharaja Club	Air India	Ahmedabad	AMD	Bengaluru	BLR		economy	4500			
+Maharaja Club	Air India	Ahmedabad	AMD	Bengaluru	BLR		business	20000			
+Maharaja Club	Air India	Al Ain	AAN	Kozhikode	CCJ		economy	12000			
+Maharaja Club	Air India	Al Ain	AAN	Kozhikode	CCJ		business	50000			
+Maharaja Club	Air India	Amritsar	ATQ	Birmingham	BHX		economy	35000			
+Maharaja Club	Air India	Amritsar	ATQ	Birmingham	BHX		premium economy	85000			
+Maharaja Club	Air India	Amritsar	ATQ	Birmingham	BHX		business	100000			
+Maharaja Club	Air India	Amritsar	ATQ	Mumbai	BOM		economy	5500			
+Maharaja Club	Air India	Amritsar	ATQ	Mumbai	BOM		premium economy	12000			
+Maharaja Club	Air India	Amritsar	ATQ	Mumbai	BOM		business	21000			
+Maharaja Club	Air India	Amritsar	ATQ	Delhi	DEL		economy	3000			
+Maharaja Club	Air India	Amritsar	ATQ	Delhi	DEL		premium economy	10000			
+Maharaja Club	Air India	Amritsar	ATQ	Delhi	DEL		business	12000			
+Maharaja Club	Air India	Amritsar	ATQ	London	LGW		economy	35000			
+Maharaja Club	Air India	Amritsar	ATQ	London	LGW		premium economy	85000			
+Maharaja Club	Air India	Amritsar	ATQ	London	LGW		business	100000			
+Maharaja Club	Air India	Amritsar	ATQ	Abu Dhabi	AUH		economy	12000			
+Maharaja Club	Air India	Amritsar	ATQ	Dubai	DXB		economy	12000			
+Maharaja Club	Air India	Amritsar	ATQ	Dubai	DXB		business	50000			
+Maharaja Club	Air India	Amritsar	ATQ	Sharjah	SHJ		economy	12000			
+Maharaja Club	Air India	Amritsar	ATQ	Sharjah	SHJ		business	50000			
+Maharaja Club	Air India	Amsterdam	AMS	Delhi	DEL		economy	35000			
+Maharaja Club	Air India	Amsterdam	AMS	Delhi	DEL		premium economy	85000			
+Maharaja Club	Air India	Amsterdam	AMS	Delhi	DEL		business	100000			
+Maharaja Club	Air India	Aurangabad	IXU	Delhi	DEL		economy	4500			
+Maharaja Club	Air India	Aurangabad	IXU	Delhi	DEL		premium economy	10000			
+Maharaja Club	Air India	Aurangabad	IXU	Delhi	DEL		business	20000			
+Maharaja Club	Air India	Ayodhya Dham	AYJ	Delhi	DEL		economy	3000			
+Maharaja Club	Air India	Ayodhya Dham	AYJ	Delhi	DEL		business	13000			
+Maharaja Club	Air India	Bagdogra	IXB	Bengaluru	BLR		economy	8000			
+Maharaja Club	Air India	Bagdogra	IXB	Bengaluru	BLR		business	24000			
+Maharaja Club	Air India	Bagdogra	IXB	Delhi	DEL		economy	5500			
+Maharaja Club	Air India	Bagdogra	IXB	Delhi	DEL		business	17000			
+Maharaja Club	Air India	Bagdogra	IXB	Dibrugarh	DIB		economy	4000			
+Maharaja Club	Air India	Bagdogra	IXB	Dibrugarh	DIB		business	9000			
+Maharaja Club	Air India	Bagdogra	IXB	Hyderabad	HYD		economy	7000			
+Maharaja Club	Air India	Bagdogra	IXB	Hyderabad	HYD		business	20000			
+Maharaja Club	Air India	Bagdogra	IXB	Kolkata	CCU		economy	3500			
+Maharaja Club	Air India	Bagdogra	IXB	Kolkata	CCU		business	10000			
+Maharaja Club	Air India	Bahrain	BAH	Kannur	CNN		economy	12000			
+Maharaja Club	Air India	Bahrain	BAH	Kannur	CNN		business	50000			
+Maharaja Club	Air India	Bahrain	BAH	Kochi	COK		economy	12000			
+Maharaja Club	Air India	Bahrain	BAH	Kochi	COK		business	50000			
+Maharaja Club	Air India	Bahrain	BAH	Kozhikode	CCJ		economy	12000			
+Maharaja Club	Air India	Bahrain	BAH	Kozhikode	CCJ		business	50000			
+Maharaja Club	Air India	Bahrain	BAH	Mangalore	IXE		economy	12000			
+Maharaja Club	Air India	Bahrain	BAH	Mangalore	IXE		business	50000			
+Maharaja Club	Air India	Bahrain	BAH	Thiruvananthapuram	TRV		economy	12000			
+Maharaja Club	Air India	Bangkok	BKK	Mumbai	BOM		economy	12000			
+Maharaja Club	Air India	Bangkok	BKK	Mumbai	BOM		premium economy	45000			
+Maharaja Club	Air India	Bangkok	BKK	Mumbai	BOM		business	50000			
+Maharaja Club	Air India	Bangkok	BKK	Delhi	DEL		economy	12000			
+Maharaja Club	Air India	Bangkok	BKK	Delhi	DEL		premium economy	45000			
+Maharaja Club	Air India	Bangkok	BKK	Delhi	DEL		business	50000			
+Maharaja Club	Air India	Bangkok	BKK	Bengaluru	BLR		economy	12000			
+Maharaja Club	Air India	Bangkok	BKK	Bengaluru	BLR		business	50000			
+Maharaja Club	Air India	Bangkok	BKK	Kochi	COK		economy	12000			
+Maharaja Club	Air India	Bangkok	BKK	Pune	PNQ		economy	12000			
+Maharaja Club	Air India	Bangkok	BKK	Pune	PNQ		business	50000			
+Maharaja Club	Air India	Bangkok	BKK	Varanasi	VNS		economy	12000			
+Maharaja Club	Air India	Bangkok	BKK	Varanasi	VNS		business	50000			
+Maharaja Club	Air India	Bangkok	BKK	Visakhapatnam	VTZ		economy	12000			
+Maharaja Club	Air India	Bengaluru	BLR	Mumbai	BOM		economy	4000			
+Maharaja Club	Air India	Bengaluru	BLR	Mumbai	BOM		premium economy	12000			
+Maharaja Club	Air India	Bengaluru	BLR	Mumbai	BOM		business	19000			
+Maharaja Club	Air India	Bengaluru	BLR	Delhi	DEL		economy	7000			
+Maharaja Club	Air India	Bengaluru	BLR	Delhi	DEL		premium economy	14000			
+Maharaja Club	Air India	Bengaluru	BLR	Delhi	DEL		business	25000			
+Maharaja Club	Air India	Bengaluru	BLR	Goa	GOI		economy	2500			
+Maharaja Club	Air India	Bengaluru	BLR	Goa	GOI		business	9000			cheap domestic business - 9,000
+Maharaja Club	Air India	Bengaluru	BLR	London	LHR		economy	35000			
+Maharaja Club	Air India	Bengaluru	BLR	London	LHR		premium economy	85000			
+Maharaja Club	Air India	Bengaluru	BLR	London	LHR		business	100000			
+Maharaja Club	Air India	Bengaluru	BLR	Bagdogra	IXB		economy	8000			
+Maharaja Club	Air India	Bengaluru	BLR	Bagdogra	IXB		business	24000			
+Maharaja Club	Air India	Bengaluru	BLR	Chandigarh	IXC		economy	6000			
+Maharaja Club	Air India	Bengaluru	BLR	Chandigarh	IXC		business	24000			
+Maharaja Club	Air India	Bengaluru	BLR	Chennai	MAA		economy	1500			cheapest Maharaja award - 1,500
+Maharaja Club	Air India	Bengaluru	BLR	Chennai	MAA		business	14000			
+Maharaja Club	Air India	Bengaluru	BLR	Coimbatore	CJB		economy	7000			
+Maharaja Club	Air India	Bengaluru	BLR	Dammam	DMM		economy	12000			
+Maharaja Club	Air India	Bengaluru	BLR	Dammam	DMM		business	50000			
+Maharaja Club	Air India	Bengaluru	BLR	Dehra Dun	DED		economy	8000			
+Maharaja Club	Air India	Bengaluru	BLR	Dehra Dun	DED		business	26000			
+Maharaja Club	Air India	Bengaluru	BLR	Doha	DOH		economy	12000			
+Maharaja Club	Air India	Bengaluru	BLR	Doha	DOH		business	50000			
+Maharaja Club	Air India	Bengaluru	BLR	Dubai	DXB		economy	12000			
+Maharaja Club	Air India	Bengaluru	BLR	Dubai	DXB		business	50000			
+Maharaja Club	Air India	Bengaluru	BLR	Goa	GOX		economy	2500			
+Maharaja Club	Air India	Bengaluru	BLR	Goa	GOX		business	13000			
+Maharaja Club	Air India	Bengaluru	BLR	Guwahati	GAU		economy	10000			
+Maharaja Club	Air India	Bengaluru	BLR	Guwahati	GAU		business	24000			
+Maharaja Club	Air India	Bengaluru	BLR	Gwalior	GWL		economy	6000			
+Maharaja Club	Air India	Bengaluru	BLR	Gwalior	GWL		business	20000			
+Maharaja Club	Air India	Bengaluru	BLR	Hyderabad	HYD		economy	3500			
+Maharaja Club	Air India	Bengaluru	BLR	Hyderabad	HYD		business	13000			
+Maharaja Club	Air India	Bengaluru	BLR	Indore	IDR		economy	7000			
+Maharaja Club	Air India	Bengaluru	BLR	Indore	IDR		business	17000			
+Maharaja Club	Air India	Bengaluru	BLR	Jaipur	JAI		economy	7000			
+Maharaja Club	Air India	Bengaluru	BLR	Jaipur	JAI		business	21000			
+Maharaja Club	Air India	Bengaluru	BLR	Jeddah	JED		economy	12000			
+Maharaja Club	Air India	Bengaluru	BLR	Jeddah	JED		business	50000			
+Maharaja Club	Air India	Bengaluru	BLR	Jodhpur	JDH		economy	7500			
+Maharaja Club	Air India	Bengaluru	BLR	Jodhpur	JDH		business	20000			
+Maharaja Club	Air India	Bengaluru	BLR	Kannur	CNN		economy	3500			
+Maharaja Club	Air India	Bengaluru	BLR	Kannur	CNN		business	10000			
+Maharaja Club	Air India	Bengaluru	BLR	Kathmandu	KTM		economy	12000			
+Maharaja Club	Air India	Bengaluru	BLR	Kathmandu	KTM		business	50000			
+Maharaja Club	Air India	Bengaluru	BLR	Kochi	COK		economy	4000			
+Maharaja Club	Air India	Bengaluru	BLR	Kochi	COK		business	9000			
+Maharaja Club	Air India	Bengaluru	BLR	Kolkata	CCU		economy	5000			
+Maharaja Club	Air India	Bengaluru	BLR	Kolkata	CCU		business	25000			
+Maharaja Club	Air India	Bengaluru	BLR	Kozhikode	CCJ		economy	2000			short domestic hop - 2,000
+Maharaja Club	Air India	Bengaluru	BLR	Kozhikode	CCJ		business	8000			cheap domestic business - 8,000
+Maharaja Club	Air India	Bengaluru	BLR	Kuwait	KWI		economy	12000			
+Maharaja Club	Air India	Bengaluru	BLR	Kuwait	KWI		business	50000			
+Maharaja Club	Air India	Bengaluru	BLR	Lucknow	LKO		economy	6500			
+Maharaja Club	Air India	Bengaluru	BLR	Lucknow	LKO		business	20000			
+Maharaja Club	Air India	Bengaluru	BLR	Madurai	IXM		economy	6500			
+Maharaja Club	Air India	Bengaluru	BLR	Mangalore	IXE		economy	2500			
+Maharaja Club	Air India	Bengaluru	BLR	Mangalore	IXE		business	10000			
+Maharaja Club	Air India	Bengaluru	BLR	Nagpur	NAG		economy	5000			
+Maharaja Club	Air India	Bengaluru	BLR	Nagpur	NAG		business	14000			
+Maharaja Club	Air India	Bengaluru	BLR	Navi Mumbai	NMI		economy	5500			
+Maharaja Club	Air India	Bengaluru	BLR	Navi Mumbai	NMI		business	16000			
+Maharaja Club	Air India	Bengaluru	BLR	Patna	PAT		economy	8500			
+Maharaja Club	Air India	Bengaluru	BLR	Patna	PAT		business	20000			
+Maharaja Club	Air India	Bengaluru	BLR	Phuket	HKT		economy	12000			
+Maharaja Club	Air India	Bengaluru	BLR	Port Blair	IXZ		economy	7500			
+Maharaja Club	Air India	Bengaluru	BLR	Port Blair	IXZ		business	19000			
+Maharaja Club	Air India	Bengaluru	BLR	Pune	PNQ		economy	5500			
+Maharaja Club	Air India	Bengaluru	BLR	Pune	PNQ		business	14000			
+Maharaja Club	Air India	Bengaluru	BLR	Ranchi	IXR		economy	8000			
+Maharaja Club	Air India	Bengaluru	BLR	Ranchi	IXR		business	18000			
+Maharaja Club	Air India	Bengaluru	BLR	Riyadh	RUH		economy	12000			
+Maharaja Club	Air India	Bengaluru	BLR	Riyadh	RUH		business	50000			
+Maharaja Club	Air India	Bengaluru	BLR	Srinagar	SXR		economy	10500			
+Maharaja Club	Air India	Bengaluru	BLR	Srinagar	SXR		business	21000			
+Maharaja Club	Air India	Bengaluru	BLR	Surat	STV		economy	6000			
+Maharaja Club	Air India	Bengaluru	BLR	Surat	STV		business	18000			
+Maharaja Club	Air India	Bengaluru	BLR	Thiruvananthapuram	TRV		economy	4000			
+Maharaja Club	Air India	Bengaluru	BLR	Thiruvananthapuram	TRV		business	13000			
+Maharaja Club	Air India	Bengaluru	BLR	Tiruchirapalli	TRZ		economy	2500			
+Maharaja Club	Air India	Bengaluru	BLR	Tiruchirapalli	TRZ		business	10000			
+Maharaja Club	Air India	Bengaluru	BLR	Varanasi	VNS		economy	7500			
+Maharaja Club	Air India	Bengaluru	BLR	Varanasi	VNS		business	18000			
+Maharaja Club	Air India	Bengaluru	BLR	Vijayawada	VGA		economy	4000			
+Maharaja Club	Air India	Bengaluru	BLR	Vijayawada	VGA		business	14000			
+Maharaja Club	Air India	Bengaluru	BLR	Visakhapatnam	VTZ		economy	4500			
+Maharaja Club	Air India	Bengaluru	BLR	Visakhapatnam	VTZ		business	14000			
+Maharaja Club	Air India	Bengaluru	BLR	Abu Dhabi	AUH		economy	12000			
+Maharaja Club	Air India	Bengaluru	BLR	Abu Dhabi	AUH		business	50000			
+Maharaja Club	Air India	Bengaluru	BLR	Ahmedabad	AMD		economy	4500			
+Maharaja Club	Air India	Bengaluru	BLR	Ahmedabad	AMD		business	20000			
+Maharaja Club	Air India	Bengaluru	BLR	Bangkok	BKK		economy	12000			
+Maharaja Club	Air India	Bengaluru	BLR	Bangkok	BKK		business	50000			
+Maharaja Club	Air India	Bengaluru	BLR	Bhubaneswar	BBI		economy	5500			
+Maharaja Club	Air India	Bengaluru	BLR	Bhubaneswar	BBI		business	17000			
+Maharaja Club	Air India	Bhopal	BHO	Mumbai	BOM		economy	4500			
+Maharaja Club	Air India	Bhopal	BHO	Mumbai	BOM		premium economy	11000			
+Maharaja Club	Air India	Bhopal	BHO	Mumbai	BOM		business	16000			
+Maharaja Club	Air India	Bhopal	BHO	Delhi	DEL		economy	3000			
+Maharaja Club	Air India	Bhopal	BHO	Delhi	DEL		premium economy	10000			
+Maharaja Club	Air India	Bhopal	BHO	Delhi	DEL		business	16000			
+Maharaja Club	Air India	Bhopal	BHO	Navi Mumbai	NMI		economy	7000			
+Maharaja Club	Air India	Bhubaneswar	BBI	Mumbai	BOM		economy	8000			
+Maharaja Club	Air India	Bhubaneswar	BBI	Mumbai	BOM		business	18000			
+Maharaja Club	Air India	Bhubaneswar	BBI	Delhi	DEL		economy	6500			
+Maharaja Club	Air India	Bhubaneswar	BBI	Delhi	DEL		premium economy	13000			
+Maharaja Club	Air India	Bhubaneswar	BBI	Delhi	DEL		business	19000			
+Maharaja Club	Air India	Bhubaneswar	BBI	Bengaluru	BLR		economy	5500			
+Maharaja Club	Air India	Bhubaneswar	BBI	Bengaluru	BLR		business	17000			
+Maharaja Club	Air India	Bhubaneswar	BBI	Port Blair	IXZ		economy	8000			
+Maharaja Club	Air India	Bhubaneswar	BBI	Pune	PNQ		economy	8500			
+Maharaja Club	Air India	Bhubaneswar	BBI	Pune	PNQ		business	20000			
+Maharaja Club	Air India	Bhuj	BHJ	Mumbai	BOM		economy	5000			
+Maharaja Club	Air India	Bhuj	BHJ	Mumbai	BOM		premium economy	11000			
+Maharaja Club	Air India	Bhuj	BHJ	Mumbai	BOM		business	17000			
+Maharaja Club	Air India	Bhuj	BHJ	Delhi	DEL		economy	5500			
+Maharaja Club	Air India	Bhuj	BHJ	Delhi	DEL		premium economy	13000			
+Maharaja Club	Air India	Bhuj	BHJ	Delhi	DEL		business	20000			
+Maharaja Club	Air India	Birmingham	BHX	Delhi	DEL		economy	35000			
+Maharaja Club	Air India	Birmingham	BHX	Delhi	DEL		premium economy	85000			
+Maharaja Club	Air India	Birmingham	BHX	Delhi	DEL		business	100000			
+Maharaja Club	Air India	Birmingham	BHX	Amritsar	ATQ		economy	35000			
+Maharaja Club	Air India	Birmingham	BHX	Amritsar	ATQ		premium economy	85000			
+Maharaja Club	Air India	Birmingham	BHX	Amritsar	ATQ		business	100000			
+Maharaja Club	Air India	Chandigarh	IXC	Sharjah	SHJ		economy	12000			
+Maharaja Club	Air India	Chandigarh	IXC	Mumbai	BOM		economy	5500			
+Maharaja Club	Air India	Chandigarh	IXC	Mumbai	BOM		premium economy	12000			
+Maharaja Club	Air India	Chandigarh	IXC	Mumbai	BOM		business	19000			
+Maharaja Club	Air India	Chandigarh	IXC	Delhi	DEL		economy	3000			
+Maharaja Club	Air India	Chandigarh	IXC	Delhi	DEL		premium economy	10000			
+Maharaja Club	Air India	Chandigarh	IXC	Delhi	DEL		business	14000			
+Maharaja Club	Air India	Chandigarh	IXC	Bengaluru	BLR		economy	6000			
+Maharaja Club	Air India	Chandigarh	IXC	Bengaluru	BLR		business	24000			
+Maharaja Club	Air India	Chennai	MAA	Singapore	SIN		economy	12000			
+Maharaja Club	Air India	Chennai	MAA	Singapore	SIN		premium economy	45000			
+Maharaja Club	Air India	Chennai	MAA	Singapore	SIN		business	50000			
+Maharaja Club	Air India	Chennai	MAA	Pune	PNQ		economy	5500			
+Maharaja Club	Air India	Chennai	MAA	Pune	PNQ		business	17000			
+Maharaja Club	Air India	Chennai	MAA	Mumbai	BOM		economy	4500			
+Maharaja Club	Air India	Chennai	MAA	Mumbai	BOM		premium economy	13000			
+Maharaja Club	Air India	Chennai	MAA	Mumbai	BOM		business	19000			
+Maharaja Club	Air India	Chennai	MAA	Delhi	DEL		economy	6000			
+Maharaja Club	Air India	Chennai	MAA	Delhi	DEL		premium economy	15000			
+Maharaja Club	Air India	Chennai	MAA	Delhi	DEL		business	24000			
+Maharaja Club	Air India	Chennai	MAA	Bengaluru	BLR		economy	1500			
+Maharaja Club	Air India	Chennai	MAA	Bengaluru	BLR		business	14000			
+Maharaja Club	Air India	Chennai	MAA	Guwahati	GAU		economy	9000			
+Maharaja Club	Air India	Chennai	MAA	Guwahati	GAU		business	22000			
+Maharaja Club	Air India	Chennai	MAA	Kolkata	CCU		economy	6500			
+Maharaja Club	Air India	Chennai	MAA	Kolkata	CCU		business	20000			
+Maharaja Club	Air India	Chennai	MAA	Madurai	IXM		economy	4000			
+Maharaja Club	Air India	Chennai	MAA	Madurai	IXM		premium economy	11000			
+Maharaja Club	Air India	Chennai	MAA	Madurai	IXM		business	14000			
+Maharaja Club	Air India	Chicago	ORD	Delhi	DEL		economy	40000			
+Maharaja Club	Air India	Chicago	ORD	Delhi	DEL		premium economy	100000			
+Maharaja Club	Air India	Chicago	ORD	Delhi	DEL		business	130000			
+Maharaja Club	Air India	Coimbatore	CJB	Delhi	DEL		economy	7500			
+Maharaja Club	Air India	Coimbatore	CJB	Delhi	DEL		premium economy	14000			
+Maharaja Club	Air India	Coimbatore	CJB	Delhi	DEL		business	25000			
+Maharaja Club	Air India	Coimbatore	CJB	Mumbai	BOM		economy	4500			
+Maharaja Club	Air India	Coimbatore	CJB	Mumbai	BOM		premium economy	13000			
+Maharaja Club	Air India	Coimbatore	CJB	Mumbai	BOM		business	19000			
+Maharaja Club	Air India	Coimbatore	CJB	Bengaluru	BLR		economy	7000			
+Maharaja Club	Air India	Colombo	CMB	Delhi	DEL		economy	10000			
+Maharaja Club	Air India	Colombo	CMB	Delhi	DEL		premium economy	30000			
+Maharaja Club	Air India	Colombo	CMB	Delhi	DEL		business	40000			
+Maharaja Club	Air India	Colombo	CMB	Mumbai	BOM		economy	10000			
+Maharaja Club	Air India	Colombo	CMB	Mumbai	BOM		premium economy	30000			
+Maharaja Club	Air India	Colombo	CMB	Mumbai	BOM		business	40000			
+Maharaja Club	Air India	Copenhagen	CPH	Delhi	DEL		economy	35000			
+Maharaja Club	Air India	Copenhagen	CPH	Delhi	DEL		premium economy	85000			
+Maharaja Club	Air India	Copenhagen	CPH	Delhi	DEL		business	100000			
+Maharaja Club	Air India	Dammam	DMM	Thiruvananthapuram	TRV		economy	12000			
+Maharaja Club	Air India	Dammam	DMM	Thiruvananthapuram	TRV		business	50000			
+Maharaja Club	Air India	Dammam	DMM	Mumbai	BOM		economy	12000			
+Maharaja Club	Air India	Dammam	DMM	Mumbai	BOM		premium economy	40000			
+Maharaja Club	Air India	Dammam	DMM	Mumbai	BOM		business	50000			
+Maharaja Club	Air India	Dammam	DMM	Bengaluru	BLR		economy	12000			
+Maharaja Club	Air India	Dammam	DMM	Bengaluru	BLR		business	50000			
+Maharaja Club	Air India	Dammam	DMM	Delhi	DEL		economy	12000			
+Maharaja Club	Air India	Dammam	DMM	Delhi	DEL		business	50000			
+Maharaja Club	Air India	Dammam	DMM	Kozhikode	CCJ		economy	12000			
+Maharaja Club	Air India	Dammam	DMM	Kozhikode	CCJ		business	50000			
+Maharaja Club	Air India	Dehra Dun	DED	Delhi	DEL		economy	3500			
+Maharaja Club	Air India	Dehra Dun	DED	Delhi	DEL		premium economy	9000			
+Maharaja Club	Air India	Dehra Dun	DED	Delhi	DEL		business	12000			
+Maharaja Club	Air India	Dehra Dun	DED	Mumbai	BOM		economy	6000			
+Maharaja Club	Air India	Dehra Dun	DED	Mumbai	BOM		premium economy	15000			
+Maharaja Club	Air India	Dehra Dun	DED	Mumbai	BOM		business	27000			
+Maharaja Club	Air India	Dehra Dun	DED	Bengaluru	BLR		economy	8000			
+Maharaja Club	Air India	Dehra Dun	DED	Bengaluru	BLR		business	26000			
+Maharaja Club	Air India	Delhi	DEL	Doha	DOH		economy	12000			
+Maharaja Club	Air India	Delhi	DEL	Doha	DOH		premium economy	40000			
+Maharaja Club	Air India	Delhi	DEL	Doha	DOH		business	50000			
+Maharaja Club	Air India	Delhi	DEL	Denpasar Bali	DPS		economy	12000			
+Maharaja Club	Air India	Delhi	DEL	Denpasar Bali	DPS		premium economy	45000			
+Maharaja Club	Air India	Delhi	DEL	Denpasar Bali	DPS		business	50000			
+Maharaja Club	Air India	Delhi	DEL	Dubai	DXB		economy	12000			
+Maharaja Club	Air India	Delhi	DEL	Dubai	DXB		premium economy	40000			
+Maharaja Club	Air India	Delhi	DEL	Dubai	DXB		business	50000			
+Maharaja Club	Air India	Delhi	DEL	New York	EWR		economy	40000			
+Maharaja Club	Air India	Delhi	DEL	New York	EWR		premium economy	100000			
+Maharaja Club	Air India	Delhi	DEL	New York	EWR		business	130000			
+Maharaja Club	Air India	Delhi	DEL	Rome	FCO		economy	35000			
+Maharaja Club	Air India	Delhi	DEL	Rome	FCO		premium economy	85000			
+Maharaja Club	Air India	Delhi	DEL	Rome	FCO		business	100000			
+Maharaja Club	Air India	Delhi	DEL	Frankfurt	FRA		economy	35000			
+Maharaja Club	Air India	Delhi	DEL	Frankfurt	FRA		premium economy	85000			
+Maharaja Club	Air India	Delhi	DEL	Frankfurt	FRA		business	100000			
+Maharaja Club	Air India	Delhi	DEL	Guwahati	GAU		economy	6000			
+Maharaja Club	Air India	Delhi	DEL	Guwahati	GAU		premium economy	13000			
+Maharaja Club	Air India	Delhi	DEL	Guwahati	GAU		business	28000			
+Maharaja Club	Air India	Delhi	DEL	Goa	GOI		economy	5000			
+Maharaja Club	Air India	Delhi	DEL	Goa	GOI		premium economy	13000			
+Maharaja Club	Air India	Delhi	DEL	Goa	GOI		business	25000			
+Maharaja Club	Air India	Delhi	DEL	Hanoi	HAN		economy	30000			
+Maharaja Club	Air India	Delhi	DEL	Hanoi	HAN		premium economy	75000			
+Maharaja Club	Air India	Delhi	DEL	Hanoi	HAN		business	90000			90,000 vs 50,000 to Ho Chi Minh City - fly into SGN instead
+Maharaja Club	Air India	Delhi	DEL	Hong Kong	HKG		economy	30000			
+Maharaja Club	Air India	Delhi	DEL	Hong Kong	HKG		premium economy	75000			
+Maharaja Club	Air India	Delhi	DEL	Hong Kong	HKG		business	90000			
+Maharaja Club	Air India	Delhi	DEL	Phuket	HKT		economy	12000			
+Maharaja Club	Air India	Delhi	DEL	Phuket	HKT		premium economy	45000			
+Maharaja Club	Air India	Delhi	DEL	Phuket	HKT		business	50000			
+Maharaja Club	Air India	Delhi	DEL	Tokyo	HND		economy	30000			
+Maharaja Club	Air India	Delhi	DEL	Tokyo	HND		premium economy	75000			
+Maharaja Club	Air India	Delhi	DEL	Tokyo	HND		business	90000			
+Maharaja Club	Air India	Delhi	DEL	Hirasar Rajkot	HSR		economy	5000			
+Maharaja Club	Air India	Delhi	DEL	Hirasar Rajkot	HSR		premium economy	12000			
+Maharaja Club	Air India	Delhi	DEL	Hirasar Rajkot	HSR		business	20000			
+Maharaja Club	Air India	Delhi	DEL	Halwara(Ludhiana)	HWR		economy	3000			
+Maharaja Club	Air India	Delhi	DEL	Halwara(Ludhiana)	HWR		premium economy	10000			
+Maharaja Club	Air India	Delhi	DEL	Halwara(Ludhiana)	HWR		business	12000			
+Maharaja Club	Air India	Delhi	DEL	Hyderabad	HYD		economy	5000			
+Maharaja Club	Air India	Delhi	DEL	Hyderabad	HYD		premium economy	14000			
+Maharaja Club	Air India	Delhi	DEL	Hyderabad	HYD		business	20000			
+Maharaja Club	Air India	Delhi	DEL	Seoul	ICN		economy	30000			
+Maharaja Club	Air India	Delhi	DEL	Seoul	ICN		premium economy	75000			
+Maharaja Club	Air India	Delhi	DEL	Seoul	ICN		business	90000			
+Maharaja Club	Air India	Delhi	DEL	Indore	IDR		economy	4000			
+Maharaja Club	Air India	Delhi	DEL	Indore	IDR		premium economy	9000			
+Maharaja Club	Air India	Delhi	DEL	Indore	IDR		business	14000			
+Maharaja Club	Air India	Delhi	DEL	Chandigarh	IXC		economy	3000			
+Maharaja Club	Air India	Delhi	DEL	Chandigarh	IXC		premium economy	10000			
+Maharaja Club	Air India	Delhi	DEL	Chandigarh	IXC		business	14000			
+Maharaja Club	Air India	Delhi	DEL	Leh	IXL		economy	7500			
+Maharaja Club	Air India	Delhi	DEL	Leh	IXL		premium economy	16000			
+Maharaja Club	Air India	Delhi	DEL	Leh	IXL		business	17000			
+Maharaja Club	Air India	Delhi	DEL	Aurangabad	IXU		economy	4500			
+Maharaja Club	Air India	Delhi	DEL	Aurangabad	IXU		premium economy	10000			
+Maharaja Club	Air India	Delhi	DEL	Aurangabad	IXU		business	20000			
+Maharaja Club	Air India	Delhi	DEL	Port Blair	IXZ		economy	10000			
+Maharaja Club	Air India	Delhi	DEL	Port Blair	IXZ		premium economy	23000			
+Maharaja Club	Air India	Delhi	DEL	Port Blair	IXZ		business	30000			
+Maharaja Club	Air India	Delhi	DEL	Jaipur	JAI		economy	2500			short domestic hop - 2,500
+Maharaja Club	Air India	Delhi	DEL	Jaipur	JAI		premium economy	7000			
+Maharaja Club	Air India	Delhi	DEL	Jaipur	JAI		business	12000			cheap domestic business - 12,000
+Maharaja Club	Air India	Delhi	DEL	Jeddah	JED		economy	12000			
+Maharaja Club	Air India	Delhi	DEL	Jeddah	JED		premium economy	40000			
+Maharaja Club	Air India	Delhi	DEL	Jeddah	JED		business	50000			
+Maharaja Club	Air India	Delhi	DEL	New York	JFK		economy	40000			
+Maharaja Club	Air India	Delhi	DEL	New York	JFK		premium economy	100000			
+Maharaja Club	Air India	Delhi	DEL	New York	JFK		business	130000			
+Maharaja Club	Air India	Delhi	DEL	Jaisalmer	JSA		economy	4500			
+Maharaja Club	Air India	Delhi	DEL	Jaisalmer	JSA		premium economy	12000			
+Maharaja Club	Air India	Delhi	DEL	Jaisalmer	JSA		business	14000			
+Maharaja Club	Air India	Delhi	DEL	Kathmandu	KTM		economy	10000			
+Maharaja Club	Air India	Delhi	DEL	Kathmandu	KTM		premium economy	30000			
+Maharaja Club	Air India	Delhi	DEL	Kathmandu	KTM		business	40000			
+Maharaja Club	Air India	Delhi	DEL	Kuala Lumpur	KUL		economy	12000			
+Maharaja Club	Air India	Delhi	DEL	Kuala Lumpur	KUL		premium economy	45000			
+Maharaja Club	Air India	Delhi	DEL	Kuala Lumpur	KUL		business	50000			
+Maharaja Club	Air India	Delhi	DEL	London	LHR		economy	35000			
+Maharaja Club	Air India	Delhi	DEL	London	LHR		premium economy	85000			
+Maharaja Club	Air India	Delhi	DEL	London	LHR		business	100000			
+Maharaja Club	Air India	Delhi	DEL	Lucknow	LKO		economy	3500			
+Maharaja Club	Air India	Delhi	DEL	Lucknow	LKO		premium economy	10000			
+Maharaja Club	Air India	Delhi	DEL	Lucknow	LKO		business	12000			cheap domestic business - 12,000
+Maharaja Club	Air India	Delhi	DEL	Chennai	MAA		economy	6000			
+Maharaja Club	Air India	Delhi	DEL	Chennai	MAA		premium economy	15000			
+Maharaja Club	Air India	Delhi	DEL	Chennai	MAA		business	24000			
+Maharaja Club	Air India	Delhi	DEL	Melbourne	MEL		economy	40000			
+Maharaja Club	Air India	Delhi	DEL	Melbourne	MEL		premium economy	100000			
+Maharaja Club	Air India	Delhi	DEL	Melbourne	MEL		business	130000			
+Maharaja Club	Air India	Delhi	DEL	Male	MLE		economy	10000			
+Maharaja Club	Air India	Delhi	DEL	Male	MLE		premium economy	30000			
+Maharaja Club	Air India	Delhi	DEL	Male	MLE		business	40000			
+Maharaja Club	Air India	Delhi	DEL	Metro Manila	MNL		economy	12000			
+Maharaja Club	Air India	Delhi	DEL	Metro Manila	MNL		premium economy	45000			
+Maharaja Club	Air India	Delhi	DEL	Metro Manila	MNL		business	50000			
+Maharaja Club	Air India	Delhi	DEL	Milan	MXP		economy	35000			
+Maharaja Club	Air India	Delhi	DEL	Milan	MXP		premium economy	85000			
+Maharaja Club	Air India	Delhi	DEL	Milan	MXP		business	100000			
+Maharaja Club	Air India	Delhi	DEL	Nagpur	NAG		economy	5000			
+Maharaja Club	Air India	Delhi	DEL	Nagpur	NAG		premium economy	11000			
+Maharaja Club	Air India	Delhi	DEL	Nagpur	NAG		business	20000			
+Maharaja Club	Air India	Delhi	DEL	Chicago	ORD		economy	40000			
+Maharaja Club	Air India	Delhi	DEL	Chicago	ORD		premium economy	100000			
+Maharaja Club	Air India	Delhi	DEL	Chicago	ORD		business	130000			
+Maharaja Club	Air India	Delhi	DEL	Patna	PAT		economy	5000			
+Maharaja Club	Air India	Delhi	DEL	Patna	PAT		premium economy	14000			
+Maharaja Club	Air India	Delhi	DEL	Patna	PAT		business	17000			
+Maharaja Club	Air India	Delhi	DEL	Pune	PNQ		economy	6000			
+Maharaja Club	Air India	Delhi	DEL	Pune	PNQ		premium economy	14000			
+Maharaja Club	Air India	Delhi	DEL	Pune	PNQ		business	23000			
+Maharaja Club	Air India	Delhi	DEL	Shanghai	PVG		economy	30000			
+Maharaja Club	Air India	Delhi	DEL	Shanghai	PVG		premium economy	75000			
+Maharaja Club	Air India	Delhi	DEL	Shanghai	PVG		business	90000			
+Maharaja Club	Air India	Delhi	DEL	Yangon	RGN		economy	24000			
+Maharaja Club	Air India	Delhi	DEL	Yangon	RGN		premium economy	30000			
+Maharaja Club	Air India	Delhi	DEL	Yangon	RGN		business	33000			
+Maharaja Club	Air India	Delhi	DEL	Raipur	RPR		economy	5000			
+Maharaja Club	Air India	Delhi	DEL	Raipur	RPR		premium economy	14000			
+Maharaja Club	Air India	Delhi	DEL	Raipur	RPR		business	16000			
+Maharaja Club	Air India	Delhi	DEL	Riyadh	RUH		economy	12000			
+Maharaja Club	Air India	Delhi	DEL	Riyadh	RUH		premium economy	40000			
+Maharaja Club	Air India	Delhi	DEL	Riyadh	RUH		business	50000			
+Maharaja Club	Air India	Delhi	DEL	San Francisco	SFO		economy	40000			
+Maharaja Club	Air India	Delhi	DEL	San Francisco	SFO		premium economy	100000			
+Maharaja Club	Air India	Delhi	DEL	San Francisco	SFO		business	130000			
+Maharaja Club	Air India	Delhi	DEL	Ho Chi Minh City	SGN		economy	12000			
+Maharaja Club	Air India	Delhi	DEL	Ho Chi Minh City	SGN		premium economy	45000			
+Maharaja Club	Air India	Delhi	DEL	Ho Chi Minh City	SGN		business	50000			
+Maharaja Club	Air India	Delhi	DEL	Singapore	SIN		economy	12000			
+Maharaja Club	Air India	Delhi	DEL	Singapore	SIN		premium economy	45000			
+Maharaja Club	Air India	Delhi	DEL	Singapore	SIN		business	50000			
+Maharaja Club	Air India	Delhi	DEL	Srinagar	SXR		economy	7000			
+Maharaja Club	Air India	Delhi	DEL	Srinagar	SXR		premium economy	13000			
+Maharaja Club	Air India	Delhi	DEL	Srinagar	SXR		business	14000			
+Maharaja Club	Air India	Delhi	DEL	Sydney	SYD		economy	40000			
+Maharaja Club	Air India	Delhi	DEL	Sydney	SYD		premium economy	100000			
+Maharaja Club	Air India	Delhi	DEL	Sydney	SYD		business	130000			
+Maharaja Club	Air India	Delhi	DEL	Thiruvananthapuram	TRV		economy	7000			
+Maharaja Club	Air India	Delhi	DEL	Thiruvananthapuram	TRV		premium economy	16000			
+Maharaja Club	Air India	Delhi	DEL	Thiruvananthapuram	TRV		business	32000			
+Maharaja Club	Air India	Delhi	DEL	Udaipur	UDR		economy	4500			
+Maharaja Club	Air India	Delhi	DEL	Udaipur	UDR		premium economy	10000			
+Maharaja Club	Air India	Delhi	DEL	Udaipur	UDR		business	15000			
+Maharaja Club	Air India	Delhi	DEL	Vijayawada	VGA		economy	6000			
+Maharaja Club	Air India	Delhi	DEL	Vijayawada	VGA		premium economy	12000			
+Maharaja Club	Air India	Delhi	DEL	Vijayawada	VGA		business	23000			
+Maharaja Club	Air India	Delhi	DEL	Vienna	VIE		economy	35000			
+Maharaja Club	Air India	Delhi	DEL	Vienna	VIE		premium economy	85000			
+Maharaja Club	Air India	Delhi	DEL	Vienna	VIE		business	100000			
+Maharaja Club	Air India	Delhi	DEL	Varanasi	VNS		economy	4000			
+Maharaja Club	Air India	Delhi	DEL	Varanasi	VNS		premium economy	12000			
+Maharaja Club	Air India	Delhi	DEL	Varanasi	VNS		business	14000			
+Maharaja Club	Air India	Delhi	DEL	Visakhapatnam	VTZ		economy	6000			
+Maharaja Club	Air India	Delhi	DEL	Visakhapatnam	VTZ		premium economy	14000			
+Maharaja Club	Air India	Delhi	DEL	Visakhapatnam	VTZ		business	23000			
+Maharaja Club	Air India	Delhi	DEL	Vancouver	YVR		economy	50000			
+Maharaja Club	Air India	Delhi	DEL	Vancouver	YVR		premium economy	110000			
+Maharaja Club	Air India	Delhi	DEL	Vancouver	YVR		business	130000			
+Maharaja Club	Air India	Delhi	DEL	Toronto	YYZ		economy	50000			
+Maharaja Club	Air India	Delhi	DEL	Toronto	YYZ		premium economy	110000			
+Maharaja Club	Air India	Delhi	DEL	Toronto	YYZ		business	130000			
+Maharaja Club	Air India	Delhi	DEL	Zurich	ZRH		economy	35000			
+Maharaja Club	Air India	Delhi	DEL	Zurich	ZRH		premium economy	85000			
+Maharaja Club	Air India	Delhi	DEL	Zurich	ZRH		business	100000			
+Maharaja Club	Air India	Delhi	DEL	Khajuraho	HJR		economy	4500			
+Maharaja Club	Air India	Delhi	DEL	Khajuraho	HJR		premium economy	12000			
+Maharaja Club	Air India	Delhi	DEL	Khajuraho	HJR		business	14000			
+Maharaja Club	Air India	Delhi	DEL	Jodhpur	JDH		economy	4500			
+Maharaja Club	Air India	Delhi	DEL	Jodhpur	JDH		premium economy	12000			
+Maharaja Club	Air India	Delhi	DEL	Jodhpur	JDH		business	14000			
+Maharaja Club	Air India	Delhi	DEL	Bagdogra	IXB		economy	5500			
+Maharaja Club	Air India	Delhi	DEL	Bagdogra	IXB		business	17000			
+Maharaja Club	Air India	Delhi	DEL	Dammam	DMM		economy	12000			
+Maharaja Club	Air India	Delhi	DEL	Dammam	DMM		business	50000			
+Maharaja Club	Air India	Delhi	DEL	Dibrugarh	DIB		economy	8000			
+Maharaja Club	Air India	Delhi	DEL	Dibrugarh	DIB		business	22000			
+Maharaja Club	Air India	Delhi	DEL	Goa	GOX		economy	5000			
+Maharaja Club	Air India	Delhi	DEL	Goa	GOX		premium economy	13000			
+Maharaja Club	Air India	Delhi	DEL	Goa	GOX		business	25000			
+Maharaja Club	Air India	Delhi	DEL	Imphal	IMF		economy	10000			
+Maharaja Club	Air India	Delhi	DEL	Imphal	IMF		business	24000			
+Maharaja Club	Air India	Delhi	DEL	Jammu	IXJ		economy	5000			
+Maharaja Club	Air India	Delhi	DEL	Jammu	IXJ		business	16000			
+Maharaja Club	Air India	Delhi	DEL	Mangalore	IXE		economy	7000			
+Maharaja Club	Air India	Delhi	DEL	Mangalore	IXE		business	21000			
+Maharaja Club	Air India	Delhi	DEL	Muscat	MCT		economy	12000			
+Maharaja Club	Air India	Delhi	DEL	Muscat	MCT		business	50000			
+Maharaja Club	Air India	Delhi	DEL	Navi Mumbai	NMI		economy	5500			
+Maharaja Club	Air India	Delhi	DEL	Navi Mumbai	NMI		business	18000			
+Maharaja Club	Air India	Delhi	DEL	Ranchi	IXR		economy	6500			
+Maharaja Club	Air India	Delhi	DEL	Ranchi	IXR		business	18000			
+Maharaja Club	Air India	Delhi	DEL	Sharjah	SHJ		economy	12000			
+Maharaja Club	Air India	Delhi	DEL	Sharjah	SHJ		business	50000			
+Maharaja Club	Air India	Delhi	DEL	Surat	STV		economy	6500			
+Maharaja Club	Air India	Delhi	DEL	Surat	STV		business	14000			
+Maharaja Club	Air India	Delhi	DEL	Ahmedabad	AMD		economy	3500			
+Maharaja Club	Air India	Delhi	DEL	Ahmedabad	AMD		premium economy	10000			
+Maharaja Club	Air India	Delhi	DEL	Ahmedabad	AMD		business	17000			
+Maharaja Club	Air India	Delhi	DEL	Amsterdam	AMS		economy	35000			
+Maharaja Club	Air India	Delhi	DEL	Amsterdam	AMS		premium economy	85000			
+Maharaja Club	Air India	Delhi	DEL	Amsterdam	AMS		business	100000			
+Maharaja Club	Air India	Delhi	DEL	Amritsar	ATQ		economy	3000			
+Maharaja Club	Air India	Delhi	DEL	Amritsar	ATQ		premium economy	10000			
+Maharaja Club	Air India	Delhi	DEL	Amritsar	ATQ		business	12000			cheap domestic business - 12,000
+Maharaja Club	Air India	Delhi	DEL	Bhubaneswar	BBI		economy	6500			
+Maharaja Club	Air India	Delhi	DEL	Bhubaneswar	BBI		premium economy	13000			
+Maharaja Club	Air India	Delhi	DEL	Bhubaneswar	BBI		business	19000			
+Maharaja Club	Air India	Delhi	DEL	Vadodara	BDQ		economy	4000			
+Maharaja Club	Air India	Delhi	DEL	Vadodara	BDQ		premium economy	10000			
+Maharaja Club	Air India	Delhi	DEL	Vadodara	BDQ		business	20000			
+Maharaja Club	Air India	Delhi	DEL	Bhuj	BHJ		economy	5500			
+Maharaja Club	Air India	Delhi	DEL	Bhuj	BHJ		premium economy	13000			
+Maharaja Club	Air India	Delhi	DEL	Bhuj	BHJ		business	20000			
+Maharaja Club	Air India	Delhi	DEL	Bhopal	BHO		economy	3000			
+Maharaja Club	Air India	Delhi	DEL	Bhopal	BHO		premium economy	10000			
+Maharaja Club	Air India	Delhi	DEL	Bhopal	BHO		business	16000			
+Maharaja Club	Air India	Delhi	DEL	Birmingham	BHX		economy	35000			
+Maharaja Club	Air India	Delhi	DEL	Birmingham	BHX		premium economy	85000			
+Maharaja Club	Air India	Delhi	DEL	Birmingham	BHX		business	100000			
+Maharaja Club	Air India	Delhi	DEL	Bangkok	BKK		economy	12000			
+Maharaja Club	Air India	Delhi	DEL	Bangkok	BKK		premium economy	45000			
+Maharaja Club	Air India	Delhi	DEL	Bangkok	BKK		business	50000			
+Maharaja Club	Air India	Delhi	DEL	Bengaluru	BLR		economy	7000			
+Maharaja Club	Air India	Delhi	DEL	Bengaluru	BLR		premium economy	14000			
+Maharaja Club	Air India	Delhi	DEL	Bengaluru	BLR		business	25000			
+Maharaja Club	Air India	Delhi	DEL	Mumbai	BOM		economy	5000			
+Maharaja Club	Air India	Delhi	DEL	Mumbai	BOM		premium economy	15000			
+Maharaja Club	Air India	Delhi	DEL	Mumbai	BOM		business	20000			Aeroplan is cheaper at 12,500; use Maharaja Club when Aeroplan shows too few seats
+Maharaja Club	Air India	Delhi	DEL	Kolkata	CCU		economy	5000			
+Maharaja Club	Air India	Delhi	DEL	Kolkata	CCU		premium economy	13000			
+Maharaja Club	Air India	Delhi	DEL	Kolkata	CCU		business	22000			
+Maharaja Club	Air India	Delhi	DEL	Paris	CDG		economy	35000			
+Maharaja Club	Air India	Delhi	DEL	Paris	CDG		premium economy	85000			
+Maharaja Club	Air India	Delhi	DEL	Paris	CDG		business	100000			
+Maharaja Club	Air India	Delhi	DEL	Coimbatore	CJB		economy	7500			
+Maharaja Club	Air India	Delhi	DEL	Coimbatore	CJB		premium economy	14000			
+Maharaja Club	Air India	Delhi	DEL	Coimbatore	CJB		business	25000			
+Maharaja Club	Air India	Delhi	DEL	Colombo	CMB		economy	10000			
+Maharaja Club	Air India	Delhi	DEL	Colombo	CMB		premium economy	30000			
+Maharaja Club	Air India	Delhi	DEL	Colombo	CMB		business	40000			
+Maharaja Club	Air India	Delhi	DEL	Kochi	COK		economy	8500			
+Maharaja Club	Air India	Delhi	DEL	Kochi	COK		premium economy	15000			
+Maharaja Club	Air India	Delhi	DEL	Kochi	COK		business	26000			
+Maharaja Club	Air India	Delhi	DEL	Copenhagen	CPH		economy	35000			
+Maharaja Club	Air India	Delhi	DEL	Copenhagen	CPH		premium economy	85000			
+Maharaja Club	Air India	Delhi	DEL	Copenhagen	CPH		business	100000			
+Maharaja Club	Air India	Delhi	DEL	Dhaka	DAC		economy	10000			
+Maharaja Club	Air India	Delhi	DEL	Dhaka	DAC		premium economy	30000			
+Maharaja Club	Air India	Delhi	DEL	Dhaka	DAC		business	40000			
+Maharaja Club	Air India	Delhi	DEL	Dehra Dun	DED		economy	3500			
+Maharaja Club	Air India	Delhi	DEL	Dehra Dun	DED		premium economy	9000			
+Maharaja Club	Air India	Delhi	DEL	Dehra Dun	DED		business	12000			cheap domestic business - 12,000
+Maharaja Club	Air India	Delhi	DEL	Abu Dhabi	AUH		economy	12000			
+Maharaja Club	Air India	Delhi	DEL	Abu Dhabi	AUH		business	50000			
+Maharaja Club	Air India	Delhi	DEL	Ayodhya Dham	AYJ		economy	3000			
+Maharaja Club	Air India	Delhi	DEL	Ayodhya Dham	AYJ		business	13000			
+Maharaja Club	Air India	Denpasar Bali	DPS	Delhi	DEL		economy	12000			
+Maharaja Club	Air India	Denpasar Bali	DPS	Delhi	DEL		premium economy	45000			
+Maharaja Club	Air India	Denpasar Bali	DPS	Delhi	DEL		business	50000			
+Maharaja Club	Air India	Dhaka	DAC	Delhi	DEL		economy	10000			
+Maharaja Club	Air India	Dhaka	DAC	Delhi	DEL		premium economy	30000			
+Maharaja Club	Air India	Dhaka	DAC	Delhi	DEL		business	40000			
+Maharaja Club	Air India	Dhaka	DAC	Mumbai	BOM		economy	10000			
+Maharaja Club	Air India	Dhaka	DAC	Mumbai	BOM		premium economy	30000			
+Maharaja Club	Air India	Dhaka	DAC	Mumbai	BOM		business	40000			
+Maharaja Club	Air India	Dibrugarh	DIB	Bagdogra	IXB		economy	4000			
+Maharaja Club	Air India	Dibrugarh	DIB	Bagdogra	IXB		business	9000			
+Maharaja Club	Air India	Dibrugarh	DIB	Guwahati	GAU		economy	2000			
+Maharaja Club	Air India	Dibrugarh	DIB	Guwahati	GAU		business	10000			
+Maharaja Club	Air India	Dibrugarh	DIB	Delhi	DEL		economy	8000			
+Maharaja Club	Air India	Dibrugarh	DIB	Delhi	DEL		business	22000			
+Maharaja Club	Air India	Dimapur	DMU	Guwahati	GAU		economy	1500			cheapest Maharaja award - 1,500
+Maharaja Club	Air India	Dimapur	DMU	Guwahati	GAU		business	10000			
+Maharaja Club	Air India	Doha	DOH	Mangalore	IXE		economy	12000			
+Maharaja Club	Air India	Doha	DOH	Mangalore	IXE		business	50000			
+Maharaja Club	Air India	Doha	DOH	Thiruvananthapuram	TRV		economy	12000			
+Maharaja Club	Air India	Doha	DOH	Thiruvananthapuram	TRV		business	50000			
+Maharaja Club	Air India	Doha	DOH	Mumbai	BOM		economy	12000			
+Maharaja Club	Air India	Doha	DOH	Mumbai	BOM		premium economy	40000			
+Maharaja Club	Air India	Doha	DOH	Mumbai	BOM		business	50000			
+Maharaja Club	Air India	Doha	DOH	Delhi	DEL		economy	12000			
+Maharaja Club	Air India	Doha	DOH	Delhi	DEL		premium economy	40000			
+Maharaja Club	Air India	Doha	DOH	Delhi	DEL		business	50000			
+Maharaja Club	Air India	Doha	DOH	Bengaluru	BLR		economy	12000			
+Maharaja Club	Air India	Doha	DOH	Bengaluru	BLR		business	50000			
+Maharaja Club	Air India	Doha	DOH	Kannur	CNN		economy	12000			
+Maharaja Club	Air India	Doha	DOH	Kannur	CNN		business	50000			
+Maharaja Club	Air India	Doha	DOH	Kochi	COK		economy	12000			
+Maharaja Club	Air India	Doha	DOH	Kozhikode	CCJ		economy	12000			
+Maharaja Club	Air India	Doha	DOH	Kozhikode	CCJ		business	50000			
+Maharaja Club	Air India	Dubai	DXB	Goa	GOI		economy	12000			
+Maharaja Club	Air India	Dubai	DXB	Goa	GOI		business	50000			
+Maharaja Club	Air India	Dubai	DXB	Guwahati	GAU		economy	12000			
+Maharaja Club	Air India	Dubai	DXB	Hyderabad	HYD		economy	12000			
+Maharaja Club	Air India	Dubai	DXB	Hyderabad	HYD		business	50000			
+Maharaja Club	Air India	Dubai	DXB	Jaipur	JAI		economy	12000			
+Maharaja Club	Air India	Dubai	DXB	Jaipur	JAI		business	50000			
+Maharaja Club	Air India	Dubai	DXB	Lucknow	LKO		economy	12000			
+Maharaja Club	Air India	Dubai	DXB	Lucknow	LKO		business	50000			
+Maharaja Club	Air India	Dubai	DXB	Mangalore	IXE		economy	12000			
+Maharaja Club	Air India	Dubai	DXB	Mangalore	IXE		business	50000			
+Maharaja Club	Air India	Dubai	DXB	Surat	STV		economy	12000			
+Maharaja Club	Air India	Dubai	DXB	Surat	STV		business	50000			
+Maharaja Club	Air India	Dubai	DXB	Thiruvananthapuram	TRV		economy	12000			
+Maharaja Club	Air India	Dubai	DXB	Thiruvananthapuram	TRV		business	50000			
+Maharaja Club	Air India	Dubai	DXB	Tiruchirapalli	TRZ		economy	12000			
+Maharaja Club	Air India	Dubai	DXB	Tiruchirapalli	TRZ		business	50000			
+Maharaja Club	Air India	Dubai	DXB	Mumbai	BOM		economy	12000			
+Maharaja Club	Air India	Dubai	DXB	Mumbai	BOM		premium economy	40000			
+Maharaja Club	Air India	Dubai	DXB	Mumbai	BOM		business	50000			
+Maharaja Club	Air India	Dubai	DXB	Delhi	DEL		economy	12000			
+Maharaja Club	Air India	Dubai	DXB	Delhi	DEL		premium economy	40000			
+Maharaja Club	Air India	Dubai	DXB	Delhi	DEL		business	50000			
+Maharaja Club	Air India	Dubai	DXB	Amritsar	ATQ		economy	12000			
+Maharaja Club	Air India	Dubai	DXB	Amritsar	ATQ		business	50000			
+Maharaja Club	Air India	Dubai	DXB	Bengaluru	BLR		economy	12000			
+Maharaja Club	Air India	Dubai	DXB	Bengaluru	BLR		business	50000			
+Maharaja Club	Air India	Dubai	DXB	Kannur	CNN		economy	12000			
+Maharaja Club	Air India	Dubai	DXB	Kannur	CNN		business	50000			
+Maharaja Club	Air India	Dubai	DXB	Kochi	COK		economy	12000			
+Maharaja Club	Air India	Dubai	DXB	Kozhikode	CCJ		economy	12000			
+Maharaja Club	Air India	Dubai	DXB	Kozhikode	CCJ		business	50000			
+Maharaja Club	Air India	Frankfurt	FRA	Mumbai	BOM		economy	35000			
+Maharaja Club	Air India	Frankfurt	FRA	Mumbai	BOM		premium economy	85000			
+Maharaja Club	Air India	Frankfurt	FRA	Mumbai	BOM		business	100000			
+Maharaja Club	Air India	Frankfurt	FRA	Delhi	DEL		economy	35000			
+Maharaja Club	Air India	Frankfurt	FRA	Delhi	DEL		premium economy	85000			
+Maharaja Club	Air India	Frankfurt	FRA	Delhi	DEL		business	100000			
+Maharaja Club	Air India	Goa	GOI	Bengaluru	BLR		economy	2500			
+Maharaja Club	Air India	Goa	GOI	Bengaluru	BLR		business	9000			
+Maharaja Club	Air India	Goa	GOI	Mumbai	BOM		economy	3000			
+Maharaja Club	Air India	Goa	GOI	Mumbai	BOM		premium economy	10000			
+Maharaja Club	Air India	Goa	GOI	Mumbai	BOM		business	15000			
+Maharaja Club	Air India	Goa	GOI	Delhi	DEL		economy	5000			
+Maharaja Club	Air India	Goa	GOI	Delhi	DEL		premium economy	13000			
+Maharaja Club	Air India	Goa	GOI	Delhi	DEL		business	25000			
+Maharaja Club	Air India	Goa	GOI	Dubai	DXB		economy	12000			
+Maharaja Club	Air India	Goa	GOI	Dubai	DXB		business	50000			
+Maharaja Club	Air India	Goa	GOX	Hyderabad	HYD		economy	2500			
+Maharaja Club	Air India	Goa	GOX	Hyderabad	HYD		business	14000			
+Maharaja Club	Air India	Goa	GOX	Abu Dhabi	AUH		economy	12000			
+Maharaja Club	Air India	Goa	GOX	Bengaluru	BLR		economy	2500			
+Maharaja Club	Air India	Goa	GOX	Bengaluru	BLR		business	13000			
+Maharaja Club	Air India	Goa	GOX	Delhi	DEL		economy	5000			
+Maharaja Club	Air India	Goa	GOX	Delhi	DEL		premium economy	13000			
+Maharaja Club	Air India	Goa	GOX	Delhi	DEL		business	25000			
+Maharaja Club	Air India	Goa	GOX	Mumbai	BOM		economy	2500			
+Maharaja Club	Air India	Goa	GOX	Mumbai	BOM		business	15000			
+Maharaja Club	Air India	Guwahati	GAU	Chennai	MAA		economy	9000			
+Maharaja Club	Air India	Guwahati	GAU	Chennai	MAA		business	22000			
+Maharaja Club	Air India	Guwahati	GAU	Jaipur	JAI		economy	8000			
+Maharaja Club	Air India	Guwahati	GAU	Jaipur	JAI		business	22000			
+Maharaja Club	Air India	Guwahati	GAU	Delhi	DEL		economy	6000			
+Maharaja Club	Air India	Guwahati	GAU	Delhi	DEL		premium economy	13000			
+Maharaja Club	Air India	Guwahati	GAU	Delhi	DEL		business	28000			
+Maharaja Club	Air India	Guwahati	GAU	Abu Dhabi	AUH		economy	12000			
+Maharaja Club	Air India	Guwahati	GAU	Bengaluru	BLR		economy	10000			
+Maharaja Club	Air India	Guwahati	GAU	Bengaluru	BLR		business	24000			
+Maharaja Club	Air India	Guwahati	GAU	Dibrugarh	DIB		economy	2000			
+Maharaja Club	Air India	Guwahati	GAU	Dibrugarh	DIB		business	10000			
+Maharaja Club	Air India	Guwahati	GAU	Dimapur	DMU		economy	1500			
+Maharaja Club	Air India	Guwahati	GAU	Dimapur	DMU		business	10000			
+Maharaja Club	Air India	Guwahati	GAU	Dubai	DXB		economy	12000			
+Maharaja Club	Air India	Guwahati	GAU	Kolkata	CCU		economy	5000			
+Maharaja Club	Air India	Guwahati	GAU	Kolkata	CCU		business	10000			
+Maharaja Club	Air India	Gwalior	GWL	Bengaluru	BLR		economy	6000			
+Maharaja Club	Air India	Gwalior	GWL	Bengaluru	BLR		business	20000			
+Maharaja Club	Air India	Halwara(Ludhiana)	HWR	Delhi	DEL		economy	3000			
+Maharaja Club	Air India	Halwara(Ludhiana)	HWR	Delhi	DEL		premium economy	10000			
+Maharaja Club	Air India	Halwara(Ludhiana)	HWR	Delhi	DEL		business	12000			
+Maharaja Club	Air India	Hanoi	HAN	Delhi	DEL		economy	30000			
+Maharaja Club	Air India	Hanoi	HAN	Delhi	DEL		premium economy	75000			
+Maharaja Club	Air India	Hanoi	HAN	Delhi	DEL		business	90000			
+Maharaja Club	Air India	Hirasar Rajkot	HSR	Mumbai	BOM		economy	3000			
+Maharaja Club	Air India	Hirasar Rajkot	HSR	Mumbai	BOM		premium economy	9000			
+Maharaja Club	Air India	Hirasar Rajkot	HSR	Mumbai	BOM		business	14000			
+Maharaja Club	Air India	Hirasar Rajkot	HSR	Delhi	DEL		economy	5000			
+Maharaja Club	Air India	Hirasar Rajkot	HSR	Delhi	DEL		premium economy	12000			
+Maharaja Club	Air India	Hirasar Rajkot	HSR	Delhi	DEL		business	20000			
+Maharaja Club	Air India	Ho Chi Minh City	SGN	Delhi	DEL		economy	12000			
+Maharaja Club	Air India	Ho Chi Minh City	SGN	Delhi	DEL		premium economy	45000			
+Maharaja Club	Air India	Ho Chi Minh City	SGN	Delhi	DEL		business	50000			
+Maharaja Club	Air India	Hong Kong	HKG	Delhi	DEL		economy	30000			
+Maharaja Club	Air India	Hong Kong	HKG	Delhi	DEL		premium economy	75000			
+Maharaja Club	Air India	Hong Kong	HKG	Delhi	DEL		business	90000			
+Maharaja Club	Air India	Hyderabad	HYD	Bagdogra	IXB		economy	7000			
+Maharaja Club	Air India	Hyderabad	HYD	Bagdogra	IXB		business	20000			
+Maharaja Club	Air India	Hyderabad	HYD	Jeddah	JED		economy	12000			
+Maharaja Club	Air India	Hyderabad	HYD	Jeddah	JED		business	50000			
+Maharaja Club	Air India	Hyderabad	HYD	Mangalore	IXE		economy	8500			
+Maharaja Club	Air India	Hyderabad	HYD	Navi Mumbai	NMI		economy	5500			
+Maharaja Club	Air India	Hyderabad	HYD	Navi Mumbai	NMI		business	16000			
+Maharaja Club	Air India	Hyderabad	HYD	Pune	PNQ		economy	4500			
+Maharaja Club	Air India	Hyderabad	HYD	Pune	PNQ		business	13000			
+Maharaja Club	Air India	Hyderabad	HYD	Tirupati	TIR		economy	2500			
+Maharaja Club	Air India	Hyderabad	HYD	Tirupati	TIR		premium economy	9000			
+Maharaja Club	Air India	Hyderabad	HYD	Tirupati	TIR		business	11000			
+Maharaja Club	Air India	Hyderabad	HYD	Vijayawada	VGA		economy	2500			
+Maharaja Club	Air India	Hyderabad	HYD	Vijayawada	VGA		business	10000			
+Maharaja Club	Air India	Hyderabad	HYD	Visakhapatnam	VTZ		economy	4500			
+Maharaja Club	Air India	Hyderabad	HYD	Visakhapatnam	VTZ		business	14000			
+Maharaja Club	Air India	Hyderabad	HYD	Mumbai	BOM		economy	3500			
+Maharaja Club	Air India	Hyderabad	HYD	Mumbai	BOM		premium economy	8000			
+Maharaja Club	Air India	Hyderabad	HYD	Mumbai	BOM		business	14000			
+Maharaja Club	Air India	Hyderabad	HYD	Delhi	DEL		economy	5000			
+Maharaja Club	Air India	Hyderabad	HYD	Delhi	DEL		premium economy	14000			
+Maharaja Club	Air India	Hyderabad	HYD	Delhi	DEL		business	20000			
+Maharaja Club	Air India	Hyderabad	HYD	Abu Dhabi	AUH		economy	12000			
+Maharaja Club	Air India	Hyderabad	HYD	Abu Dhabi	AUH		business	50000			
+Maharaja Club	Air India	Hyderabad	HYD	Bengaluru	BLR		economy	3500			
+Maharaja Club	Air India	Hyderabad	HYD	Bengaluru	BLR		business	13000			
+Maharaja Club	Air India	Hyderabad	HYD	Dubai	DXB		economy	12000			
+Maharaja Club	Air India	Hyderabad	HYD	Dubai	DXB		business	50000			
+Maharaja Club	Air India	Hyderabad	HYD	Goa	GOX		economy	2500			
+Maharaja Club	Air India	Hyderabad	HYD	Goa	GOX		business	14000			
+Maharaja Club	Air India	Hyderabad	HYD	Kochi	COK		economy	6500			
+Maharaja Club	Air India	Hyderabad	HYD	Kozhikode	CCJ		economy	5000			
+Maharaja Club	Air India	Hyderabad	HYD	Phuket	HKT		economy	12000			
+Maharaja Club	Air India	Hyderabad	HYD	Phuket	HKT		business	50000			
+Maharaja Club	Air India	Imphal	IMF	Delhi	DEL		economy	10000			
+Maharaja Club	Air India	Imphal	IMF	Delhi	DEL		business	24000			
+Maharaja Club	Air India	Indore	IDR	Sharjah	SHJ		economy	12000			
+Maharaja Club	Air India	Indore	IDR	Sharjah	SHJ		business	50000			
+Maharaja Club	Air India	Indore	IDR	Mumbai	BOM		economy	4000			
+Maharaja Club	Air India	Indore	IDR	Mumbai	BOM		premium economy	10000			
+Maharaja Club	Air India	Indore	IDR	Mumbai	BOM		business	16000			
+Maharaja Club	Air India	Indore	IDR	Delhi	DEL		economy	4000			
+Maharaja Club	Air India	Indore	IDR	Delhi	DEL		premium economy	9000			
+Maharaja Club	Air India	Indore	IDR	Delhi	DEL		business	14000			
+Maharaja Club	Air India	Indore	IDR	Bengaluru	BLR		economy	7000			
+Maharaja Club	Air India	Indore	IDR	Bengaluru	BLR		business	17000			
+Maharaja Club	Air India	Jaipur	JAI	Mumbai	BOM		economy	5000			
+Maharaja Club	Air India	Jaipur	JAI	Mumbai	BOM		premium economy	13000			
+Maharaja Club	Air India	Jaipur	JAI	Mumbai	BOM		business	17000			
+Maharaja Club	Air India	Jaipur	JAI	Delhi	DEL		economy	2500			
+Maharaja Club	Air India	Jaipur	JAI	Delhi	DEL		premium economy	7000			
+Maharaja Club	Air India	Jaipur	JAI	Delhi	DEL		business	12000			
+Maharaja Club	Air India	Jaipur	JAI	Bengaluru	BLR		economy	7000			
+Maharaja Club	Air India	Jaipur	JAI	Bengaluru	BLR		business	21000			
+Maharaja Club	Air India	Jaipur	JAI	Dubai	DXB		economy	12000			
+Maharaja Club	Air India	Jaipur	JAI	Dubai	DXB		business	50000			
+Maharaja Club	Air India	Jaipur	JAI	Guwahati	GAU		economy	8000			
+Maharaja Club	Air India	Jaipur	JAI	Guwahati	GAU		business	22000			
+Maharaja Club	Air India	Jaisalmer	JSA	Mumbai	BOM		economy	5500			
+Maharaja Club	Air India	Jaisalmer	JSA	Mumbai	BOM		premium economy	13000			
+Maharaja Club	Air India	Jaisalmer	JSA	Mumbai	BOM		business	20000			
+Maharaja Club	Air India	Jaisalmer	JSA	Delhi	DEL		economy	4500			
+Maharaja Club	Air India	Jaisalmer	JSA	Delhi	DEL		premium economy	12000			
+Maharaja Club	Air India	Jaisalmer	JSA	Delhi	DEL		business	14000			
+Maharaja Club	Air India	Jammu	IXJ	Delhi	DEL		economy	5000			
+Maharaja Club	Air India	Jammu	IXJ	Delhi	DEL		business	16000			
+Maharaja Club	Air India	Jamnagar	JGA	Mumbai	BOM		economy	5500			
+Maharaja Club	Air India	Jamnagar	JGA	Mumbai	BOM		premium economy	13000			
+Maharaja Club	Air India	Jamnagar	JGA	Mumbai	BOM		business	18000			
+Maharaja Club	Air India	Jeddah	JED	Mumbai	BOM		economy	12000			
+Maharaja Club	Air India	Jeddah	JED	Mumbai	BOM		premium economy	40000			
+Maharaja Club	Air India	Jeddah	JED	Mumbai	BOM		business	50000			
+Maharaja Club	Air India	Jeddah	JED	Delhi	DEL		economy	12000			
+Maharaja Club	Air India	Jeddah	JED	Delhi	DEL		premium economy	40000			
+Maharaja Club	Air India	Jeddah	JED	Delhi	DEL		business	50000			
+Maharaja Club	Air India	Jeddah	JED	Bengaluru	BLR		economy	12000			
+Maharaja Club	Air India	Jeddah	JED	Bengaluru	BLR		business	50000			
+Maharaja Club	Air India	Jeddah	JED	Hyderabad	HYD		economy	12000			
+Maharaja Club	Air India	Jeddah	JED	Hyderabad	HYD		business	50000			
+Maharaja Club	Air India	Jeddah	JED	Kannur	CNN		economy	12000			
+Maharaja Club	Air India	Jeddah	JED	Kannur	CNN		business	50000			
+Maharaja Club	Air India	Jeddah	JED	Kozhikode	CCJ		economy	12000			
+Maharaja Club	Air India	Jeddah	JED	Kozhikode	CCJ		business	50000			
+Maharaja Club	Air India	Jeddah	JED	Mangalore	IXE		economy	12000			
+Maharaja Club	Air India	Jeddah	JED	Mangalore	IXE		business	50000			
+Maharaja Club	Air India	Jodhpur	JDH	Mumbai	BOM		economy	5500			
+Maharaja Club	Air India	Jodhpur	JDH	Mumbai	BOM		premium economy	13000			
+Maharaja Club	Air India	Jodhpur	JDH	Mumbai	BOM		business	20000			
+Maharaja Club	Air India	Jodhpur	JDH	Delhi	DEL		economy	4500			
+Maharaja Club	Air India	Jodhpur	JDH	Delhi	DEL		premium economy	12000			
+Maharaja Club	Air India	Jodhpur	JDH	Delhi	DEL		business	14000			
+Maharaja Club	Air India	Jodhpur	JDH	Bengaluru	BLR		economy	7500			
+Maharaja Club	Air India	Jodhpur	JDH	Bengaluru	BLR		business	20000			
+Maharaja Club	Air India	Kannur	CNN	Doha	DOH		economy	12000			
+Maharaja Club	Air India	Kannur	CNN	Doha	DOH		business	50000			
+Maharaja Club	Air India	Kannur	CNN	Dubai	DXB		economy	12000			
+Maharaja Club	Air India	Kannur	CNN	Dubai	DXB		business	50000			
+Maharaja Club	Air India	Kannur	CNN	Jeddah	JED		economy	12000			
+Maharaja Club	Air India	Kannur	CNN	Jeddah	JED		business	50000			
+Maharaja Club	Air India	Kannur	CNN	Kuwait	KWI		economy	12000			
+Maharaja Club	Air India	Kannur	CNN	Kuwait	KWI		business	50000			
+Maharaja Club	Air India	Kannur	CNN	Muscat	MCT		economy	12000			
+Maharaja Club	Air India	Kannur	CNN	Muscat	MCT		business	50000			
+Maharaja Club	Air India	Kannur	CNN	Ras Al Khaimah	RKT		economy	12000			
+Maharaja Club	Air India	Kannur	CNN	Ras Al Khaimah	RKT		business	50000			
+Maharaja Club	Air India	Kannur	CNN	Riyadh	RUH		economy	12000			
+Maharaja Club	Air India	Kannur	CNN	Riyadh	RUH		business	50000			
+Maharaja Club	Air India	Kannur	CNN	Sharjah	SHJ		economy	12000			
+Maharaja Club	Air India	Kannur	CNN	Sharjah	SHJ		business	50000			
+Maharaja Club	Air India	Kannur	CNN	Thiruvananthapuram	TRV		economy	2500			
+Maharaja Club	Air India	Kannur	CNN	Thiruvananthapuram	TRV		business	9000			
+Maharaja Club	Air India	Kannur	CNN	Abu Dhabi	AUH		economy	12000			
+Maharaja Club	Air India	Kannur	CNN	Abu Dhabi	AUH		business	50000			
+Maharaja Club	Air India	Kannur	CNN	Bahrain	BAH		economy	12000			
+Maharaja Club	Air India	Kannur	CNN	Bahrain	BAH		business	50000			
+Maharaja Club	Air India	Kannur	CNN	Bengaluru	BLR		economy	3500			
+Maharaja Club	Air India	Kannur	CNN	Bengaluru	BLR		business	10000			
+Maharaja Club	Air India	Kannur	CNN	Mumbai	BOM		economy	6000			
+Maharaja Club	Air India	Kathmandu	KTM	Delhi	DEL		economy	10000			
+Maharaja Club	Air India	Kathmandu	KTM	Delhi	DEL		premium economy	30000			
+Maharaja Club	Air India	Kathmandu	KTM	Delhi	DEL		business	40000			
+Maharaja Club	Air India	Kathmandu	KTM	Bengaluru	BLR		economy	12000			
+Maharaja Club	Air India	Kathmandu	KTM	Bengaluru	BLR		business	50000			
+Maharaja Club	Air India	Khajuraho	HJR	Delhi	DEL		economy	4500			
+Maharaja Club	Air India	Khajuraho	HJR	Delhi	DEL		premium economy	12000			
+Maharaja Club	Air India	Khajuraho	HJR	Delhi	DEL		business	14000			
+Maharaja Club	Air India	Kochi	COK	Delhi	DEL		economy	8500			
+Maharaja Club	Air India	Kochi	COK	Delhi	DEL		premium economy	15000			
+Maharaja Club	Air India	Kochi	COK	Delhi	DEL		business	26000			
+Maharaja Club	Air India	Kochi	COK	Doha	DOH		economy	12000			
+Maharaja Club	Air India	Kochi	COK	Dubai	DXB		economy	12000			
+Maharaja Club	Air India	Kochi	COK	Hyderabad	HYD		economy	6500			
+Maharaja Club	Air India	Kochi	COK	Kuwait	KWI		economy	12000			
+Maharaja Club	Air India	Kochi	COK	Kuwait	KWI		business	50000			
+Maharaja Club	Air India	Kochi	COK	Muscat	MCT		economy	12000			
+Maharaja Club	Air India	Kochi	COK	Muscat	MCT		business	50000			
+Maharaja Club	Air India	Kochi	COK	Pune	PNQ		economy	6000			
+Maharaja Club	Air India	Kochi	COK	Pune	PNQ		business	14000			
+Maharaja Club	Air India	Kochi	COK	Ras Al Khaimah	RKT		economy	12000			
+Maharaja Club	Air India	Kochi	COK	Ras Al Khaimah	RKT		business	50000			
+Maharaja Club	Air India	Kochi	COK	Salalah	SLL		economy	12000			
+Maharaja Club	Air India	Kochi	COK	Salalah	SLL		business	50000			
+Maharaja Club	Air India	Kochi	COK	Sharjah	SHJ		economy	12000			
+Maharaja Club	Air India	Kochi	COK	Sharjah	SHJ		business	50000			
+Maharaja Club	Air India	Kochi	COK	Mumbai	BOM		economy	5500			
+Maharaja Club	Air India	Kochi	COK	Mumbai	BOM		premium economy	16000			
+Maharaja Club	Air India	Kochi	COK	Mumbai	BOM		business	23000			
+Maharaja Club	Air India	Kochi	COK	Abu Dhabi	AUH		economy	12000			
+Maharaja Club	Air India	Kochi	COK	Abu Dhabi	AUH		business	50000			
+Maharaja Club	Air India	Kochi	COK	Bahrain	BAH		economy	12000			
+Maharaja Club	Air India	Kochi	COK	Bahrain	BAH		business	50000			
+Maharaja Club	Air India	Kochi	COK	Bangkok	BKK		economy	12000			
+Maharaja Club	Air India	Kochi	COK	Bengaluru	BLR		economy	4000			
+Maharaja Club	Air India	Kochi	COK	Bengaluru	BLR		business	9000			
+Maharaja Club	Air India	Kolkata	CCU	Delhi	DEL		economy	5000			
+Maharaja Club	Air India	Kolkata	CCU	Delhi	DEL		premium economy	13000			
+Maharaja Club	Air India	Kolkata	CCU	Delhi	DEL		business	22000			
+Maharaja Club	Air India	Kolkata	CCU	Agartala	IXA		economy	4500			
+Maharaja Club	Air India	Kolkata	CCU	Agartala	IXA		business	10000			
+Maharaja Club	Air India	Kolkata	CCU	Bagdogra	IXB		economy	3500			
+Maharaja Club	Air India	Kolkata	CCU	Bagdogra	IXB		business	10000			
+Maharaja Club	Air India	Kolkata	CCU	Chennai	MAA		economy	6500			
+Maharaja Club	Air India	Kolkata	CCU	Chennai	MAA		business	20000			
+Maharaja Club	Air India	Kolkata	CCU	Guwahati	GAU		economy	5000			
+Maharaja Club	Air India	Kolkata	CCU	Guwahati	GAU		business	10000			
+Maharaja Club	Air India	Kolkata	CCU	Port Blair	IXZ		economy	7000			
+Maharaja Club	Air India	Kolkata	CCU	Port Blair	IXZ		business	17000			
+Maharaja Club	Air India	Kolkata	CCU	Pune	PNQ		economy	9000			
+Maharaja Club	Air India	Kolkata	CCU	Mumbai	BOM		economy	5000			
+Maharaja Club	Air India	Kolkata	CCU	Mumbai	BOM		premium economy	15000			
+Maharaja Club	Air India	Kolkata	CCU	Mumbai	BOM		business	25000			
+Maharaja Club	Air India	Kolkata	CCU	Bengaluru	BLR		economy	5000			
+Maharaja Club	Air India	Kolkata	CCU	Bengaluru	BLR		business	25000			
+Maharaja Club	Air India	Kozhikode	CCJ	Dammam	DMM		economy	12000			
+Maharaja Club	Air India	Kozhikode	CCJ	Dammam	DMM		business	50000			
+Maharaja Club	Air India	Kozhikode	CCJ	Doha	DOH		economy	12000			
+Maharaja Club	Air India	Kozhikode	CCJ	Doha	DOH		business	50000			
+Maharaja Club	Air India	Kozhikode	CCJ	Dubai	DXB		economy	12000			
+Maharaja Club	Air India	Kozhikode	CCJ	Dubai	DXB		business	50000			
+Maharaja Club	Air India	Kozhikode	CCJ	Hyderabad	HYD		economy	5000			
+Maharaja Club	Air India	Kozhikode	CCJ	Jeddah	JED		economy	12000			
+Maharaja Club	Air India	Kozhikode	CCJ	Jeddah	JED		business	50000			
+Maharaja Club	Air India	Kozhikode	CCJ	Kuwait	KWI		economy	12000			
+Maharaja Club	Air India	Kozhikode	CCJ	Kuwait	KWI		business	50000			
+Maharaja Club	Air India	Kozhikode	CCJ	Muscat	MCT		economy	12000			
+Maharaja Club	Air India	Kozhikode	CCJ	Muscat	MCT		business	50000			
+Maharaja Club	Air India	Kozhikode	CCJ	Ras Al Khaimah	RKT		economy	12000			
+Maharaja Club	Air India	Kozhikode	CCJ	Ras Al Khaimah	RKT		business	50000			
+Maharaja Club	Air India	Kozhikode	CCJ	Riyadh	RUH		economy	12000			
+Maharaja Club	Air India	Kozhikode	CCJ	Riyadh	RUH		business	50000			
+Maharaja Club	Air India	Kozhikode	CCJ	Salalah	SLL		economy	12000			
+Maharaja Club	Air India	Kozhikode	CCJ	Salalah	SLL		business	50000			
+Maharaja Club	Air India	Kozhikode	CCJ	Sharjah	SHJ		economy	12000			
+Maharaja Club	Air India	Kozhikode	CCJ	Sharjah	SHJ		business	50000			
+Maharaja Club	Air India	Kozhikode	CCJ	Abu Dhabi	AUH		economy	12000			
+Maharaja Club	Air India	Kozhikode	CCJ	Abu Dhabi	AUH		business	50000			
+Maharaja Club	Air India	Kozhikode	CCJ	Al Ain	AAN		economy	12000			
+Maharaja Club	Air India	Kozhikode	CCJ	Al Ain	AAN		business	50000			
+Maharaja Club	Air India	Kozhikode	CCJ	Bahrain	BAH		economy	12000			
+Maharaja Club	Air India	Kozhikode	CCJ	Bahrain	BAH		business	50000			
+Maharaja Club	Air India	Kozhikode	CCJ	Bengaluru	BLR		economy	2000			
+Maharaja Club	Air India	Kozhikode	CCJ	Bengaluru	BLR		business	8000			
+Maharaja Club	Air India	Kuala Lumpur	KUL	Delhi	DEL		economy	12000			
+Maharaja Club	Air India	Kuala Lumpur	KUL	Delhi	DEL		premium economy	45000			
+Maharaja Club	Air India	Kuala Lumpur	KUL	Delhi	DEL		business	50000			
+Maharaja Club	Air India	Kuwait	KWI	Bengaluru	BLR		economy	12000			
+Maharaja Club	Air India	Kuwait	KWI	Bengaluru	BLR		business	50000			
+Maharaja Club	Air India	Kuwait	KWI	Kannur	CNN		economy	12000			
+Maharaja Club	Air India	Kuwait	KWI	Kannur	CNN		business	50000			
+Maharaja Club	Air India	Kuwait	KWI	Kochi	COK		economy	12000			
+Maharaja Club	Air India	Kuwait	KWI	Kochi	COK		business	50000			
+Maharaja Club	Air India	Kuwait	KWI	Kozhikode	CCJ		economy	12000			
+Maharaja Club	Air India	Kuwait	KWI	Kozhikode	CCJ		business	50000			
+Maharaja Club	Air India	Kuwait	KWI	Mangalore	IXE		economy	12000			
+Maharaja Club	Air India	Kuwait	KWI	Mangalore	IXE		business	50000			
+Maharaja Club	Air India	Kuwait	KWI	Mumbai	BOM		economy	12000			
+Maharaja Club	Air India	Leh	IXL	Delhi	DEL		economy	7500			
+Maharaja Club	Air India	Leh	IXL	Delhi	DEL		premium economy	16000			
+Maharaja Club	Air India	Leh	IXL	Delhi	DEL		business	17000			
+Maharaja Club	Air India	London	LGW	Ahmedabad	AMD		economy	35000			
+Maharaja Club	Air India	London	LGW	Ahmedabad	AMD		premium economy	85000			
+Maharaja Club	Air India	London	LGW	Ahmedabad	AMD		business	100000			
+Maharaja Club	Air India	London	LGW	Amritsar	ATQ		economy	35000			
+Maharaja Club	Air India	London	LGW	Amritsar	ATQ		premium economy	85000			
+Maharaja Club	Air India	London	LGW	Amritsar	ATQ		business	100000			
+Maharaja Club	Air India	London	LHR	Bengaluru	BLR		economy	35000			
+Maharaja Club	Air India	London	LHR	Bengaluru	BLR		premium economy	85000			
+Maharaja Club	Air India	London	LHR	Bengaluru	BLR		business	100000			
+Maharaja Club	Air India	London	LHR	Mumbai	BOM		economy	35000			
+Maharaja Club	Air India	London	LHR	Mumbai	BOM		premium economy	85000			
+Maharaja Club	Air India	London	LHR	Mumbai	BOM		business	100000			
+Maharaja Club	Air India	London	LHR	Delhi	DEL		economy	35000			
+Maharaja Club	Air India	London	LHR	Delhi	DEL		premium economy	85000			
+Maharaja Club	Air India	London	LHR	Delhi	DEL		business	100000			
+Maharaja Club	Air India	Lucknow	LKO	Ras Al Khaimah	RKT		economy	12000			
+Maharaja Club	Air India	Lucknow	LKO	Ras Al Khaimah	RKT		business	50000			
+Maharaja Club	Air India	Lucknow	LKO	Riyadh	RUH		economy	12000			
+Maharaja Club	Air India	Lucknow	LKO	Riyadh	RUH		business	50000			
+Maharaja Club	Air India	Lucknow	LKO	Mumbai	BOM		economy	5000			
+Maharaja Club	Air India	Lucknow	LKO	Mumbai	BOM		premium economy	12000			
+Maharaja Club	Air India	Lucknow	LKO	Mumbai	BOM		business	23000			
+Maharaja Club	Air India	Lucknow	LKO	Delhi	DEL		economy	3500			
+Maharaja Club	Air India	Lucknow	LKO	Delhi	DEL		premium economy	10000			
+Maharaja Club	Air India	Lucknow	LKO	Delhi	DEL		business	12000			
+Maharaja Club	Air India	Lucknow	LKO	Bengaluru	BLR		economy	6500			
+Maharaja Club	Air India	Lucknow	LKO	Bengaluru	BLR		business	20000			
+Maharaja Club	Air India	Lucknow	LKO	Dubai	DXB		economy	12000			
+Maharaja Club	Air India	Lucknow	LKO	Dubai	DXB		business	50000			
+Maharaja Club	Air India	Madurai	IXM	Chennai	MAA		economy	4000			
+Maharaja Club	Air India	Madurai	IXM	Chennai	MAA		premium economy	11000			
+Maharaja Club	Air India	Madurai	IXM	Chennai	MAA		business	14000			
+Maharaja Club	Air India	Madurai	IXM	Bengaluru	BLR		economy	6500			
+Maharaja Club	Air India	Male	MLE	Delhi	DEL		economy	10000			
+Maharaja Club	Air India	Male	MLE	Delhi	DEL		premium economy	30000			
+Maharaja Club	Air India	Male	MLE	Delhi	DEL		business	40000			
+Maharaja Club	Air India	Mangalore	IXE	Jeddah	JED		economy	12000			
+Maharaja Club	Air India	Mangalore	IXE	Jeddah	JED		business	50000			
+Maharaja Club	Air India	Mangalore	IXE	Kuwait	KWI		economy	12000			
+Maharaja Club	Air India	Mangalore	IXE	Kuwait	KWI		business	50000			
+Maharaja Club	Air India	Mangalore	IXE	Muscat	MCT		economy	12000			
+Maharaja Club	Air India	Mangalore	IXE	Muscat	MCT		business	50000			
+Maharaja Club	Air India	Mangalore	IXE	Ras Al Khaimah	RKT		economy	12000			
+Maharaja Club	Air India	Mangalore	IXE	Thiruvananthapuram	TRV		economy	5000			
+Maharaja Club	Air India	Mangalore	IXE	Thiruvananthapuram	TRV		business	17000			
+Maharaja Club	Air India	Mangalore	IXE	Bahrain	BAH		economy	12000			
+Maharaja Club	Air India	Mangalore	IXE	Bahrain	BAH		business	50000			
+Maharaja Club	Air India	Mangalore	IXE	Bengaluru	BLR		economy	2500			
+Maharaja Club	Air India	Mangalore	IXE	Bengaluru	BLR		business	10000			
+Maharaja Club	Air India	Mangalore	IXE	Delhi	DEL		economy	7000			
+Maharaja Club	Air India	Mangalore	IXE	Delhi	DEL		business	21000			
+Maharaja Club	Air India	Mangalore	IXE	Doha	DOH		economy	12000			
+Maharaja Club	Air India	Mangalore	IXE	Doha	DOH		business	50000			
+Maharaja Club	Air India	Mangalore	IXE	Dubai	DXB		economy	12000			
+Maharaja Club	Air India	Mangalore	IXE	Dubai	DXB		business	50000			
+Maharaja Club	Air India	Mangalore	IXE	Hyderabad	HYD		economy	8500			
+Maharaja Club	Air India	Mangalore	IXE	Mumbai	BOM		economy	6500			
+Maharaja Club	Air India	Mangalore	IXE	Mumbai	BOM		business	17000			
+Maharaja Club	Air India	Mauritius	MRU	Mumbai	BOM		economy	12000			
+Maharaja Club	Air India	Mauritius	MRU	Mumbai	BOM		premium economy	40000			
+Maharaja Club	Air India	Mauritius	MRU	Mumbai	BOM		business	50000			
+Maharaja Club	Air India	Melbourne	MEL	Delhi	DEL		economy	40000			
+Maharaja Club	Air India	Melbourne	MEL	Delhi	DEL		premium economy	100000			
+Maharaja Club	Air India	Melbourne	MEL	Delhi	DEL		business	130000			
+Maharaja Club	Air India	Metro Manila	MNL	Delhi	DEL		economy	12000			
+Maharaja Club	Air India	Metro Manila	MNL	Delhi	DEL		premium economy	45000			
+Maharaja Club	Air India	Metro Manila	MNL	Delhi	DEL		business	50000			
+Maharaja Club	Air India	Milan	MXP	Delhi	DEL		economy	35000			
+Maharaja Club	Air India	Milan	MXP	Delhi	DEL		premium economy	85000			
+Maharaja Club	Air India	Milan	MXP	Delhi	DEL		business	100000			
+Maharaja Club	Air India	Mumbai	BOM	Kolkata	CCU		economy	5000			
+Maharaja Club	Air India	Mumbai	BOM	Kolkata	CCU		premium economy	15000			
+Maharaja Club	Air India	Mumbai	BOM	Kolkata	CCU		business	25000			
+Maharaja Club	Air India	Mumbai	BOM	Coimbatore	CJB		economy	4500			
+Maharaja Club	Air India	Mumbai	BOM	Coimbatore	CJB		premium economy	13000			
+Maharaja Club	Air India	Mumbai	BOM	Coimbatore	CJB		business	19000			
+Maharaja Club	Air India	Mumbai	BOM	Colombo	CMB		economy	10000			
+Maharaja Club	Air India	Mumbai	BOM	Colombo	CMB		premium economy	30000			
+Maharaja Club	Air India	Mumbai	BOM	Colombo	CMB		business	40000			
+Maharaja Club	Air India	Mumbai	BOM	Kochi	COK		economy	5500			
+Maharaja Club	Air India	Mumbai	BOM	Kochi	COK		premium economy	16000			
+Maharaja Club	Air India	Mumbai	BOM	Kochi	COK		business	23000			
+Maharaja Club	Air India	Mumbai	BOM	Dhaka	DAC		economy	10000			
+Maharaja Club	Air India	Mumbai	BOM	Dhaka	DAC		premium economy	30000			
+Maharaja Club	Air India	Mumbai	BOM	Dhaka	DAC		business	40000			
+Maharaja Club	Air India	Mumbai	BOM	Dehra Dun	DED		economy	6000			
+Maharaja Club	Air India	Mumbai	BOM	Dehra Dun	DED		premium economy	15000			
+Maharaja Club	Air India	Mumbai	BOM	Dehra Dun	DED		business	27000			
+Maharaja Club	Air India	Mumbai	BOM	Delhi	DEL		economy	5000			
+Maharaja Club	Air India	Mumbai	BOM	Delhi	DEL		premium economy	15000			
+Maharaja Club	Air India	Mumbai	BOM	Delhi	DEL		business	20000			
+Maharaja Club	Air India	Mumbai	BOM	Dammam	DMM		economy	12000			
+Maharaja Club	Air India	Mumbai	BOM	Dammam	DMM		premium economy	40000			
+Maharaja Club	Air India	Mumbai	BOM	Dammam	DMM		business	50000			
+Maharaja Club	Air India	Mumbai	BOM	Doha	DOH		economy	12000			
+Maharaja Club	Air India	Mumbai	BOM	Doha	DOH		premium economy	40000			
+Maharaja Club	Air India	Mumbai	BOM	Doha	DOH		business	50000			
+Maharaja Club	Air India	Mumbai	BOM	Dubai	DXB		economy	12000			
+Maharaja Club	Air India	Mumbai	BOM	Dubai	DXB		premium economy	40000			
+Maharaja Club	Air India	Mumbai	BOM	Dubai	DXB		business	50000			
+Maharaja Club	Air India	Mumbai	BOM	New York	EWR		economy	40000			
+Maharaja Club	Air India	Mumbai	BOM	New York	EWR		premium economy	100000			
+Maharaja Club	Air India	Mumbai	BOM	New York	EWR		business	130000			
+Maharaja Club	Air India	Mumbai	BOM	Frankfurt	FRA		economy	35000			
+Maharaja Club	Air India	Mumbai	BOM	Frankfurt	FRA		premium economy	85000			
+Maharaja Club	Air India	Mumbai	BOM	Frankfurt	FRA		business	100000			
+Maharaja Club	Air India	Mumbai	BOM	Goa	GOI		economy	3000			
+Maharaja Club	Air India	Mumbai	BOM	Goa	GOI		premium economy	10000			
+Maharaja Club	Air India	Mumbai	BOM	Goa	GOI		business	15000			
+Maharaja Club	Air India	Mumbai	BOM	Tokyo	HND		economy	30000			
+Maharaja Club	Air India	Mumbai	BOM	Tokyo	HND		premium economy	75000			
+Maharaja Club	Air India	Mumbai	BOM	Tokyo	HND		business	90000			
+Maharaja Club	Air India	Mumbai	BOM	Hirasar Rajkot	HSR		economy	3000			
+Maharaja Club	Air India	Mumbai	BOM	Hirasar Rajkot	HSR		premium economy	9000			
+Maharaja Club	Air India	Mumbai	BOM	Hirasar Rajkot	HSR		business	14000			
+Maharaja Club	Air India	Mumbai	BOM	Hyderabad	HYD		economy	3500			
+Maharaja Club	Air India	Mumbai	BOM	Hyderabad	HYD		premium economy	8000			
+Maharaja Club	Air India	Mumbai	BOM	Hyderabad	HYD		business	14000			
+Maharaja Club	Air India	Mumbai	BOM	Indore	IDR		economy	4000			
+Maharaja Club	Air India	Mumbai	BOM	Indore	IDR		premium economy	10000			
+Maharaja Club	Air India	Mumbai	BOM	Indore	IDR		business	16000			
+Maharaja Club	Air India	Mumbai	BOM	Chandigarh	IXC		economy	5500			
+Maharaja Club	Air India	Mumbai	BOM	Chandigarh	IXC		premium economy	12000			
+Maharaja Club	Air India	Mumbai	BOM	Chandigarh	IXC		business	19000			
+Maharaja Club	Air India	Mumbai	BOM	Jaipur	JAI		economy	5000			
+Maharaja Club	Air India	Mumbai	BOM	Jaipur	JAI		premium economy	13000			
+Maharaja Club	Air India	Mumbai	BOM	Jaipur	JAI		business	17000			
+Maharaja Club	Air India	Mumbai	BOM	Jodhpur	JDH		economy	5500			
+Maharaja Club	Air India	Mumbai	BOM	Jodhpur	JDH		premium economy	13000			
+Maharaja Club	Air India	Mumbai	BOM	Jodhpur	JDH		business	20000			
+Maharaja Club	Air India	Mumbai	BOM	Jeddah	JED		economy	12000			
+Maharaja Club	Air India	Mumbai	BOM	Jeddah	JED		premium economy	40000			
+Maharaja Club	Air India	Mumbai	BOM	Jeddah	JED		business	50000			
+Maharaja Club	Air India	Mumbai	BOM	New York	JFK		economy	40000			
+Maharaja Club	Air India	Mumbai	BOM	New York	JFK		premium economy	100000			
+Maharaja Club	Air India	Mumbai	BOM	New York	JFK		business	130000			
+Maharaja Club	Air India	Mumbai	BOM	Jamnagar	JGA		economy	5500			
+Maharaja Club	Air India	Mumbai	BOM	Jamnagar	JGA		premium economy	13000			
+Maharaja Club	Air India	Mumbai	BOM	Jamnagar	JGA		business	18000			
+Maharaja Club	Air India	Mumbai	BOM	Jaisalmer	JSA		economy	5500			
+Maharaja Club	Air India	Mumbai	BOM	Jaisalmer	JSA		premium economy	13000			
+Maharaja Club	Air India	Mumbai	BOM	Jaisalmer	JSA		business	20000			
+Maharaja Club	Air India	Mumbai	BOM	London	LHR		economy	35000			
+Maharaja Club	Air India	Mumbai	BOM	London	LHR		premium economy	85000			
+Maharaja Club	Air India	Mumbai	BOM	London	LHR		business	100000			
+Maharaja Club	Air India	Mumbai	BOM	Lucknow	LKO		economy	5000			
+Maharaja Club	Air India	Mumbai	BOM	Lucknow	LKO		premium economy	12000			
+Maharaja Club	Air India	Mumbai	BOM	Lucknow	LKO		business	23000			
+Maharaja Club	Air India	Mumbai	BOM	Chennai	MAA		economy	4500			
+Maharaja Club	Air India	Mumbai	BOM	Chennai	MAA		premium economy	13000			
+Maharaja Club	Air India	Mumbai	BOM	Chennai	MAA		business	19000			
+Maharaja Club	Air India	Mumbai	BOM	Mauritius	MRU		economy	12000			
+Maharaja Club	Air India	Mumbai	BOM	Mauritius	MRU		premium economy	40000			
+Maharaja Club	Air India	Mumbai	BOM	Mauritius	MRU		business	50000			
+Maharaja Club	Air India	Mumbai	BOM	Nagpur	NAG		economy	4000			
+Maharaja Club	Air India	Mumbai	BOM	Nagpur	NAG		premium economy	12000			
+Maharaja Club	Air India	Mumbai	BOM	Nagpur	NAG		business	16000			
+Maharaja Club	Air India	Mumbai	BOM	Patna	PAT		economy	7000			
+Maharaja Club	Air India	Mumbai	BOM	Patna	PAT		premium economy	15000			
+Maharaja Club	Air India	Mumbai	BOM	Patna	PAT		business	19000			
+Maharaja Club	Air India	Mumbai	BOM	Riyadh	RUH		economy	12000			
+Maharaja Club	Air India	Mumbai	BOM	Riyadh	RUH		premium economy	40000			
+Maharaja Club	Air India	Mumbai	BOM	Riyadh	RUH		business	50000			
+Maharaja Club	Air India	Mumbai	BOM	Singapore	SIN		economy	12000			
+Maharaja Club	Air India	Mumbai	BOM	Singapore	SIN		premium economy	45000			
+Maharaja Club	Air India	Mumbai	BOM	Singapore	SIN		business	50000			
+Maharaja Club	Air India	Mumbai	BOM	Srinagar	SXR		economy	7500			
+Maharaja Club	Air India	Mumbai	BOM	Srinagar	SXR		premium economy	20000			
+Maharaja Club	Air India	Mumbai	BOM	Srinagar	SXR		business	28000			
+Maharaja Club	Air India	Mumbai	BOM	Thiruvananthapuram	TRV		economy	6500			
+Maharaja Club	Air India	Mumbai	BOM	Thiruvananthapuram	TRV		premium economy	14000			
+Maharaja Club	Air India	Mumbai	BOM	Thiruvananthapuram	TRV		business	19000			
+Maharaja Club	Air India	Mumbai	BOM	Udaipur	UDR		economy	4000			
+Maharaja Club	Air India	Mumbai	BOM	Udaipur	UDR		premium economy	12000			
+Maharaja Club	Air India	Mumbai	BOM	Udaipur	UDR		business	17000			
+Maharaja Club	Air India	Mumbai	BOM	Vijayawada	VGA		economy	4000			
+Maharaja Club	Air India	Mumbai	BOM	Vijayawada	VGA		premium economy	10000			
+Maharaja Club	Air India	Mumbai	BOM	Vijayawada	VGA		business	17000			
+Maharaja Club	Air India	Mumbai	BOM	Varanasi	VNS		economy	5000			
+Maharaja Club	Air India	Mumbai	BOM	Varanasi	VNS		premium economy	12000			
+Maharaja Club	Air India	Mumbai	BOM	Varanasi	VNS		business	23000			
+Maharaja Club	Air India	Mumbai	BOM	Toronto	YYZ		economy	50000			
+Maharaja Club	Air India	Mumbai	BOM	Toronto	YYZ		premium economy	110000			
+Maharaja Club	Air India	Mumbai	BOM	Toronto	YYZ		business	130000			
+Maharaja Club	Air India	Mumbai	BOM	Goa	GOX		economy	2500			
+Maharaja Club	Air India	Mumbai	BOM	Goa	GOX		business	15000			
+Maharaja Club	Air India	Mumbai	BOM	Kannur	CNN		economy	6000			
+Maharaja Club	Air India	Mumbai	BOM	Kuwait	KWI		economy	12000			
+Maharaja Club	Air India	Mumbai	BOM	Mangalore	IXE		economy	6500			
+Maharaja Club	Air India	Mumbai	BOM	Mangalore	IXE		business	17000			
+Maharaja Club	Air India	Mumbai	BOM	Muscat	MCT		economy	12000			
+Maharaja Club	Air India	Mumbai	BOM	Muscat	MCT		business	50000			
+Maharaja Club	Air India	Mumbai	BOM	Ranchi	IXR		economy	8000			
+Maharaja Club	Air India	Mumbai	BOM	Ranchi	IXR		business	18000			
+Maharaja Club	Air India	Mumbai	BOM	Sharjah	SHJ		economy	12000			
+Maharaja Club	Air India	Mumbai	BOM	Sharjah	SHJ		business	50000			
+Maharaja Club	Air India	Mumbai	BOM	Visakhapatnam	VTZ		economy	6500			
+Maharaja Club	Air India	Mumbai	BOM	Ahmedabad	AMD		economy	4000			
+Maharaja Club	Air India	Mumbai	BOM	Ahmedabad	AMD		premium economy	10000			
+Maharaja Club	Air India	Mumbai	BOM	Ahmedabad	AMD		business	12000			
+Maharaja Club	Air India	Mumbai	BOM	Amritsar	ATQ		economy	5500			
+Maharaja Club	Air India	Mumbai	BOM	Amritsar	ATQ		premium economy	12000			
+Maharaja Club	Air India	Mumbai	BOM	Amritsar	ATQ		business	21000			
+Maharaja Club	Air India	Mumbai	BOM	Bhubaneswar	BBI		economy	8000			
+Maharaja Club	Air India	Mumbai	BOM	Bhubaneswar	BBI		business	18000			
+Maharaja Club	Air India	Mumbai	BOM	Vadodara	BDQ		economy	3500			
+Maharaja Club	Air India	Mumbai	BOM	Vadodara	BDQ		premium economy	8000			
+Maharaja Club	Air India	Mumbai	BOM	Vadodara	BDQ		business	11000			
+Maharaja Club	Air India	Mumbai	BOM	Bhuj	BHJ		economy	5000			
+Maharaja Club	Air India	Mumbai	BOM	Bhuj	BHJ		premium economy	11000			
+Maharaja Club	Air India	Mumbai	BOM	Bhuj	BHJ		business	17000			
+Maharaja Club	Air India	Mumbai	BOM	Bhopal	BHO		economy	4500			
+Maharaja Club	Air India	Mumbai	BOM	Bhopal	BHO		premium economy	11000			
+Maharaja Club	Air India	Mumbai	BOM	Bhopal	BHO		business	16000			
+Maharaja Club	Air India	Mumbai	BOM	Bangkok	BKK		economy	12000			
+Maharaja Club	Air India	Mumbai	BOM	Bangkok	BKK		premium economy	45000			
+Maharaja Club	Air India	Mumbai	BOM	Bangkok	BKK		business	50000			
+Maharaja Club	Air India	Mumbai	BOM	Bengaluru	BLR		economy	4000			
+Maharaja Club	Air India	Mumbai	BOM	Bengaluru	BLR		premium economy	12000			
+Maharaja Club	Air India	Mumbai	BOM	Bengaluru	BLR		business	19000			
+Maharaja Club	Air India	Mumbai	BOM	Abu Dhabi	AUH		economy	12000			
+Maharaja Club	Air India	Mumbai	BOM	Abu Dhabi	AUH		business	50000			
+Maharaja Club	Air India	Muscat	MCT	Thiruvananthapuram	TRV		economy	12000			
+Maharaja Club	Air India	Muscat	MCT	Thiruvananthapuram	TRV		business	50000			
+Maharaja Club	Air India	Muscat	MCT	Tiruchirapalli	TRZ		economy	12000			
+Maharaja Club	Air India	Muscat	MCT	Tiruchirapalli	TRZ		business	50000			
+Maharaja Club	Air India	Muscat	MCT	Delhi	DEL		economy	12000			
+Maharaja Club	Air India	Muscat	MCT	Delhi	DEL		business	50000			
+Maharaja Club	Air India	Muscat	MCT	Kannur	CNN		economy	12000			
+Maharaja Club	Air India	Muscat	MCT	Kannur	CNN		business	50000			
+Maharaja Club	Air India	Muscat	MCT	Kochi	COK		economy	12000			
+Maharaja Club	Air India	Muscat	MCT	Kochi	COK		business	50000			
+Maharaja Club	Air India	Muscat	MCT	Kozhikode	CCJ		economy	12000			
+Maharaja Club	Air India	Muscat	MCT	Kozhikode	CCJ		business	50000			
+Maharaja Club	Air India	Muscat	MCT	Mangalore	IXE		economy	12000			
+Maharaja Club	Air India	Muscat	MCT	Mangalore	IXE		business	50000			
+Maharaja Club	Air India	Muscat	MCT	Mumbai	BOM		economy	12000			
+Maharaja Club	Air India	Muscat	MCT	Mumbai	BOM		business	50000			
+Maharaja Club	Air India	Nagpur	NAG	Mumbai	BOM		economy	4000			
+Maharaja Club	Air India	Nagpur	NAG	Mumbai	BOM		premium economy	12000			
+Maharaja Club	Air India	Nagpur	NAG	Mumbai	BOM		business	16000			
+Maharaja Club	Air India	Nagpur	NAG	Delhi	DEL		economy	5000			
+Maharaja Club	Air India	Nagpur	NAG	Delhi	DEL		premium economy	11000			
+Maharaja Club	Air India	Nagpur	NAG	Delhi	DEL		business	20000			
+Maharaja Club	Air India	Nagpur	NAG	Bengaluru	BLR		economy	5000			
+Maharaja Club	Air India	Nagpur	NAG	Bengaluru	BLR		business	14000			
+Maharaja Club	Air India	Navi Mumbai	NMI	Abu Dhabi	AUH		economy	12000			
+Maharaja Club	Air India	Navi Mumbai	NMI	Bengaluru	BLR		economy	5500			
+Maharaja Club	Air India	Navi Mumbai	NMI	Bengaluru	BLR		business	16000			
+Maharaja Club	Air India	Navi Mumbai	NMI	Bhopal	BHO		economy	7000			
+Maharaja Club	Air India	Navi Mumbai	NMI	Delhi	DEL		economy	5500			
+Maharaja Club	Air India	Navi Mumbai	NMI	Delhi	DEL		business	18000			
+Maharaja Club	Air India	Navi Mumbai	NMI	Hyderabad	HYD		economy	5500			
+Maharaja Club	Air India	Navi Mumbai	NMI	Hyderabad	HYD		business	16000			
+Maharaja Club	Air India	New York	EWR	Mumbai	BOM		economy	40000			
+Maharaja Club	Air India	New York	EWR	Mumbai	BOM		premium economy	100000			
+Maharaja Club	Air India	New York	EWR	Mumbai	BOM		business	130000			
+Maharaja Club	Air India	New York	EWR	Delhi	DEL		economy	40000			
+Maharaja Club	Air India	New York	EWR	Delhi	DEL		premium economy	100000			
+Maharaja Club	Air India	New York	EWR	Delhi	DEL		business	130000			
+Maharaja Club	Air India	New York	JFK	Mumbai	BOM		economy	40000			
+Maharaja Club	Air India	New York	JFK	Mumbai	BOM		premium economy	100000			
+Maharaja Club	Air India	New York	JFK	Mumbai	BOM		business	130000			
+Maharaja Club	Air India	New York	JFK	Delhi	DEL		economy	40000			
+Maharaja Club	Air India	New York	JFK	Delhi	DEL		premium economy	100000			
+Maharaja Club	Air India	New York	JFK	Delhi	DEL		business	130000			
+Maharaja Club	Air India	Paris	CDG	Delhi	DEL		economy	35000			
+Maharaja Club	Air India	Paris	CDG	Delhi	DEL		premium economy	85000			
+Maharaja Club	Air India	Paris	CDG	Delhi	DEL		business	100000			
+Maharaja Club	Air India	Patna	PAT	Mumbai	BOM		economy	7000			
+Maharaja Club	Air India	Patna	PAT	Mumbai	BOM		premium economy	15000			
+Maharaja Club	Air India	Patna	PAT	Mumbai	BOM		business	19000			
+Maharaja Club	Air India	Patna	PAT	Delhi	DEL		economy	5000			
+Maharaja Club	Air India	Patna	PAT	Delhi	DEL		premium economy	14000			
+Maharaja Club	Air India	Patna	PAT	Delhi	DEL		business	17000			
+Maharaja Club	Air India	Patna	PAT	Bengaluru	BLR		economy	8500			
+Maharaja Club	Air India	Patna	PAT	Bengaluru	BLR		business	20000			
+Maharaja Club	Air India	Phuket	HKT	Hyderabad	HYD		economy	12000			
+Maharaja Club	Air India	Phuket	HKT	Hyderabad	HYD		business	50000			
+Maharaja Club	Air India	Phuket	HKT	Delhi	DEL		economy	12000			
+Maharaja Club	Air India	Phuket	HKT	Delhi	DEL		premium economy	45000			
+Maharaja Club	Air India	Phuket	HKT	Delhi	DEL		business	50000			
+Maharaja Club	Air India	Phuket	HKT	Bengaluru	BLR		economy	12000			
+Maharaja Club	Air India	Port Blair	IXZ	Delhi	DEL		economy	10000			
+Maharaja Club	Air India	Port Blair	IXZ	Delhi	DEL		premium economy	23000			
+Maharaja Club	Air India	Port Blair	IXZ	Delhi	DEL		business	30000			
+Maharaja Club	Air India	Port Blair	IXZ	Bengaluru	BLR		economy	7500			
+Maharaja Club	Air India	Port Blair	IXZ	Bengaluru	BLR		business	19000			
+Maharaja Club	Air India	Port Blair	IXZ	Bhubaneswar	BBI		economy	8000			
+Maharaja Club	Air India	Port Blair	IXZ	Kolkata	CCU		economy	7000			
+Maharaja Club	Air India	Port Blair	IXZ	Kolkata	CCU		business	17000			
+Maharaja Club	Air India	Pune	PNQ	Delhi	DEL		economy	6000			
+Maharaja Club	Air India	Pune	PNQ	Delhi	DEL		premium economy	14000			
+Maharaja Club	Air India	Pune	PNQ	Delhi	DEL		business	23000			
+Maharaja Club	Air India	Pune	PNQ	Abu Dhabi	AUH		economy	12000			
+Maharaja Club	Air India	Pune	PNQ	Abu Dhabi	AUH		business	50000			
+Maharaja Club	Air India	Pune	PNQ	Bangkok	BKK		economy	12000			
+Maharaja Club	Air India	Pune	PNQ	Bangkok	BKK		business	50000			
+Maharaja Club	Air India	Pune	PNQ	Bengaluru	BLR		economy	5500			
+Maharaja Club	Air India	Pune	PNQ	Bengaluru	BLR		business	14000			
+Maharaja Club	Air India	Pune	PNQ	Bhubaneswar	BBI		economy	8500			
+Maharaja Club	Air India	Pune	PNQ	Bhubaneswar	BBI		business	20000			
+Maharaja Club	Air India	Pune	PNQ	Chennai	MAA		economy	5500			
+Maharaja Club	Air India	Pune	PNQ	Chennai	MAA		business	17000			
+Maharaja Club	Air India	Pune	PNQ	Hyderabad	HYD		economy	4500			
+Maharaja Club	Air India	Pune	PNQ	Hyderabad	HYD		business	13000			
+Maharaja Club	Air India	Pune	PNQ	Kochi	COK		economy	6000			
+Maharaja Club	Air India	Pune	PNQ	Kochi	COK		business	14000			
+Maharaja Club	Air India	Pune	PNQ	Kolkata	CCU		economy	9000			
+Maharaja Club	Air India	Raipur	RPR	Delhi	DEL		economy	5000			
+Maharaja Club	Air India	Raipur	RPR	Delhi	DEL		premium economy	14000			
+Maharaja Club	Air India	Raipur	RPR	Delhi	DEL		business	16000			
+Maharaja Club	Air India	Ranchi	IXR	Bengaluru	BLR		economy	8000			
+Maharaja Club	Air India	Ranchi	IXR	Bengaluru	BLR		business	18000			
+Maharaja Club	Air India	Ranchi	IXR	Delhi	DEL		economy	6500			
+Maharaja Club	Air India	Ranchi	IXR	Delhi	DEL		business	18000			
+Maharaja Club	Air India	Ranchi	IXR	Mumbai	BOM		economy	8000			
+Maharaja Club	Air India	Ranchi	IXR	Mumbai	BOM		business	18000			
+Maharaja Club	Air India	Ras Al Khaimah	RKT	Kannur	CNN		economy	12000			
+Maharaja Club	Air India	Ras Al Khaimah	RKT	Kannur	CNN		business	50000			
+Maharaja Club	Air India	Ras Al Khaimah	RKT	Kochi	COK		economy	12000			
+Maharaja Club	Air India	Ras Al Khaimah	RKT	Kochi	COK		business	50000			
+Maharaja Club	Air India	Ras Al Khaimah	RKT	Kozhikode	CCJ		economy	12000			
+Maharaja Club	Air India	Ras Al Khaimah	RKT	Kozhikode	CCJ		business	50000			
+Maharaja Club	Air India	Ras Al Khaimah	RKT	Lucknow	LKO		economy	12000			
+Maharaja Club	Air India	Ras Al Khaimah	RKT	Lucknow	LKO		business	50000			
+Maharaja Club	Air India	Ras Al Khaimah	RKT	Mangalore	IXE		economy	12000			
+Maharaja Club	Air India	Riyadh	RUH	Mumbai	BOM		economy	12000			
+Maharaja Club	Air India	Riyadh	RUH	Mumbai	BOM		premium economy	40000			
+Maharaja Club	Air India	Riyadh	RUH	Mumbai	BOM		business	50000			
+Maharaja Club	Air India	Riyadh	RUH	Delhi	DEL		economy	12000			
+Maharaja Club	Air India	Riyadh	RUH	Delhi	DEL		premium economy	40000			
+Maharaja Club	Air India	Riyadh	RUH	Delhi	DEL		business	50000			
+Maharaja Club	Air India	Riyadh	RUH	Bengaluru	BLR		economy	12000			
+Maharaja Club	Air India	Riyadh	RUH	Bengaluru	BLR		business	50000			
+Maharaja Club	Air India	Riyadh	RUH	Kannur	CNN		economy	12000			
+Maharaja Club	Air India	Riyadh	RUH	Kannur	CNN		business	50000			
+Maharaja Club	Air India	Riyadh	RUH	Kozhikode	CCJ		economy	12000			
+Maharaja Club	Air India	Riyadh	RUH	Kozhikode	CCJ		business	50000			
+Maharaja Club	Air India	Riyadh	RUH	Lucknow	LKO		economy	12000			
+Maharaja Club	Air India	Riyadh	RUH	Lucknow	LKO		business	50000			
+Maharaja Club	Air India	Rome	FCO	Delhi	DEL		economy	35000			
+Maharaja Club	Air India	Rome	FCO	Delhi	DEL		premium economy	85000			
+Maharaja Club	Air India	Rome	FCO	Delhi	DEL		business	100000			
+Maharaja Club	Air India	Salalah	SLL	Kochi	COK		economy	12000			
+Maharaja Club	Air India	Salalah	SLL	Kochi	COK		business	50000			
+Maharaja Club	Air India	Salalah	SLL	Kozhikode	CCJ		economy	12000			
+Maharaja Club	Air India	Salalah	SLL	Kozhikode	CCJ		business	50000			
+Maharaja Club	Air India	San Francisco	SFO	Delhi	DEL		economy	40000			
+Maharaja Club	Air India	San Francisco	SFO	Delhi	DEL		premium economy	100000			
+Maharaja Club	Air India	San Francisco	SFO	Delhi	DEL		business	130000			
+Maharaja Club	Air India	Seoul	ICN	Delhi	DEL		economy	30000			
+Maharaja Club	Air India	Seoul	ICN	Delhi	DEL		premium economy	75000			
+Maharaja Club	Air India	Seoul	ICN	Delhi	DEL		business	90000			
+Maharaja Club	Air India	Shanghai	PVG	Delhi	DEL		economy	30000			
+Maharaja Club	Air India	Shanghai	PVG	Delhi	DEL		premium economy	75000			
+Maharaja Club	Air India	Shanghai	PVG	Delhi	DEL		business	90000			
+Maharaja Club	Air India	Sharjah	SHJ	Thiruvananthapuram	TRV		economy	12000			
+Maharaja Club	Air India	Sharjah	SHJ	Thiruvananthapuram	TRV		business	50000			
+Maharaja Club	Air India	Sharjah	SHJ	Tiruchirapalli	TRZ		economy	12000			
+Maharaja Club	Air India	Sharjah	SHJ	Tiruchirapalli	TRZ		business	50000			
+Maharaja Club	Air India	Sharjah	SHJ	Varanasi	VNS		economy	12000			
+Maharaja Club	Air India	Sharjah	SHJ	Varanasi	VNS		business	50000			
+Maharaja Club	Air India	Sharjah	SHJ	Vijayawada	VGA		economy	12000			
+Maharaja Club	Air India	Sharjah	SHJ	Vijayawada	VGA		business	50000			
+Maharaja Club	Air India	Sharjah	SHJ	Amritsar	ATQ		economy	12000			
+Maharaja Club	Air India	Sharjah	SHJ	Amritsar	ATQ		business	50000			
+Maharaja Club	Air India	Sharjah	SHJ	Chandigarh	IXC		economy	12000			
+Maharaja Club	Air India	Sharjah	SHJ	Delhi	DEL		economy	12000			
+Maharaja Club	Air India	Sharjah	SHJ	Delhi	DEL		business	50000			
+Maharaja Club	Air India	Sharjah	SHJ	Indore	IDR		economy	12000			
+Maharaja Club	Air India	Sharjah	SHJ	Indore	IDR		business	50000			
+Maharaja Club	Air India	Sharjah	SHJ	Kannur	CNN		economy	12000			
+Maharaja Club	Air India	Sharjah	SHJ	Kannur	CNN		business	50000			
+Maharaja Club	Air India	Sharjah	SHJ	Kochi	COK		economy	12000			
+Maharaja Club	Air India	Sharjah	SHJ	Kochi	COK		business	50000			
+Maharaja Club	Air India	Sharjah	SHJ	Kozhikode	CCJ		economy	12000			
+Maharaja Club	Air India	Sharjah	SHJ	Kozhikode	CCJ		business	50000			
+Maharaja Club	Air India	Sharjah	SHJ	Mumbai	BOM		economy	12000			
+Maharaja Club	Air India	Sharjah	SHJ	Mumbai	BOM		business	50000			
+Maharaja Club	Air India	Singapore	SIN	Tiruchirapalli	TRZ		economy	12000			
+Maharaja Club	Air India	Singapore	SIN	Tiruchirapalli	TRZ		business	50000			
+Maharaja Club	Air India	Singapore	SIN	Mumbai	BOM		economy	12000			
+Maharaja Club	Air India	Singapore	SIN	Mumbai	BOM		premium economy	45000			
+Maharaja Club	Air India	Singapore	SIN	Mumbai	BOM		business	50000			
+Maharaja Club	Air India	Singapore	SIN	Delhi	DEL		economy	12000			
+Maharaja Club	Air India	Singapore	SIN	Delhi	DEL		premium economy	45000			
+Maharaja Club	Air India	Singapore	SIN	Delhi	DEL		business	50000			
+Maharaja Club	Air India	Singapore	SIN	Chennai	MAA		economy	12000			
+Maharaja Club	Air India	Singapore	SIN	Chennai	MAA		premium economy	45000			
+Maharaja Club	Air India	Singapore	SIN	Chennai	MAA		business	50000			
+Maharaja Club	Air India	Srinagar	SXR	Mumbai	BOM		economy	7500			
+Maharaja Club	Air India	Srinagar	SXR	Mumbai	BOM		premium economy	20000			
+Maharaja Club	Air India	Srinagar	SXR	Mumbai	BOM		business	28000			
+Maharaja Club	Air India	Srinagar	SXR	Delhi	DEL		economy	7000			
+Maharaja Club	Air India	Srinagar	SXR	Delhi	DEL		premium economy	13000			
+Maharaja Club	Air India	Srinagar	SXR	Delhi	DEL		business	14000			
+Maharaja Club	Air India	Srinagar	SXR	Bengaluru	BLR		economy	10500			
+Maharaja Club	Air India	Srinagar	SXR	Bengaluru	BLR		business	21000			
+Maharaja Club	Air India	Surat	STV	Bengaluru	BLR		economy	6000			
+Maharaja Club	Air India	Surat	STV	Bengaluru	BLR		business	18000			
+Maharaja Club	Air India	Surat	STV	Delhi	DEL		economy	6500			
+Maharaja Club	Air India	Surat	STV	Delhi	DEL		business	14000			
+Maharaja Club	Air India	Surat	STV	Dubai	DXB		economy	12000			
+Maharaja Club	Air India	Surat	STV	Dubai	DXB		business	50000			
+Maharaja Club	Air India	Sydney	SYD	Delhi	DEL		economy	40000			
+Maharaja Club	Air India	Sydney	SYD	Delhi	DEL		premium economy	100000			
+Maharaja Club	Air India	Sydney	SYD	Delhi	DEL		business	130000			
+Maharaja Club	Air India	Thiruvananthapuram	TRV	Mumbai	BOM		economy	6500			
+Maharaja Club	Air India	Thiruvananthapuram	TRV	Mumbai	BOM		premium economy	14000			
+Maharaja Club	Air India	Thiruvananthapuram	TRV	Mumbai	BOM		business	19000			
+Maharaja Club	Air India	Thiruvananthapuram	TRV	Delhi	DEL		economy	7000			
+Maharaja Club	Air India	Thiruvananthapuram	TRV	Delhi	DEL		premium economy	16000			
+Maharaja Club	Air India	Thiruvananthapuram	TRV	Delhi	DEL		business	32000			
+Maharaja Club	Air India	Thiruvananthapuram	TRV	Abu Dhabi	AUH		economy	12000			
+Maharaja Club	Air India	Thiruvananthapuram	TRV	Abu Dhabi	AUH		business	50000			
+Maharaja Club	Air India	Thiruvananthapuram	TRV	Bahrain	BAH		economy	12000			
+Maharaja Club	Air India	Thiruvananthapuram	TRV	Bengaluru	BLR		economy	4000			
+Maharaja Club	Air India	Thiruvananthapuram	TRV	Bengaluru	BLR		business	13000			
+Maharaja Club	Air India	Thiruvananthapuram	TRV	Dammam	DMM		economy	12000			
+Maharaja Club	Air India	Thiruvananthapuram	TRV	Dammam	DMM		business	50000			
+Maharaja Club	Air India	Thiruvananthapuram	TRV	Doha	DOH		economy	12000			
+Maharaja Club	Air India	Thiruvananthapuram	TRV	Doha	DOH		business	50000			
+Maharaja Club	Air India	Thiruvananthapuram	TRV	Dubai	DXB		economy	12000			
+Maharaja Club	Air India	Thiruvananthapuram	TRV	Dubai	DXB		business	50000			
+Maharaja Club	Air India	Thiruvananthapuram	TRV	Kannur	CNN		economy	2500			
+Maharaja Club	Air India	Thiruvananthapuram	TRV	Kannur	CNN		business	9000			
+Maharaja Club	Air India	Thiruvananthapuram	TRV	Mangalore	IXE		economy	5000			
+Maharaja Club	Air India	Thiruvananthapuram	TRV	Mangalore	IXE		business	17000			
+Maharaja Club	Air India	Thiruvananthapuram	TRV	Muscat	MCT		economy	12000			
+Maharaja Club	Air India	Thiruvananthapuram	TRV	Muscat	MCT		business	50000			
+Maharaja Club	Air India	Thiruvananthapuram	TRV	Sharjah	SHJ		economy	12000			
+Maharaja Club	Air India	Thiruvananthapuram	TRV	Sharjah	SHJ		business	50000			
+Maharaja Club	Air India	Tiruchirapalli	TRZ	Bengaluru	BLR		economy	2500			
+Maharaja Club	Air India	Tiruchirapalli	TRZ	Bengaluru	BLR		business	10000			
+Maharaja Club	Air India	Tiruchirapalli	TRZ	Dubai	DXB		economy	12000			
+Maharaja Club	Air India	Tiruchirapalli	TRZ	Dubai	DXB		business	50000			
+Maharaja Club	Air India	Tiruchirapalli	TRZ	Muscat	MCT		economy	12000			
+Maharaja Club	Air India	Tiruchirapalli	TRZ	Muscat	MCT		business	50000			
+Maharaja Club	Air India	Tiruchirapalli	TRZ	Sharjah	SHJ		economy	12000			
+Maharaja Club	Air India	Tiruchirapalli	TRZ	Sharjah	SHJ		business	50000			
+Maharaja Club	Air India	Tiruchirapalli	TRZ	Singapore	SIN		economy	12000			
+Maharaja Club	Air India	Tiruchirapalli	TRZ	Singapore	SIN		business	50000			
+Maharaja Club	Air India	Tirupati	TIR	Hyderabad	HYD		economy	2500			
+Maharaja Club	Air India	Tirupati	TIR	Hyderabad	HYD		premium economy	9000			
+Maharaja Club	Air India	Tirupati	TIR	Hyderabad	HYD		business	11000			
+Maharaja Club	Air India	Tokyo	HND	Mumbai	BOM		economy	30000			
+Maharaja Club	Air India	Tokyo	HND	Mumbai	BOM		premium economy	75000			
+Maharaja Club	Air India	Tokyo	HND	Mumbai	BOM		business	90000			
+Maharaja Club	Air India	Tokyo	HND	Delhi	DEL		economy	30000			
+Maharaja Club	Air India	Tokyo	HND	Delhi	DEL		premium economy	75000			
+Maharaja Club	Air India	Tokyo	HND	Delhi	DEL		business	90000			
+Maharaja Club	Air India	Toronto	YYZ	Mumbai	BOM		economy	50000			
+Maharaja Club	Air India	Toronto	YYZ	Mumbai	BOM		premium economy	110000			
+Maharaja Club	Air India	Toronto	YYZ	Mumbai	BOM		business	130000			
+Maharaja Club	Air India	Toronto	YYZ	Delhi	DEL		economy	50000			
+Maharaja Club	Air India	Toronto	YYZ	Delhi	DEL		premium economy	110000			
+Maharaja Club	Air India	Toronto	YYZ	Delhi	DEL		business	130000			
+Maharaja Club	Air India	Udaipur	UDR	Mumbai	BOM		economy	4000			
+Maharaja Club	Air India	Udaipur	UDR	Mumbai	BOM		premium economy	12000			
+Maharaja Club	Air India	Udaipur	UDR	Mumbai	BOM		business	17000			
+Maharaja Club	Air India	Udaipur	UDR	Delhi	DEL		economy	4500			
+Maharaja Club	Air India	Udaipur	UDR	Delhi	DEL		premium economy	10000			
+Maharaja Club	Air India	Udaipur	UDR	Delhi	DEL		business	15000			
+Maharaja Club	Air India	Vadodara	BDQ	Mumbai	BOM		economy	3500			
+Maharaja Club	Air India	Vadodara	BDQ	Mumbai	BOM		premium economy	8000			
+Maharaja Club	Air India	Vadodara	BDQ	Mumbai	BOM		business	11000			
+Maharaja Club	Air India	Vadodara	BDQ	Delhi	DEL		economy	4000			
+Maharaja Club	Air India	Vadodara	BDQ	Delhi	DEL		premium economy	10000			
+Maharaja Club	Air India	Vadodara	BDQ	Delhi	DEL		business	20000			
+Maharaja Club	Air India	Vancouver	YVR	Delhi	DEL		economy	50000			
+Maharaja Club	Air India	Vancouver	YVR	Delhi	DEL		premium economy	110000			
+Maharaja Club	Air India	Vancouver	YVR	Delhi	DEL		business	130000			
+Maharaja Club	Air India	Varanasi	VNS	Mumbai	BOM		economy	5000			
+Maharaja Club	Air India	Varanasi	VNS	Mumbai	BOM		premium economy	12000			
+Maharaja Club	Air India	Varanasi	VNS	Mumbai	BOM		business	23000			
+Maharaja Club	Air India	Varanasi	VNS	Delhi	DEL		economy	4000			
+Maharaja Club	Air India	Varanasi	VNS	Delhi	DEL		premium economy	12000			
+Maharaja Club	Air India	Varanasi	VNS	Delhi	DEL		business	14000			
+Maharaja Club	Air India	Varanasi	VNS	Bangkok	BKK		economy	12000			
+Maharaja Club	Air India	Varanasi	VNS	Bangkok	BKK		business	50000			
+Maharaja Club	Air India	Varanasi	VNS	Bengaluru	BLR		economy	7500			
+Maharaja Club	Air India	Varanasi	VNS	Bengaluru	BLR		business	18000			
+Maharaja Club	Air India	Varanasi	VNS	Sharjah	SHJ		economy	12000			
+Maharaja Club	Air India	Varanasi	VNS	Sharjah	SHJ		business	50000			
+Maharaja Club	Air India	Vienna	VIE	Delhi	DEL		economy	35000			
+Maharaja Club	Air India	Vienna	VIE	Delhi	DEL		premium economy	85000			
+Maharaja Club	Air India	Vienna	VIE	Delhi	DEL		business	100000			
+Maharaja Club	Air India	Vijayawada	VGA	Mumbai	BOM		economy	4000			
+Maharaja Club	Air India	Vijayawada	VGA	Mumbai	BOM		premium economy	10000			
+Maharaja Club	Air India	Vijayawada	VGA	Mumbai	BOM		business	17000			
+Maharaja Club	Air India	Vijayawada	VGA	Delhi	DEL		economy	6000			
+Maharaja Club	Air India	Vijayawada	VGA	Delhi	DEL		premium economy	12000			
+Maharaja Club	Air India	Vijayawada	VGA	Delhi	DEL		business	23000			
+Maharaja Club	Air India	Vijayawada	VGA	Bengaluru	BLR		economy	4000			
+Maharaja Club	Air India	Vijayawada	VGA	Bengaluru	BLR		business	14000			
+Maharaja Club	Air India	Vijayawada	VGA	Hyderabad	HYD		economy	2500			
+Maharaja Club	Air India	Vijayawada	VGA	Hyderabad	HYD		business	10000			
+Maharaja Club	Air India	Vijayawada	VGA	Sharjah	SHJ		economy	12000			
+Maharaja Club	Air India	Vijayawada	VGA	Sharjah	SHJ		business	50000			
+Maharaja Club	Air India	Visakhapatnam	VTZ	Delhi	DEL		economy	6000			
+Maharaja Club	Air India	Visakhapatnam	VTZ	Delhi	DEL		premium economy	14000			
+Maharaja Club	Air India	Visakhapatnam	VTZ	Delhi	DEL		business	23000			
+Maharaja Club	Air India	Visakhapatnam	VTZ	Bangkok	BKK		economy	12000			
+Maharaja Club	Air India	Visakhapatnam	VTZ	Bengaluru	BLR		economy	4500			
+Maharaja Club	Air India	Visakhapatnam	VTZ	Bengaluru	BLR		business	14000			
+Maharaja Club	Air India	Visakhapatnam	VTZ	Hyderabad	HYD		economy	4500			
+Maharaja Club	Air India	Visakhapatnam	VTZ	Hyderabad	HYD		business	14000			
+Maharaja Club	Air India	Visakhapatnam	VTZ	Mumbai	BOM		economy	6500			
+Maharaja Club	Air India	Yangon	RGN	Delhi	DEL		economy	24000			
+Maharaja Club	Air India	Yangon	RGN	Delhi	DEL		premium economy	30000			
+Maharaja Club	Air India	Yangon	RGN	Delhi	DEL		business	33000			
+Maharaja Club	Air India	Zurich	ZRH	Delhi	DEL		economy	35000			
+Maharaja Club	Air India	Zurich	ZRH	Delhi	DEL		premium economy	85000			
+Maharaja Club	Air India	Zurich	ZRH	Delhi	DEL		business	100000			
+KrisFlyer	Singapore Airlines	Ahmedabad	AMD	Singapore	SIN		business	45000	2700	Wide	space thins mid-Dec to mid-Jan
+KrisFlyer	Singapore Airlines	Bengaluru	BLR	Singapore	SIN		business	45000	2500	Wide	space thins mid-Dec to mid-Jan
+KrisFlyer	Singapore Airlines	Chennai	MAA	Singapore	SIN		business	45000	2000	Wide	space thins mid-Dec to mid-Jan
+KrisFlyer	Ethiopian	Delhi	DEL	Addis Ababa	ADD		business	90000	2300		
+KrisFlyer	Air India	Delhi	DEL	Bali	DPS		business	57500	2500	Wide	
+KrisFlyer	Air India	Delhi	DEL	Bangkok	BKK		business	57500	2600		
+KrisFlyer	Singapore Airlines	Delhi	DEL	Bangkok	BKK		business	70000			
+KrisFlyer	Singapore Airlines	Delhi	DEL	Beijing	PEK	Singapore	business	90000			mostly waitlist
+KrisFlyer	Air India	Delhi	DEL	Frankfurt	FRA	nonstop	business	68000	2500		same Air India seat is 40,000 on Aeroplan - check both
+KrisFlyer	Air India	Delhi	DEL	Hanoi	HAN		business	57500	2500	Wide	
+KrisFlyer	Air India	Delhi	DEL	Ho Chi Minh City	SGN		business	57500	2500	Wide	
+KrisFlyer	Air India	Delhi	DEL	Hong Kong	HKG	nonstop	business	66000	2500	Wide	
+KrisFlyer	Air India	Delhi	DEL	Jakarta	CGK	Singapore	business	57500	3700	Wide	
+KrisFlyer	Air India	Delhi	DEL	Kuala Lumpur	KUL		business	57500	2500	Wide	
+KrisFlyer	Air India	Delhi	DEL	London	LHR	nonstop	business	68000	2500		
+KrisFlyer	Air India	Delhi	DEL	New York	JFK		business	151500	6300		Aeroplan is 90,000 in business
+KrisFlyer	Air India	Delhi	DEL	San Francisco	SFO		business	151500	6300		Aeroplan is 90,000 in business
+KrisFlyer	Air India	Delhi	DEL	Shanghai	PVG	nonstop	business	91000	2500	Wide	
+KrisFlyer	Singapore Airlines	Delhi	DEL	Singapore	SIN		business	45000	2300	Wide	space thins mid-Dec to mid-Jan; Aeroplan charges 75,000 for business
+KrisFlyer	Singapore Airlines	Delhi	DEL	Singapore	SIN		first	61500	2300		
+KrisFlyer	Air India	Delhi	DEL	Sydney	SYD	nonstop	business	121000	5900		Aeroplan is 92,500 in business
+KrisFlyer	Singapore Airlines	Delhi	DEL	Sydney	SYD	Singapore	business	100000			mostly waitlist
+KrisFlyer	ANA	Delhi	DEL	Tokyo	HND	nonstop	business	91000	31100		partner fuel surcharge - ~₹31,000 taxes vs ~₹2,500 on Air India
+KrisFlyer	Air India	Delhi	DEL	Tokyo	HND	nonstop	business	91000	2500		Aeroplan is 75,000 points and under ₹5,000 in taxes
+KrisFlyer	Air India	Delhi	DEL	Toronto	YYZ		business	151500	2500		Aeroplan is 90,000 in business
+KrisFlyer	Air India	Delhi	DEL	Vancouver	YVR		business	151500	2500		Aeroplan is 90,000 in business
+KrisFlyer	Lufthansa	Delhi	DEL	Zurich	ZRH		business	68000	12600		Lufthansa passes on its fuel surcharge
+KrisFlyer	Singapore Airlines	Frankfurt	FRA	New York	JFK		business	89000	14700		fifth freedom
+KrisFlyer	Singapore Airlines	Hyderabad	HYD	Singapore	SIN		business	45000	2600	Wide	space thins mid-Dec to mid-Jan
+KrisFlyer	Singapore Airlines	Kochi	COK	Singapore	SIN		business	45000	2000	Wide	space thins mid-Dec to mid-Jan
+KrisFlyer	Singapore Airlines	Mumbai	BOM	Singapore	SIN		business	45000	2100	Wide	space thins mid-Dec to mid-Jan
+KrisFlyer	Singapore Airlines	Mumbai	BOM	Singapore	SIN		first	112500			
+KrisFlyer	ANA	Mumbai	BOM	Tokyo	NRT	nonstop	business	91000	31000		partner fuel surcharge - ~₹31,000 taxes vs ~₹2,500 on Air India
+Flying Club	KLM	Amsterdam	AMS	Delhi	DEL	nonstop	economy	15000			thread: AF/KLM 15k/61k; screenshot is KLM AMS-DEL, taxes +€197
+Flying Club	KLM	Amsterdam	AMS	Delhi	DEL	nonstop	business	61000			screenshot taxes +€301
+Flying Club	Vietnam Airlines	Delhi	DEL	Hanoi	HAN	nonstop	economy	11500			screenshot taxes +£63
+Flying Club	Vietnam Airlines	Delhi	DEL	Hanoi	HAN	nonstop	business	35000			screenshot taxes +£71
+Flying Club	Vietnam Airlines	Delhi	DEL	Ho Chi Minh City	SGN		business	40000			thread: 40k to SGN; no screenshot - origin not stated, recorded as Delhi like the Hanoi example
+Flying Club	Korean Air	Delhi	DEL	Seoul	ICN	nonstop	economy	15500			screenshot taxes +£17; thread: super low taxes
+Flying Club	Korean Air	Delhi	DEL	Seoul	ICN	nonstop	business	40000			screenshot taxes +£19
+Flying Club	Vietnam Airlines	Delhi	DEL	Tokyo Haneda	HND	Hanoi	economy	27000			screenshot taxes +£115; higher taxes than Korean Air but more seats
+Flying Club	Vietnam Airlines	Delhi	DEL	Tokyo Haneda	HND	Hanoi	business	75000			screenshot taxes +£128; higher taxes than Korean Air but more seats
+Flying Club	Korean Air	Delhi	DEL	Tokyo Narita	NRT	Seoul	economy	22500			screenshot taxes +£24
+Flying Club	Korean Air	Delhi	DEL	Tokyo Narita	NRT	Seoul	business	55500			screenshot taxes +£25; KE released only one business seat
+Flying Club	SAS	Mumbai	BOM	Copenhagen	CPH	nonstop	economy	20500			screenshot 20,500 vs thread text 25,000; taxes +£16; thread: 4 seats available
+Flying Club	SAS	Mumbai	BOM	Copenhagen	CPH	nonstop	premium economy	37500			screenshot taxes +£16; thread: 4 seats available
+Flying Club	SAS	Mumbai	BOM	Copenhagen	CPH	nonstop	business	60000			screenshot taxes +£17
+Flying Club	SAS	Mumbai	BOM	Iceland	KEF	Copenhagen	economy	30500	4000		screenshot taxes +£33
+Flying Club	Virgin Atlantic	Mumbai	BOM	London	LHR	nonstop	economy	6000	9000		thread: India-London from 6k, taxes from ₹9k; screenshot +£69
+Flying Club	Virgin Atlantic	Mumbai	BOM	London	LHR	nonstop	premium economy	10500			screenshot taxes +£158
+Flying Club	Virgin Atlantic	Mumbai	BOM	London	LHR	nonstop	business	23000			Upper Class Saver; screenshot taxes +£312
+Flying Club	Kenya Airways	Mumbai	BOM	Nairobi	NBO	nonstop	economy	15500			screenshot taxes +£90
+Flying Club	Kenya Airways	Mumbai	BOM	Nairobi	NBO	nonstop	business	40000			screenshot taxes +£113; KQ flies narrowbody - business may disappoint
+Flying Club	Virgin Atlantic	Mumbai	BOM	New York JFK	JFK	London	economy	12000			screenshot taxes +£192
+Flying Club	Virgin Atlantic	Mumbai	BOM	New York JFK	JFK	London	premium economy	21000			screenshot taxes +£384
+Flying Club	Virgin Atlantic	Mumbai	BOM	New York JFK	JFK	London	business	46000			thread: 46k business; 4 Nov screenshot: 700,000 Upper Class (+£835)
+Flying Club	Virgin Atlantic	Mumbai	BOM	San Francisco	SFO	London	economy	15000			screenshot taxes +£198
+Flying Club	Virgin Atlantic	Mumbai	BOM	San Francisco	SFO	London	premium economy	27000			thread: 27k premium; 4 Nov screenshot: 500,000 (+£384)
+Flying Club	Virgin Atlantic	Mumbai	BOM	San Francisco	SFO	London	business	70000			thread: 70k business; 4 Nov screenshot: 700,000 Upper Class (+£835)
+Miles & More	Air India	Bali	DPS	Delhi	DEL	nonstop	business	37500			sweet; taxes IDR 2,197,782
+Miles & More	Thai	Bali	DPS	Delhi	DEL		business	37500			decent; taxes IDR 5,074,282 (2.3x Air India); 1 stop
+Miles & More	Ethiopian	Delhi	DEL	Addis Ababa	ADD	nonstop	economy	17500	5373		decent
+Miles & More	Ethiopian	Delhi	DEL	Addis Ababa	ADD	nonstop	business	30000	24521		decent
+Miles & More	Air India, Air New Zealand	Delhi	DEL	Auckland	AKL		economy	40000	25723		decent; 1 stop; 1 seat left
+Miles & More	Air India, Air New Zealand	Delhi	DEL	Auckland	AKL	Sydney	business	71000	28477		sweet; mixed cabin - DEL-SYD business, SYD-AKL economy on Air NZ
+Miles & More	Air India	Delhi	DEL	Bengaluru	BLR	nonstop	economy	17500	1975		bitter - just pay cash
+Miles & More	Air India	Delhi	DEL	Bengaluru	BLR	nonstop	business	30000	2153		bitter - just pay cash
+Miles & More	Air India	Delhi	DEL	Colombo	CMB	nonstop	economy	17500	4604		decent
+Miles & More	Air India	Delhi	DEL	Colombo	CMB	nonstop	business	30000	5105		decent
+Miles & More	LOT Polish Airlines	Delhi	DEL	Istanbul	IST		economy	25000	4126		decent; 1 stop; no direct Turkish award found
+Miles & More	Air India	Delhi	DEL	Melbourne	MEL	nonstop	business	71000	27905		sweetest; 1 seat left
+Miles & More	Air India	Delhi	DEL	Mumbai	BOM	nonstop	economy	17500	1548		bitter - just pay cash
+Miles & More	Air India	Delhi	DEL	Mumbai	BOM	nonstop	business	30000	1681		bitter - just pay cash
+Miles & More	Ethiopian	Delhi	DEL	Nairobi	NBO		economy	17500	9401		decent; 1 stop
+Miles & More	Ethiopian	Delhi	DEL	Nairobi	NBO		business	30000	16948		decent; 1 stop
+Miles & More	Air India	Delhi	DEL	Tokyo Haneda	HND		business	37500	13567		sweet; 1 stop
+Miles & More	Air India, ANA Wings	Delhi	DEL	Tokyo Haneda	HND		business	37500	12898		sweet; mixed cabin - short ANA Wings hop in economy; 1 stop
+Miles & More	Air India, LOT Polish Airlines	Delhi	DEL	Warsaw	WAW		economy	25000	17001		bitter; 1 stop
+Miles & More	Turkish Airlines	Istanbul	IST	Frankfurt	FRA	nonstop	economy	14000			decent; itinerary taxes TRY 4,523.78 (economy tile shows from TRY 2,380.36)
+Miles & More	Turkish Airlines	Istanbul	IST	Frankfurt	FRA	nonstop	business	23212			decent; taxes TRY 4,434.90
+Miles & More	Air India	Mauritius	MRU	Mumbai	BOM	nonstop	economy	25000			bitter; taxes MUR 8,511
+Miles & More	Air India	Mauritius	MRU	Mumbai	BOM	nonstop	business	62500			taxes MUR 13,252; thread lists Mauritius-Mumbai under decent
+Miles & More	Lufthansa	Mumbai	BOM	Barcelona	BCN		business	31118	60099		bitter; 1 stop; advertised as A380
+Miles & More	Air India	Mumbai	BOM	Dubai	DXB	nonstop	economy	17500	7724		decent
+Miles & More	Air India	Mumbai	BOM	Dubai	DXB	nonstop	business	30000	8505		decent
+Miles & More	Air India	Mumbai	BOM	London	LHR		economy	25000	16497		decent; 1 stop; card gives no cabin label - inferred economy; AI economy tile on the business card shows from ₹15,426
+Miles & More	Lufthansa	Mumbai	BOM	London	LHR		economy	878	22843		decent; 1 stop; LH dynamic pricing; card gives no cabin label - inferred economy
+Miles & More	Air India	Mumbai	BOM	London	LHR	nonstop	business	62500	17176		sweet; only ₹17,176 tax
+Miles & More	Lufthansa	Mumbai	BOM	London	LHR		business	23098	60211		bitter; 1 stop; ₹58k-₹60k tax
+Miles & More	Swiss	Mumbai	BOM	London	LHR		business	23098	58424		bitter; 1 stop; ₹58k-₹60k tax
+Miles & More	Air India	Mumbai	BOM	Maldives	MLE		economy	17500	5634		decent; 1 stop
+Miles & More	Air India	Mumbai	BOM	Maldives	MLE		business	30000	6172		decent; 1 stop
+Miles & More	Lufthansa	Munich	MUC	Athens	ATH	nonstop	economy	3148			sweet; taxes EUR 64.90; Economy Light - backpack only
+Miles & More	Lufthansa	Munich	MUC	Athens	ATH	nonstop	business	25000			sweet; taxes EUR 179.67
+Miles & More	Lufthansa City	Munich	MUC	Barcelona	BCN	nonstop	economy	2185			sweet; taxes EUR 64.90; Economy Light - backpack only
+Miles & More	Lufthansa City	Munich	MUC	Barcelona	BCN	nonstop	business	19438			sweet; taxes EUR 111.40
+Miles & More	United	San Francisco	SFO	New York	EWR	nonstop	economy	14000			decent; taxes USD 5.60
+Miles & More	United	San Francisco	SFO	Seattle	SEA	nonstop	economy	14000			decent; taxes USD 5.60
+Miles & More	ANA	Tokyo Haneda	HND	Kobe	UKB	nonstop	economy	14000			decent; taxes JPY 880; card labels cabin only as ANA Domestic
+Miles & More	Air India	Tokyo Haneda	HND	Mumbai	BOM	nonstop	business	37500			sweet; taxes JPY 21,330
+Miles & More	ANA	Tokyo Haneda	HND	Osaka	ITM	nonstop	economy	14000			decent; taxes JPY 920; card labels cabin only as ANA Domestic
+Miles & More	ANA	Tokyo Narita	NRT	Mumbai	BOM	nonstop	business	37500			sweet; taxes JPY 46,070 - double Air India's
+Miles & More	LOT Polish Airlines	Warsaw	WAW	Delhi	DEL	nonstop	economy	25000			decent; taxes PLN 103.93
+Miles & More	Swiss	Zurich	ZRH	Madrid	MAD	nonstop	economy	4868			sweet; taxes CHF 41.40; Economy Light - backpack only
+Miles & More	Swiss	Zurich	ZRH	Madrid	MAD	nonstop	business	21916			sweet; taxes CHF 87.90
+Flying Club	Air France	Paris	CDG	Munich	MUC	nonstop	economy	4000			screenshot taxes +€44
+Flying Club	Air France	Paris	CDG	Munich	MUC	nonstop	business	8000			screenshot taxes +€68
