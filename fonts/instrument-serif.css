@@ -1,0 +1,8 @@
+/* Instrument Serif Italic (latin) — SIL Open Font License 1.1; see OFL-InstrumentSerif.txt. */
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("./InstrumentSerif-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}

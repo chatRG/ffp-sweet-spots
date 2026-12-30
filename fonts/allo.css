@@ -1,0 +1,9 @@
+/* Allo 1.2.5 web variable font — roundness fixed at 50 (AlloVariableFriendly).
+   Copyright Josh Puckett and contributors. SIL Open Font License 1.1; see OFL.txt. */
+@font-face {
+  font-family: "Allo";
+  src: url("./AlloVariableFriendly.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
