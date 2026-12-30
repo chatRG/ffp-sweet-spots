@@ -515,8 +515,9 @@
     const route = textEl("div", "cell c-route col-route");
     route.setAttribute("role", "cell");
     const codes = textEl("div", "codes");
-    codes.append(textEl("span", "iata", r.from_iata), textEl("span", "arrow", "→"), textEl("span", "iata", r.to_iata));
-    codes.lastElementChild.previousElementSibling.setAttribute("aria-hidden", "true");
+    const arrow = textEl("span", "arrow", "→");
+    arrow.setAttribute("aria-hidden", "true");
+    codes.append(textEl("span", "iata", r.from_iata), arrow, textEl("span", "iata", r.to_iata));
     const via = r.via ? (r.via.toLowerCase() === "nonstop" ? "nonstop" : "via " + r.via) : "";
     const subText = r.from + " → " + r.to + (via ? " · " + via : "");
     const sub = textEl("div", "sub", subText);
@@ -537,13 +538,16 @@
 
     const points = textEl("div", "cell c-points col-points", nf.format(r.pointsN));
     points.setAttribute("role", "cell");
+    points.setAttribute("aria-label", nf.format(r.pointsN) + " points");
     const taxes = textEl("div", "cell c-taxes col-taxes");
     taxes.setAttribute("role", "cell");
+    taxes.setAttribute("aria-label", r.taxesN === null ? "taxes not listed" : cf.format(r.taxesN) + " taxes");
     if (r.taxesN === null) taxes.append(textEl("span", "nil", "—"));
     else taxes.textContent = cf.format(r.taxesN);
 
     const space = textEl("div", "cell c-space col-space");
     space.setAttribute("role", "cell");
+    space.setAttribute("aria-label", r.space ? "space " + r.space : "space not listed");
     if (r.space) space.textContent = r.space;
     else space.append(textEl("span", "nil", "—"));
 
