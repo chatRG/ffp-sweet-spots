@@ -116,7 +116,6 @@
   .top {
     position: relative;
     z-index: 2;
-    border-bottom: 1px solid rgba(27, 33, 29, .16);
   }
   .top-inner {
     display: flex;
@@ -131,7 +130,7 @@
     font-family: "Instrument Serif", Georgia, "Times New Roman", serif;
     font-style: italic;
     font-weight: 400;
-    font-size: clamp(19px, 5.1vw, 25px);
+    font-size: 20px;
     line-height: 1.12;
     letter-spacing: -.005em;
     text-wrap: balance;
@@ -152,68 +151,28 @@
     text-align: center;
   }
 
-  /* Search + filters */
+  /* Filters */
   .controls {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-areas:
-      "search search"
-      "from to"
-      "programme cabin"
-      "sort reset";
-    row-gap: 10px;
-    column-gap: 8px;
-    align-items: center;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 12px;
+    align-items: start;
     width: 100%;
-    max-width: var(--finder);
-    margin: max(18px, calc(50svh - 152px)) auto 0;
+    max-width: 420px;
+    margin: max(18px, calc(50svh - 184px)) auto 0;
     transition: margin-top .58s cubic-bezier(.22, .85, .24, 1), margin-bottom .58s cubic-bezier(.22, .85, .24, 1);
   }
   body.has-results .controls { margin-top: 10px; margin-bottom: 14px; }
 
-  .search { position: relative; grid-area: search; width: 100%; min-width: 0; }
-  #programme { grid-area: programme; }
-  #from { grid-area: from; }
-  #to { grid-area: to; }
-  #cabin { grid-area: cabin; }
-  #sort { grid-area: sort; }
-  #reset { grid-area: reset; }
-  .controls:has(#reset[hidden]) #sort { grid-column: 1 / -1; }
-
-  .search svg {
-    position: absolute;
-    left: 14px;
-    top: 50%;
-    z-index: 1;
-    width: 18px;
-    height: 18px;
-    transform: translateY(-50%);
-    color: var(--muted);
-    pointer-events: none;
-  }
-  .search input {
-    display: block;
-    width: 100%;
-    height: 48px;
-    padding: 0 16px 0 43px;
-    border: 1px solid rgba(27, 33, 29, .16);
-    border-radius: 8px;
-    background-color: var(--field);
-    box-shadow: 0 1px 0 rgba(255, 255, 255, .55) inset, 0 10px 28px rgba(27, 33, 29, .08);
-    -webkit-backdrop-filter: blur(18px) saturate(135%);
-    backdrop-filter: blur(18px) saturate(135%);
-    font-size: 16px;
-    font-weight: 450;
+  .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .field > span {
+    padding-left: 2px;
     color: var(--ink);
-    transition: border-color .16s ease, box-shadow .16s ease, background-color .16s ease;
-  }
-  .search input::placeholder { color: var(--muted); opacity: 1; }
-  .search input:hover, select:hover { border-color: rgba(27, 33, 29, .36); }
-  .search input:focus, select:focus {
-    outline: none;
-    border-color: var(--accent);
-    background-color: rgba(252, 250, 244, .66);
-    box-shadow: 0 0 0 3px var(--wash), 0 10px 28px rgba(27, 33, 29, .08);
+    font-size: 12px;
+    font-weight: 560;
+    line-height: 1.2;
+    letter-spacing: .005em;
+    white-space: nowrap;
   }
 
   select {
@@ -240,33 +199,43 @@
     text-overflow: ellipsis;
     transition: border-color .16s ease, box-shadow .16s ease, background-color .16s ease;
   }
-  select.on { border-color: var(--accent); background-color: rgba(250, 242, 236, .72); }
-  #reset {
-    justify-self: start;
-    align-self: center;
-    height: 46px;
-    margin: 0;
-    padding: 0 3px;
-    border: 0;
-    background: none;
-    color: var(--muted);
-    font-size: 15px;
-    font-weight: 560;
-    text-decoration: underline;
-    text-decoration-color: transparent;
-    text-underline-offset: 4px;
-    transition: color .14s ease, text-decoration-color .14s ease;
+  select:hover { border-color: rgba(27, 33, 29, .36); }
+  select:focus {
+    outline: none;
+    border-color: var(--accent);
+    background-color: rgba(252, 250, 244, .66);
+    box-shadow: 0 0 0 3px var(--wash), 0 10px 28px rgba(27, 33, 29, .08);
   }
-  #reset:hover { color: var(--ink); text-decoration-color: currentColor; }
-  #reset[hidden] { display: none !important; }
+  select.on { border-color: var(--accent); background-color: rgba(250, 242, 236, .72); }
 
   @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    .search input, select { background-color: rgba(252, 250, 244, .94); }
+    select { background-color: rgba(252, 250, 244, .94); }
     select.on { background-color: #FAF2EC; }
   }
 
+  .search-btn {
+    justify-self: stretch;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 46px;
+    padding: 0 26px;
+    border: 1px solid var(--ink);
+    border-radius: 8px;
+    background: var(--ink);
+    color: var(--paper);
+    box-shadow: 0 10px 24px rgba(27, 33, 29, .14);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: .01em;
+    transition: background-color .16s ease, border-color .16s ease, transform .16s ease;
+  }
+  .search-btn:hover { background: var(--accent-ink); border-color: var(--accent-ink); }
+  .search-btn:active { transform: translateY(1px); }
+
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .search input:focus-visible, select:focus-visible { outline: none; }
+  select:focus-visible { outline: none; }
+  .search-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
   /* Results */
   #awards { background: var(--paper); }
@@ -291,10 +260,10 @@
   .row {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas: "route points" "route taxes";
+    grid-template-areas: "route points";
     column-gap: 14px;
-    row-gap: 2px;
-    align-items: start;
+    row-gap: 0;
+    align-items: center;
     min-height: 0;
     padding: 12px 2px 11px;
     border-bottom: 1px solid var(--line);
@@ -337,20 +306,10 @@
   .c-space { color: var(--muted); font-size: 12.5px; white-space: nowrap; }
   .c-points {
     grid-area: points;
-    align-self: end;
+    align-self: center;
     text-align: right;
     font-size: 14.5px;
     font-weight: 680;
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-  }
-  .c-taxes {
-    grid-area: taxes;
-    align-self: start;
-    text-align: right;
-    color: var(--muted);
-    font-size: 12.5px;
-    font-weight: 500;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
@@ -369,26 +328,29 @@
   @media (min-width: 640px) {
     .controls {
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      grid-template-areas:
-        "search search search"
-        "programme from to"
-        "cabin sort reset";
-      margin-top: max(18px, calc(50svh - 119px));
+      column-gap: 12px;
+      row-gap: 14px;
+      max-width: 840px;
+      margin-top: max(18px, calc(50svh - 102px));
     }
-    .controls:has(#reset[hidden]) #sort { grid-column: 2 / -1; }
-    .search svg { left: 13px; width: 17px; height: 17px; }
-    .search input { height: 46px; font-size: 15px; padding-left: 40px; }
-    select { height: 42px; padding: 0 28px 0 11px; background-position: right 10px center; }
-    #reset { height: 42px; font-size: 13.5px; }
+    select { height: 42px; padding: 0 28px 0 11px; background-position: right 10px center; font-size: 15px; }
+    .search-btn {
+      grid-column: 1 / -1;
+      justify-self: center;
+      width: 100%;
+      max-width: 220px;
+      height: 42px;
+      font-size: 14.5px;
+    }
   }
 
   /* Table, 5 columns */
   @media (min-width: 700px) {
     :root { --pad: 28px; }
-    .controls { margin-top: max(18px, calc(50svh - 132px)); }
+    .controls { margin-top: max(18px, calc(50svh - 115px)); }
     .top-inner { padding-block: 15px 14px; }
     .tagline { font-size: 24px; white-space: nowrap; }
-    .ledger, .thead, .row { --cols: minmax(180px, 1.7fr) minmax(100px, .85fr) 90px 76px 84px; }
+    .ledger, .thead, .row { --cols: minmax(180px, 1.7fr) minmax(100px, .85fr) 90px 76px; }
     .th.col-programme, .th.col-cabin { display: flex; }
     .cell.col-programme, .cell.col-cabin { display: block; }
     .thead {
@@ -412,7 +374,6 @@
     }
     .c-route { grid-area: auto; justify-content: initial; }
     .c-points { grid-area: auto; align-self: center; }
-    .c-taxes { grid-area: auto; align-self: center; color: var(--ink); }
     .sub { white-space: nowrap; }
     .m-meta { display: none; }
     .empty { padding: 24px 6px; }
@@ -420,35 +381,21 @@
 
   /* 6 columns */
   @media (min-width: 920px) {
-    .ledger, .thead, .row { --cols: minmax(220px, 2.1fr) minmax(108px, .85fr) minmax(128px, .95fr) 104px 84px 92px; }
+    .ledger, .thead, .row { --cols: minmax(220px, 2.1fr) minmax(108px, .85fr) minmax(128px, .95fr) 104px 84px; }
     .th.col-airline { display: flex; }
     .cell.col-airline { display: block; }
     .thead, .row { column-gap: 18px; }
   }
 
-  /* 7 columns and one-row filters */
+  /* 7 columns */
   @media (min-width: 1040px) {
-    .controls {
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.3fr) minmax(0, 1.35fr) minmax(0, .9fr) minmax(0, 1fr) auto;
-      grid-template-areas:
-        "search search search search search search"
-        "programme from to cabin sort reset";
-      margin-top: max(18px, calc(50svh - 105px));
-    }
-    .controls:has(#reset[hidden]) {
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.3fr) minmax(0, 1.35fr) minmax(0, .9fr) minmax(0, 1fr);
-      grid-template-areas:
-        "search search search search search"
-        "programme from to cabin sort";
-    }
-    .controls:has(#reset[hidden]) #sort { grid-column: auto; }
-    .search input { height: 46px; font-size: 14.5px; }
+    .controls { margin-top: max(18px, calc(50svh - 113px)); }
     select { height: 40px; padding: 0 28px 0 10px; font-size: 13px; }
-    #reset { height: 40px; font-size: 13px; }
+    .search-btn { height: 40px; font-size: 13.5px; }
   }
 
   @media (min-width: 1080px) {
-    .ledger, .thead, .row { --cols: minmax(220px, 2.1fr) minmax(108px, .85fr) minmax(128px, .95fr) 104px 84px 92px 64px; }
+    .ledger, .thead, .row { --cols: minmax(220px, 2.1fr) minmax(108px, .85fr) minmax(128px, .95fr) 104px 84px 64px; }
     .th.col-space { display: flex; }
     .cell.col-space { display: block; }
   }
@@ -458,26 +405,6 @@
   }
   @media (min-width: 1600px) {
     .backdrop { background-size: 118% auto; background-position: 84% 46%; }
-  }
-
-  @media (max-width: 639px) {
-    /* keep the mobile filter stack readable on very narrow phones */
-  }
-
-  @media (max-width: 360px) {
-    .controls {
-      grid-template-columns: 1fr;
-      grid-template-areas:
-        "search"
-        "programme"
-        "from"
-        "to"
-        "cabin"
-        "sort"
-        "reset";
-      margin-top: max(18px, calc(50svh - 213px));
-    }
-    .controls:has(#reset[hidden]) #sort { grid-column: auto; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -497,53 +424,36 @@
 
 <main class="wrap">
 
-  <div class="controls" role="search">
-    <label class="search">
-      <span class="sr-only">Search awards</span>
-      <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="4.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.3 10.3 13.6 13.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-      <input id="q" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+  <div class="controls" id="filters" role="group" aria-label="Filters">
+    <label class="field">
+      <span>Mileage Programme</span>
+      <select id="programme">
+        <option value="">All programmes</option>
+      </select>
     </label>
-
-    <select id="programme" aria-label="Programme">
-      <option value="">All programmes</option>
-    </select>
-
-    <select id="from" aria-label="Origin">
-      <option value="">Any origin</option>
-    </select>
-
-    <select id="to" aria-label="Destination">
-      <option value="">Any destination</option>
-    </select>
-
-    <select id="cabin" aria-label="Cabin">
-      <option value="">All cabins</option>
-      <option value="business">Business</option>
-      <option value="premium economy">Premium economy</option>
-      <option value="economy">Economy</option>
-      <option value="first">First</option>
-    </select>
-
-    <select id="sort" aria-label="Sort">
-      <option value="points-asc">Lowest points</option>
-      <option value="points-desc">Highest points</option>
-      <option value="taxes-asc">Lowest taxes</option>
-      <option value="taxes-desc">Highest taxes</option>
-      <option value="route">Route A–Z</option>
-    </select>
-
-    <button id="reset" type="button" hidden>Reset</button>
+    <label class="field">
+      <span>From Region</span>
+      <select id="from">
+        <option value="">Any region</option>
+      </select>
+    </label>
+    <label class="field">
+      <span>To Region</span>
+      <select id="to">
+        <option value="">Any region</option>
+      </select>
+    </label>
+    <button class="search-btn" id="search" type="button">Search</button>
   </div>
 
   <section id="awards" aria-label="Awards" hidden>
     <div class="ledger" id="ledger" role="table" aria-label="Frequent flyer awards">
       <div class="thead" role="row">
-        <div class="th col-route" role="columnheader" data-sort="route">Route<span class="sort-mark" aria-hidden="true"></span></div>
+        <div class="th col-route" role="columnheader">Route</div>
         <div class="th col-programme" role="columnheader">Programme</div>
         <div class="th col-airline" role="columnheader">Airline</div>
         <div class="th col-cabin" role="columnheader">Cabin</div>
-        <div class="th col-points num" role="columnheader" data-sort="points">Points<span class="sort-mark" aria-hidden="true"></span></div>
-        <div class="th col-taxes num" role="columnheader" data-sort="taxes">Taxes<span class="sort-mark" aria-hidden="true"></span></div>
+        <div class="th col-points num" role="columnheader" aria-sort="ascending">Points<span class="sort-mark" aria-hidden="true">↑</span></div>
         <div class="th col-space" role="columnheader">Space</div>
       </div>
       <div class="tbody" id="rows" role="rowgroup" aria-busy="true"></div>
@@ -560,32 +470,39 @@
 (() => {
   "use strict";
 
-  const qEl = document.getElementById("q");
+  const searchEl = document.getElementById("search");
   const programmeEl = document.getElementById("programme");
-  const cabinEl = document.getElementById("cabin");
   const fromEl = document.getElementById("from");
   const toEl = document.getElementById("to");
-  const sortEl = document.getElementById("sort");
-  const resetEl = document.getElementById("reset");
   const awardsEl = document.getElementById("awards");
   const rowsEl = document.getElementById("rows");
   const emptyEl = document.getElementById("empty");
   const countEl = document.getElementById("count");
 
   const nf = new Intl.NumberFormat("en-IN");
-  const cf = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 });
   const CABIN_LABEL = {
     "economy": "Economy",
     "premium economy": "Premium economy",
     "business": "Business",
     "first": "First"
   };
-  const SORTS = ["points-asc", "points-desc", "taxes-asc", "taxes-desc", "route"];
-  const state = { q: "", programme: "", cabin: "", from: "", to: "", sort: "points-asc" };
+  const REGIONS = ["North America", "Europe", "Asia", "South America", "Africa", "Oceania"];
+  const REGION_GROUPS = {
+    "North America": ["EWR", "JFK", "ORD", "SEA", "SFO", "YVR", "YYZ"],
+    "Europe": ["AMS", "ATH", "BCN", "BHX", "CDG", "CPH", "FCO", "FRA", "IST", "KEF", "LGW", "LHR", "MAD", "MUC", "MXP", "VIE", "WAW", "ZRH"],
+    "Asia": ["AAN", "AMD", "ATQ", "AUH", "AYJ", "BAH", "BBI", "BDQ", "BHJ", "BHO", "BKK", "BLR", "BOM", "CCJ", "CCU", "CGK", "CJB", "CMB", "CNN", "COK", "DAC", "DED", "DEL", "DIB", "DMM", "DMU", "DOH", "DPS", "DXB", "GAU", "GOI", "GOX", "GWL", "HAN", "HJR", "HKG", "HKT", "HND", "HSR", "HWR", "HYD", "ICN", "IDR", "IMF", "ITM", "IXA", "IXB", "IXC", "IXE", "IXJ", "IXL", "IXM", "IXR", "IXU", "IXZ", "JAI", "JDH", "JED", "JGA", "JSA", "KTM", "KUL", "KWI", "LKO", "MAA", "MCT", "MLE", "MNL", "NAG", "NMI", "NRT", "PAT", "PEK", "PNQ", "PVG", "RGN", "RKT", "RPR", "RUH", "SGN", "SHJ", "SIN", "SLL", "STV", "SXR", "TIR", "TRV", "TRZ", "UDR", "UKB", "VGA", "VNS", "VTZ"],
+    "South America": [],
+    "Africa": ["ADD", "JNB", "MRU", "NBO"],
+    "Oceania": ["AKL", "MEL", "PER", "SYD"]
+  };
+  const REGION_BY_IATA = {};
+  for (const region of REGIONS) for (const code of REGION_GROUPS[region]) REGION_BY_IATA[code] = region;
+
+  const state = { programme: "", from: "", to: "" };
   const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
   let rows = [];
   let total = 0;
-  let qTimer = 0;
+  let hasSearched = false;
 
   function parseTSV(text) {
     const lines = text.split(/\r?\n/);
@@ -644,77 +561,42 @@
     const points = textEl("div", "cell c-points col-points", nf.format(r.pointsN));
     points.setAttribute("role", "cell");
     points.setAttribute("aria-label", nf.format(r.pointsN) + " points");
-    const taxes = textEl("div", "cell c-taxes col-taxes");
-    taxes.setAttribute("role", "cell");
-    taxes.setAttribute("aria-label", r.taxesN === null ? "taxes not listed" : cf.format(r.taxesN) + " taxes");
-    if (r.taxesN === null) taxes.append(textEl("span", "nil", "—"));
-    else taxes.textContent = cf.format(r.taxesN);
-
     const space = textEl("div", "cell c-space col-space");
     space.setAttribute("role", "cell");
     space.setAttribute("aria-label", r.space ? "space " + r.space : "space not listed");
     if (r.space) space.textContent = r.space;
     else space.append(textEl("span", "nil", "—"));
 
-    row.append(route, programme, airline, cabin, points, taxes, space);
+    row.append(route, programme, airline, cabin, points, space);
     return row;
-  }
-
-  function fillSelect(sel, placeholder, codeKey, nameKey) {
-    const names = new Map();
-    for (const r of rows) {
-      if (!names.has(r[codeKey])) names.set(r[codeKey], r[nameKey]);
-    }
-    const options = [...names].map(([code, name]) => ({ code, name }))
-      .sort((a, b) => a.name.localeCompare(b.name) || a.code.localeCompare(b.code));
-    const frag = document.createDocumentFragment();
-    for (const o of options) {
-      const opt = document.createElement("option");
-      opt.value = o.code;
-      opt.textContent = o.name + " · " + o.code;
-      frag.append(opt);
-    }
-    sel.append(frag);
   }
 
   function readInitialState(programs) {
     const p = new URLSearchParams(location.search);
-    const q = p.get("q");
-    if (q) state.q = q;
+    let searched = false;
     const program = p.get("programme") || "";
-    if (programs.includes(program)) state.programme = program;
-    const cabin = p.get("cabin") || "";
-    if (Object.prototype.hasOwnProperty.call(CABIN_LABEL, cabin)) state.cabin = cabin;
+    if (programs.includes(program)) { state.programme = program; searched = true; }
     const from = p.get("from") || "";
-    if ([...fromEl.options].some(o => o.value === from)) state.from = from;
+    if (REGIONS.includes(from)) { state.from = from; searched = true; }
     const to = p.get("to") || "";
-    if ([...toEl.options].some(o => o.value === to)) state.to = to;
-    const sort = p.get("sort") || "";
-    if (SORTS.includes(sort)) state.sort = sort;
+    if (REGIONS.includes(to)) { state.to = to; searched = true; }
+    return searched;
   }
 
   function syncControls() {
-    qEl.value = state.q;
     programmeEl.value = state.programme;
-    cabinEl.value = state.cabin;
     fromEl.value = state.from;
     toEl.value = state.to;
-    sortEl.value = state.sort;
     programmeEl.classList.toggle("on", !!state.programme);
-    cabinEl.classList.toggle("on", !!state.cabin);
     fromEl.classList.toggle("on", !!state.from);
     toEl.classList.toggle("on", !!state.to);
-    sortEl.classList.toggle("on", state.sort !== "points-asc");
   }
 
   function writeURL() {
     const p = new URLSearchParams();
-    if (state.q.trim()) p.set("q", state.q);
     if (state.programme) p.set("programme", state.programme);
-    if (state.cabin) p.set("cabin", state.cabin);
     if (state.from) p.set("from", state.from);
     if (state.to) p.set("to", state.to);
-    if (state.sort !== "points-asc") p.set("sort", state.sort);
     const query = p.toString();
     const url = location.pathname + (query ? "?" + query : "") + location.hash;
     try { history.replaceState(null, "", url); } catch (_) {}
@@ -729,66 +611,26 @@
   }
 
   function compare(a, b) {
-    if (state.sort === "route") {
-      return a.from.localeCompare(b.from) || a.to.localeCompare(b.to) || a.cabin.localeCompare(b.cabin) || a.pointsN - b.pointsN || a.program.localeCompare(b.program);
-    }
-    if (state.sort === "points-desc") {
-      return (b.pointsN - a.pointsN) || tieBreak(a, b);
-    }
-    if (state.sort === "taxes-asc" || state.sort === "taxes-desc") {
-      if (a.taxesN === null && b.taxesN === null) return tieBreak(a, b);
-      if (a.taxesN === null) return 1;
-      if (b.taxesN === null) return -1;
-      const diff = state.sort === "taxes-asc" ? a.taxesN - b.taxesN : b.taxesN - a.taxesN;
-      return diff || tieBreak(a, b);
-    }
     return (a.pointsN - b.pointsN) || tieBreak(a, b);
-  }
-
-  function updateSortMarks() {
-    const map = {
-      "points-asc": ["points", "ascending", "↑"],
-      "points-desc": ["points", "descending", "↓"],
-      "taxes-asc": ["taxes", "ascending", "↑"],
-      "taxes-desc": ["taxes", "descending", "↓"],
-      "route": ["route", "ascending", "↑"]
-    };
-    const [col, dir, glyph] = map[state.sort] || map["points-asc"];
-    for (const th of document.querySelectorAll(".th[data-sort]")) {
-      const mark = th.querySelector(".sort-mark");
-      if (th.dataset.sort === col) {
-        th.setAttribute("aria-sort", dir);
-        if (mark) mark.textContent = glyph;
-      } else {
-        th.removeAttribute("aria-sort");
-        if (mark) mark.textContent = "";
-      }
-    }
   }
 
   function render(animate) {
     if (!rows.length) return;
 
-    const tokens = state.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    const filterActive = !!(tokens.length || state.programme || state.cabin || state.from || state.to);
     const wasActive = document.body.classList.contains("has-results");
-    document.body.classList.toggle("has-results", filterActive);
-    awardsEl.hidden = !filterActive;
-    resetEl.hidden = !filterActive;
-    if (!filterActive) {
+    document.body.classList.toggle("has-results", hasSearched);
+    awardsEl.hidden = !hasSearched;
+    if (!hasSearched) {
       rowsEl.replaceChildren();
       emptyEl.hidden = true;
       countEl.textContent = nf.format(total) + " awards";
-      updateSortMarks();
       return;
     }
 
     const filtered = rows.filter(r => {
       if (state.programme && r.program !== state.programme) return false;
-      if (state.cabin && r.cabin !== state.cabin) return false;
-      if (state.from && r.from_iata !== state.from) return false;
-      if (state.to && r.to_iata !== state.to) return false;
-      if (tokens.length && !tokens.every(t => r.hay.includes(t))) return false;
+      if (state.from && r.fromRegion !== state.from) return false;
+      if (state.to && r.toRegion !== state.to) return false;
       return true;
     });
 
@@ -797,7 +639,6 @@
     emptyEl.hidden = filtered.length !== 0;
 
     countEl.textContent = nf.format(filtered.length) + (filtered.length === total ? "" : " of " + nf.format(total)) + " awards";
-    updateSortMarks();
 
     if (animate && !motionQuery.matches) {
       if (!wasActive) {
@@ -815,28 +656,14 @@
     }
   }
 
-  function apply() {
-    writeURL();
-    render(true);
-  }
-
-  function commitQuery() {
-    clearTimeout(qTimer);
-    state.q = qEl.value;
-  }
 
   function init(rawRows) {
     total = rawRows.length;
     rows = rawRows.map(r => {
       const pointsN = Number(r.points);
-      const taxesN = r.taxes_inr === "" ? null : Number(r.taxes_inr);
-      const item = { ...r, pointsN, taxesN };
-      item.hay = [
-        r.program, r.airline, r.from, r.from_iata, r.to, r.to_iata,
-        r.via, r.cabin, CABIN_LABEL[r.cabin] || r.cabin, r.space,
-        nf.format(pointsN), taxesN === null ? "" : cf.format(taxesN)
-      ].join(" ").toLowerCase();
-      return item;
+      const fromRegion = REGION_BY_IATA[r.from_iata] || "";
+      const toRegion = REGION_BY_IATA[r.to_iata] || "";
+      return { ...r, pointsN, fromRegion, toRegion };
     });
 
     const programs = [...new Set(rows.map(r => r.program))].sort((a, b) => a.localeCompare(b));
@@ -846,55 +673,30 @@
       opt.textContent = p;
       programmeEl.append(opt);
     }
-    fillSelect(fromEl, "Any origin", "from_iata", "from");
-    fillSelect(toEl, "Any destination", "to_iata", "to");
+    for (const sel of [fromEl, toEl]) {
+      const frag = document.createDocumentFragment();
+      for (const region of REGIONS) {
+        const opt = document.createElement("option");
+        opt.value = region;
+        opt.textContent = region;
+        frag.append(opt);
+      }
+      sel.append(frag);
+    }
 
     for (const r of rows) r.el = buildRow(r);
 
-    readInitialState(programs);
+    hasSearched = readInitialState(programs);
     syncControls();
 
-    qEl.addEventListener("input", () => {
-      clearTimeout(qTimer);
-      qTimer = setTimeout(() => { state.q = qEl.value; apply(); }, 140);
+    searchEl.addEventListener("click", () => {
+      hasSearched = true;
+      writeURL();
+      render(true);
     });
-    programmeEl.addEventListener("change", () => { commitQuery(); state.programme = programmeEl.value; syncControls(); apply(); });
-    cabinEl.addEventListener("change", () => { commitQuery(); state.cabin = cabinEl.value; syncControls(); apply(); });
-    fromEl.addEventListener("change", () => { commitQuery(); state.from = fromEl.value; syncControls(); apply(); });
-    toEl.addEventListener("change", () => { commitQuery(); state.to = toEl.value; syncControls(); apply(); });
-    sortEl.addEventListener("change", () => { commitQuery(); state.sort = sortEl.value; syncControls(); apply(); });
-
-    resetEl.addEventListener("click", () => {
-      clearTimeout(qTimer);
-      state.q = ""; state.programme = ""; state.cabin = ""; state.from = ""; state.to = ""; state.sort = "points-asc";
-      syncControls();
-      apply();
-      qEl.focus();
-    });
-
-    qEl.addEventListener("keydown", e => {
-      if (e.key === "Enter") {
-        commitQuery();
-        apply();
-        return;
-      }
-      if (e.key === "Escape" && qEl.value) {
-        e.preventDefault();
-        clearTimeout(qTimer);
-        qEl.value = "";
-        state.q = "";
-        apply();
-      }
-    });
-
-    document.addEventListener("keydown", e => {
-      if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey) return;
-      const t = e.target;
-      if (t && (t.tagName === "INPUT" || t.tagName === "SELECT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
-      e.preventDefault();
-      qEl.focus();
-      qEl.select();
-    });
+    programmeEl.addEventListener("change", () => { state.programme = programmeEl.value; syncControls(); });
+    fromEl.addEventListener("change", () => { state.from = fromEl.value; syncControls(); });
+    toEl.addEventListener("change", () => { state.to = toEl.value; syncControls(); });
 
     rowsEl.setAttribute("aria-busy", "false");
     render(false);
