@@ -4,6 +4,7 @@
 # KrisFlyer rows pulled 2026-12-19: https://captaintorch.in/guide/airlines/krisflyer (priced route by route from India; data: Miles2Go)
 # Flying Club rows pulled 2026-12-19: https://x.com/PointsPro/status/2090074223255728516 (Ashwin @PointsPro thread, 2026-08-19; routes/prices from screenshots + text)
 # Flying Club intra-Europe rows pulled 2026-12-19: https://x.com/PointsPro/status/2095143958297133065 (Ashwin @PointsPro, 2026-09-02; Air France/KLM booked with Virgin Points; screenshot)
+# Flying Club partner playbook rows pulled 2026-12-30: https://x.com/Kanna_Twister/status/2137927305850986875 (Arun Kanna @Kanna_Twister, 2026-12-29; 12-slide Virgin Atlantic Flying Club redemption playbook, points checked Dec 2026; partner-chart values, taxes/fees excluded)
 # Miles & More rows pulled 2026-12-19: https://x.com/cards_wizard/status/2129449262551580968 (Harshit Bohra @cards_wizard, 2026-12-06; 8 infographic images + thread text; live miles-and-more.com searches, Jan-Apr 2027 dates)
 # one row per route+cabin · points = programme points per person, one way · taxes_inr = taxes in rupees per person, one way (blank = source lists no amount)
 # from_iata/to_iata = airport codes · via = nonstop, connection city, or blank when the source does not say · cabin = economy | premium economy | business | first (first = Singapore Airlines Suites)
@@ -11,7 +12,7 @@
 # Aeroplan: no fuel surcharges; CAD 39 partner booking fee per ticket; one stopover per direction costs +5,000 points; economy is worth points on long flights, pay cash under 4 hours
 # Maharaja Club: Air India's own programme; chart quotes points only - no taxes or seat-availability data published. Cheapest awards are short domestic hops (1,500-2,500 economy); use it when Aeroplan cannot show enough seats
 # KrisFlyer: no fuel surcharge on Singapore Airlines awards - partners pass theirs on (same 91,000 to Tokyo: ANA ~₹31,000 taxes vs Air India ~₹2,500); Spontaneous Escapes takes 30% off SQ Saver awards, released 14-15th each month for travel the next month; "widely open"/"open almost daily" stored as Wide, "mostly waitlist" left blank and noted
-# Flying Club = Virgin Atlantic's programme (Virgin Points); no space ratings in the thread (blank); screenshots quote cash in £/€ on the UK site - only the thread's rupee figures are in taxes_inr (London from ₹9,000, Iceland ₹4,000), other screenshot taxes sit verbatim in note and are not converted; London return is the same miles but UK APD makes taxes much higher; infant awards from 1,000 Virgin Points; also books SkyTeam partners Air France and KLM intra-Europe - baggage included, taxes can be high, check the cash fare
+# Flying Club = Virgin Atlantic's programme (Virgin Points); no space ratings in the thread (blank); screenshots quote cash in £/€ on the UK site - only the thread's rupee figures are in taxes_inr (London from ₹9,000, Iceland ₹4,000), other screenshot taxes sit verbatim in note and are not converted; London return is the same miles but UK APD makes taxes much higher; infant awards from 1,000 Virgin Points; also books SkyTeam partners Air France and KLM intra-Europe - baggage included, taxes can be high, check the cash fare; partner-chart playbook slides (Kanna) give 'from'/cheapest dynamic points with taxes and fees excluded, so their taxes_inr is blank
 # Miles & More: notes keep the thread's verdicts (sweetest/sweet/decent/bitter); no space ratings (blank); rupee taxes on India-origin rows are in taxes_inr, foreign-origin cash (JPY/IDR/MUR/PLN/EUR/CHF/TRY/USD) sits verbatim in note and is not converted; Air India domestic connections add no miles - any Indian start prices the same as Delhi/Mumbai; European Economy Light fares are backpack only and a checked bag raises the miles; Lufthansa/Swiss own-metal pricing is dynamic
 program	airline	from	from_iata	to	to_iata	via	cabin	points	taxes_inr	space	note
 Aeroplan	Air India	Delhi	DEL	Frankfurt	FRA	nonstop	business	40000	4800	Some	3,807 mi - inside the 40,000 band; same seat is 68,000 on KrisFlyer
@@ -1589,3 +1590,10 @@ Miles & More	Swiss	Zurich	ZRH	Madrid	MAD	nonstop	economy	4868			sweet; taxes CHF
 Miles & More	Swiss	Zurich	ZRH	Madrid	MAD	nonstop	business	21916			sweet; taxes CHF 87.90
 Flying Club	Air France	Paris	CDG	Munich	MUC	nonstop	economy	4000			screenshot taxes +€44
 Flying Club	Air France	Paris	CDG	Munich	MUC	nonstop	business	8000			screenshot taxes +€68
+Flying Club	KLM	Delhi	DEL	Amsterdam	AMS		economy	15000			from 15,000; off-peak lowest; taxes/fees excluded; slide: India-Paris/Amsterdam DEL/BOM to CDG/AMS; example May-Sep 2027
+Flying Club	Air France	Delhi	DEL	Paris	CDG		economy	15000			from 15,000; off-peak lowest; taxes/fees excluded; slide: India-Paris/Amsterdam DEL/BOM to CDG/AMS; example May-Sep 2027
+Flying Club	ANA	Delhi	DEL	Tokyo Haneda	HND		business	37500			partner chart; taxes/fees excluded; slide: India-Japan DEL/BOM to HND/NRT; example 15 May 2027
+Flying Club	South African Airways	Johannesburg	JNB	Perth	PER		business	55000			slide: from 55,000 points, one way; taxes/fees not stated
+Flying Club	KLM	Mumbai	BOM	Amsterdam	AMS		economy	15000			from 15,000; off-peak lowest; taxes/fees excluded; slide: India-Paris/Amsterdam DEL/BOM to CDG/AMS; example May-Sep 2027
+Flying Club	Air France	Mumbai	BOM	Paris	CDG		economy	15000			from 15,000; off-peak lowest; taxes/fees excluded; slide: India-Paris/Amsterdam DEL/BOM to CDG/AMS; example May-Sep 2027
+Flying Club	ANA	Mumbai	BOM	Tokyo Narita	NRT		business	37500			partner chart; taxes/fees excluded; slide: India-Japan DEL/BOM to HND/NRT; example 15 May 2027
