@@ -1,0 +1,788 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F2EFE7">
+<title>FFP Sweet Spots</title>
+<link rel="stylesheet" href="fonts/font.css">
+<style>
+  :root {
+    --paper: #F2EFE7;
+    --field: #F9F7F1;
+    --ink: #1B211D;
+    --muted: #5A6057;
+    --faint: #7A7E74;
+    --line: #D8D3C6;
+    --line-strong: #ABA698;
+    --accent: #C84428;
+    --accent-ink: #A2311B;
+    --wash: rgba(200, 68, 40, .11);
+    --hover: rgba(27, 33, 29, .043);
+    --pad: 28px;
+    --max: 1160px;
+    --cols: minmax(220px, 2.1fr) minmax(108px, .85fr) minmax(128px, .95fr) 104px 84px 92px 64px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { background: var(--paper); }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Figtree", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  button, input, select { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  ::selection { background: var(--ink); color: var(--paper); }
+
+  .wrap {
+    width: 100%;
+    max-width: calc(var(--max) + 2 * var(--pad));
+    margin-inline: auto;
+    padding-inline: var(--pad);
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px; height: 1px;
+    padding: 0; margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .skip {
+    position: fixed;
+    top: 10px; left: 10px;
+    z-index: 30;
+    padding: 8px 12px;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 12px;
+    border-radius: 4px;
+    text-decoration: none;
+    transform: translateY(-200%);
+  }
+  .skip:focus { transform: none; outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* Masthead */
+  .top { border: 0; }
+  .top-inner {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 25px;
+  }
+  .brand {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 680;
+    letter-spacing: -.022em;
+    line-height: 1.1;
+  }
+  .brand-ffp { color: var(--accent-ink); font-weight: 560; margin-right: .28em; }
+  .count {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12.5px;
+    font-weight: 560;
+    letter-spacing: .005em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* Programme tabs */
+  .programmes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 22px;
+    padding-top: 17px;
+    border-bottom: 1px solid var(--line);
+  }
+  .tab {
+    margin: 0 0 -1px;
+    padding: 0 0 10px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: none;
+    color: var(--muted);
+    font-size: 12.5px;
+    font-weight: 550;
+    line-height: 1.2;
+    letter-spacing: .002em;
+    transition: color .14s ease, border-color .14s ease;
+  }
+  .tab:hover { color: var(--ink); }
+  .tab[aria-pressed="true"] {
+    color: var(--accent-ink);
+    border-bottom-color: var(--accent);
+    font-weight: 660;
+  }
+
+  /* Controls */
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 0 15px;
+  }
+  .search {
+    position: relative;
+    flex: 1 1 260px;
+    max-width: 430px;
+    min-width: 0;
+  }
+  .search svg {
+    position: absolute;
+    left: 11px;
+    top: 50%;
+    width: 15px;
+    height: 15px;
+    transform: translateY(-50%);
+    color: var(--faint);
+    pointer-events: none;
+  }
+  .search input {
+    width: 100%;
+    height: 38px;
+    padding: 0 12px 0 33px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--field);
+    font-size: 12.5px;
+    color: var(--ink);
+    transition: border-color .14s ease, box-shadow .14s ease, background-color .14s ease;
+  }
+  .search input::placeholder { color: var(--muted); opacity: 1; }
+  .search input:hover, select:hover { border-color: var(--line-strong); }
+  .search input:focus, select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--wash);
+  }
+
+  select {
+    height: 38px;
+    padding: 0 28px 0 10px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background-color: var(--field);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23636960' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--ink);
+    appearance: none;
+    -webkit-appearance: none;
+    text-overflow: ellipsis;
+    transition: border-color .14s ease, box-shadow .14s ease, background-color .14s ease;
+  }
+  #cabin { width: 122px; }
+  #from { width: 176px; }
+  #to { width: 184px; }
+  #sort { width: 136px; }
+  select.on { border-color: var(--accent); background-color: #F8EFE9; }
+  #reset {
+    margin-left: auto;
+    height: 38px;
+    padding: 0 2px;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font-size: 12.5px;
+    font-weight: 550;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 3px;
+    transition: color .14s ease, text-decoration-color .14s ease;
+  }
+  #reset:hover:not(:disabled) { color: var(--ink); text-decoration-color: currentColor; }
+  #reset[hidden] { display: none !important; }
+
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .search input:focus-visible, select:focus-visible { outline: none; }
+
+  /* Ledger */
+  .ledger {
+    border-top: 1.5px solid var(--ink);
+  }
+  .thead, .row {
+    display: grid;
+    grid-template-columns: var(--cols);
+    column-gap: 18px;
+    align-items: center;
+    padding-inline: 6px;
+  }
+  .thead {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    min-height: 38px;
+    border-bottom: 1px solid var(--line-strong);
+    background: var(--paper);
+  }
+  .th {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    color: var(--muted);
+    font-size: 11.5px;
+    font-weight: 580;
+    letter-spacing: .012em;
+    line-height: 1;
+  }
+  .th.num { justify-content: flex-end; text-align: right; }
+  .th[aria-sort] { color: var(--ink); }
+  .sort-mark {
+    color: var(--accent-ink);
+    font-size: 10px;
+    font-weight: 650;
+    line-height: 1;
+  }
+
+  .row {
+    min-height: 56px;
+    padding-block: 8px;
+    border-bottom: 1px solid var(--line);
+    transition: background-color .12s ease;
+  }
+  .row:hover { background: var(--hover); }
+  .cell { min-width: 0; }
+
+  .c-route { display: flex; flex-direction: column; gap: 2px; }
+  .codes {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 690;
+    letter-spacing: .01em;
+    line-height: 1.15;
+  }
+  .codes .arrow {
+    color: var(--faint);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1;
+    transform: translateY(-.5px);
+  }
+  .sub {
+    overflow: hidden;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.35;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .c-programme {
+    overflow: hidden;
+    font-size: 12.5px;
+    font-weight: 560;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .c-airline {
+    overflow: hidden;
+    color: var(--ink);
+    font-size: 12.5px;
+    font-weight: 450;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .c-cabin { color: var(--muted); font-size: 12.5px; white-space: nowrap; }
+  .c-space { color: var(--muted); font-size: 12.5px; white-space: nowrap; }
+  .c-points {
+    text-align: right;
+    font-size: 13.5px;
+    font-weight: 660;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .c-taxes {
+    text-align: right;
+    font-size: 12.5px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .nil { color: var(--faint); font-weight: 400; }
+  .m-meta { display: none; }
+
+  .empty {
+    margin: 0;
+    padding: 24px 6px;
+    border-bottom: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 12.5px;
+  }
+
+  @media (max-width: 1080px) {
+    .col-space { display: none; }
+    .ledger, .thead, .row { --cols: minmax(220px, 2.1fr) minmax(108px, .85fr) minmax(128px, .95fr) 104px 84px 92px; }
+  }
+  @media (max-width: 920px) {
+    .col-airline { display: none; }
+    .ledger, .thead, .row { --cols: minmax(200px, 1.7fr) minmax(104px, .85fr) 96px 80px 88px; }
+    .thead, .row { column-gap: 16px; }
+  }
+  @media (max-width: 1040px) {
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .search { grid-column: 1 / -1; max-width: none; }
+    #cabin, #from, #to, #sort, #reset { width: 100%; }
+    #reset { grid-column: 1 / -1; justify-self: start; margin-left: 0; padding: 0; }
+  }
+  @media (max-width: 700px) {
+    :root { --pad: 18px; }
+    .top-inner { padding-top: 20px; }
+    .brand { font-size: 18px; }
+    .programmes { padding-top: 14px; gap: 2px 18px; }
+    .controls { padding: 12px 0 14px; }
+    .col-programme, .col-cabin { display: none; }
+    .thead { display: none; }
+    .ledger { border-top: 1.5px solid var(--ink); }
+    .row {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas: "route points" "route taxes";
+      column-gap: 14px;
+      row-gap: 2px;
+      align-items: start;
+      min-height: 0;
+      padding: 12px 2px 11px;
+    }
+    .c-route { grid-area: route; justify-content: center; }
+    .c-points { grid-area: points; align-self: end; text-align: right; }
+    .c-taxes { grid-area: taxes; align-self: start; text-align: right; font-size: 12px; color: var(--muted); }
+    .sub { white-space: normal; }
+    .m-meta { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; line-height: 1.35; }
+    .empty { padding: 22px 2px; }
+  }
+  @media (max-width: 520px) {
+    .programmes {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: 12px;
+      row-gap: 6px;
+    }
+    .tab { justify-self: start; }
+  }
+  @media (max-width: 360px) {
+    .controls { grid-template-columns: 1fr; }
+    .search { grid-column: auto; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#awards">Skip to awards</a>
+
+<header class="top">
+  <div class="wrap top-inner">
+    <h1 class="brand"><span class="brand-ffp">FFP</span> Sweet Spots</h1>
+    <p class="count" id="count" role="status" aria-live="polite">1,582 awards</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="programmes" id="programmes" aria-label="Programme"></nav>
+
+  <div class="controls" role="search">
+    <label class="search">
+      <span class="sr-only">Search awards</span>
+      <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="4.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.3 10.3 13.6 13.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <input id="q" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+    </label>
+
+    <select id="from" aria-label="Origin">
+      <option value="">Any origin</option>
+    </select>
+
+    <select id="to" aria-label="Destination">
+      <option value="">Any destination</option>
+    </select>
+
+    <select id="cabin" aria-label="Cabin">
+      <option value="">All cabins</option>
+      <option value="business">Business</option>
+      <option value="premium economy">Premium economy</option>
+      <option value="economy">Economy</option>
+      <option value="first">First</option>
+    </select>
+
+    <select id="sort" aria-label="Sort">
+      <option value="points-asc">Lowest points</option>
+      <option value="points-desc">Highest points</option>
+      <option value="taxes-asc">Lowest taxes</option>
+      <option value="taxes-desc">Highest taxes</option>
+      <option value="route">Route A–Z</option>
+    </select>
+
+    <button id="reset" type="button" hidden>Reset</button>
+  </div>
+
+  <section id="awards" aria-label="Awards">
+    <div class="ledger" id="ledger" role="table" aria-label="Frequent flyer awards">
+      <div class="thead" role="row">
+        <div class="th col-route" role="columnheader" data-sort="route">Route<span class="sort-mark" aria-hidden="true"></span></div>
+        <div class="th col-programme" role="columnheader">Programme</div>
+        <div class="th col-airline" role="columnheader">Airline</div>
+        <div class="th col-cabin" role="columnheader">Cabin</div>
+        <div class="th col-points num" role="columnheader" data-sort="points">Points<span class="sort-mark" aria-hidden="true"></span></div>
+        <div class="th col-taxes num" role="columnheader" data-sort="taxes">Taxes<span class="sort-mark" aria-hidden="true"></span></div>
+        <div class="th col-space" role="columnheader">Space</div>
+      </div>
+      <div class="tbody" id="rows" role="rowgroup" aria-busy="true"></div>
+    </div>
+    <p class="empty" id="empty" hidden>No results</p>
+  </section>
+</main>
+
+<script>
+(() => {
+  "use strict";
+
+  const qEl = document.getElementById("q");
+  const cabinEl = document.getElementById("cabin");
+  const fromEl = document.getElementById("from");
+  const toEl = document.getElementById("to");
+  const sortEl = document.getElementById("sort");
+  const resetEl = document.getElementById("reset");
+  const programmesEl = document.getElementById("programmes");
+  const rowsEl = document.getElementById("rows");
+  const emptyEl = document.getElementById("empty");
+  const countEl = document.getElementById("count");
+
+  const nf = new Intl.NumberFormat("en-IN");
+  const cf = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 });
+  const CABIN_LABEL = {
+    "economy": "Economy",
+    "premium economy": "Premium economy",
+    "business": "Business",
+    "first": "First"
+  };
+  const SORTS = ["points-asc", "points-desc", "taxes-asc", "taxes-desc", "route"];
+  const state = { q: "", programme: "", cabin: "", from: "", to: "", sort: "points-asc" };
+  let rows = [];
+  let total = 0;
+
+  function parseTSV(text) {
+    const lines = text.split(/\r?\n/);
+    let header = null;
+    const out = [];
+    for (const line of lines) {
+      if (!line || line.charCodeAt(0) === 35) continue;
+      if (!header) {
+        header = line.split("\t");
+        continue;
+      }
+      const parts = line.split("\t");
+      if (parts.length < header.length) continue;
+      const row = {};
+      for (let i = 0; i < header.length; i++) row[header[i]] = parts[i];
+      out.push(row);
+    }
+    return out;
+  }
+
+  function textEl(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function buildRow(r) {
+    const row = textEl("div", "row");
+    row.setAttribute("role", "row");
+
+    const route = textEl("div", "cell c-route col-route");
+    route.setAttribute("role", "cell");
+    const codes = textEl("div", "codes");
+    codes.append(textEl("span", "iata", r.from_iata), textEl("span", "arrow", "→"), textEl("span", "iata", r.to_iata));
+    codes.lastElementChild.previousElementSibling.setAttribute("aria-hidden", "true");
+    const via = r.via ? (r.via.toLowerCase() === "nonstop" ? "nonstop" : "via " + r.via) : "";
+    const subText = r.from + " → " + r.to + (via ? " · " + via : "");
+    const sub = textEl("div", "sub", subText);
+    sub.title = subText;
+    const metaBits = [r.program, r.airline, CABIN_LABEL[r.cabin] || r.cabin];
+    if (r.space) metaBits.push("Space: " + r.space);
+    const meta = textEl("div", "m-meta", metaBits.join(" · "));
+    route.append(codes, sub, meta);
+
+    const programme = textEl("div", "cell c-programme col-programme", r.program);
+    programme.setAttribute("role", "cell");
+    programme.title = r.program;
+    const airline = textEl("div", "cell c-airline col-airline", r.airline);
+    airline.setAttribute("role", "cell");
+    airline.title = r.airline;
+    const cabin = textEl("div", "cell c-cabin col-cabin", CABIN_LABEL[r.cabin] || r.cabin);
+    cabin.setAttribute("role", "cell");
+
+    const points = textEl("div", "cell c-points col-points", nf.format(r.pointsN));
+    points.setAttribute("role", "cell");
+    const taxes = textEl("div", "cell c-taxes col-taxes");
+    taxes.setAttribute("role", "cell");
+    if (r.taxesN === null) taxes.append(textEl("span", "nil", "—"));
+    else taxes.textContent = cf.format(r.taxesN);
+
+    const space = textEl("div", "cell c-space col-space");
+    space.setAttribute("role", "cell");
+    if (r.space) space.textContent = r.space;
+    else space.append(textEl("span", "nil", "—"));
+
+    row.append(route, programme, airline, cabin, points, taxes, space);
+    return row;
+  }
+
+  function fillSelect(sel, placeholder, codeKey, nameKey) {
+    const names = new Map();
+    for (const r of rows) {
+      if (!names.has(r[codeKey])) names.set(r[codeKey], r[nameKey]);
+    }
+    const options = [...names].map(([code, name]) => ({ code, name }))
+      .sort((a, b) => a.name.localeCompare(b.name) || a.code.localeCompare(b.code));
+    const frag = document.createDocumentFragment();
+    for (const o of options) {
+      const opt = document.createElement("option");
+      opt.value = o.code;
+      opt.textContent = o.name + " · " + o.code;
+      frag.append(opt);
+    }
+    sel.append(frag);
+  }
+
+  function addTab(value, label) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "tab";
+    b.dataset.programme = value;
+    b.textContent = label;
+    b.setAttribute("aria-pressed", "false");
+    programmesEl.append(b);
+  }
+
+  function readInitialState(programs) {
+    const p = new URLSearchParams(location.search);
+    const q = p.get("q");
+    if (q) state.q = q;
+    const program = p.get("programme") || "";
+    if (programs.includes(program)) state.programme = program;
+    const cabin = p.get("cabin") || "";
+    if (Object.prototype.hasOwnProperty.call(CABIN_LABEL, cabin)) state.cabin = cabin;
+    const from = p.get("from") || "";
+    if ([...fromEl.options].some(o => o.value === from)) state.from = from;
+    const to = p.get("to") || "";
+    if ([...toEl.options].some(o => o.value === to)) state.to = to;
+    const sort = p.get("sort") || "";
+    if (SORTS.includes(sort)) state.sort = sort;
+  }
+
+  function syncControls() {
+    qEl.value = state.q;
+    cabinEl.value = state.cabin;
+    fromEl.value = state.from;
+    toEl.value = state.to;
+    sortEl.value = state.sort;
+    cabinEl.classList.toggle("on", !!state.cabin);
+    fromEl.classList.toggle("on", !!state.from);
+    toEl.classList.toggle("on", !!state.to);
+    sortEl.classList.toggle("on", state.sort !== "points-asc");
+    for (const b of programmesEl.querySelectorAll(".tab")) {
+      b.setAttribute("aria-pressed", b.dataset.programme === state.programme ? "true" : "false");
+    }
+  }
+
+  function writeURL() {
+    const p = new URLSearchParams();
+    if (state.q) p.set("q", state.q);
+    if (state.programme) p.set("programme", state.programme);
+    if (state.cabin) p.set("cabin", state.cabin);
+    if (state.from) p.set("from", state.from);
+    if (state.to) p.set("to", state.to);
+    if (state.sort !== "points-asc") p.set("sort", state.sort);
+    const query = p.toString();
+    const url = location.pathname + (query ? "?" + query : "") + location.hash;
+    try { history.replaceState(null, "", url); } catch (_) {}
+  }
+
+  function tieBreak(a, b) {
+    return a.program.localeCompare(b.program)
+      || a.from.localeCompare(b.from)
+      || a.to.localeCompare(b.to)
+      || a.cabin.localeCompare(b.cabin)
+      || a.airline.localeCompare(b.airline);
+  }
+
+  function compare(a, b) {
+    if (state.sort === "route") {
+      return a.from.localeCompare(b.from) || a.to.localeCompare(b.to) || a.cabin.localeCompare(b.cabin) || a.pointsN - b.pointsN || a.program.localeCompare(b.program);
+    }
+    if (state.sort === "points-desc") {
+      return (b.pointsN - a.pointsN) || tieBreak(a, b);
+    }
+    if (state.sort === "taxes-asc" || state.sort === "taxes-desc") {
+      if (a.taxesN === null && b.taxesN === null) return tieBreak(a, b);
+      if (a.taxesN === null) return 1;
+      if (b.taxesN === null) return -1;
+      const diff = state.sort === "taxes-asc" ? a.taxesN - b.taxesN : b.taxesN - a.taxesN;
+      return diff || tieBreak(a, b);
+    }
+    return (a.pointsN - b.pointsN) || tieBreak(a, b);
+  }
+
+  function updateSortMarks() {
+    const map = {
+      "points-asc": ["points", "ascending", "↑"],
+      "points-desc": ["points", "descending", "↓"],
+      "taxes-asc": ["taxes", "ascending", "↑"],
+      "taxes-desc": ["taxes", "descending", "↓"],
+      "route": ["route", "ascending", "↑"]
+    };
+    const [col, dir, glyph] = map[state.sort] || map["points-asc"];
+    for (const th of document.querySelectorAll(".th[data-sort]")) {
+      const mark = th.querySelector(".sort-mark");
+      if (th.dataset.sort === col) {
+        th.setAttribute("aria-sort", dir);
+        if (mark) mark.textContent = glyph;
+      } else {
+        th.removeAttribute("aria-sort");
+        if (mark) mark.textContent = "";
+      }
+    }
+  }
+
+  function render() {
+    if (!rows.length) return;
+
+    const tokens = state.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const filtered = rows.filter(r => {
+      if (state.programme && r.program !== state.programme) return false;
+      if (state.cabin && r.cabin !== state.cabin) return false;
+      if (state.from && r.from_iata !== state.from) return false;
+      if (state.to && r.to_iata !== state.to) return false;
+      if (tokens.length && !tokens.every(t => r.hay.includes(t))) return false;
+      return true;
+    });
+
+    filtered.sort(compare);
+    rowsEl.replaceChildren(...filtered.map(r => r.el));
+    emptyEl.hidden = filtered.length !== 0;
+
+    countEl.textContent = nf.format(filtered.length) + (filtered.length === total ? "" : " of " + nf.format(total)) + " awards";
+    updateSortMarks();
+
+    const dirty = !!(state.q || state.programme || state.cabin || state.from || state.to || state.sort !== "points-asc");
+    resetEl.hidden = !dirty;
+
+    for (const b of programmesEl.querySelectorAll(".tab")) {
+      b.setAttribute("aria-pressed", b.dataset.programme === state.programme ? "true" : "false");
+    }
+  }
+
+  function apply() {
+    writeURL();
+    render();
+  }
+
+  function init(rawRows) {
+    total = rawRows.length;
+    rows = rawRows.map(r => {
+      const pointsN = Number(r.points);
+      const taxesN = r.taxes_inr === "" ? null : Number(r.taxes_inr);
+      const item = { ...r, pointsN, taxesN };
+      item.hay = [
+        r.program, r.airline, r.from, r.from_iata, r.to, r.to_iata,
+        r.via, r.cabin, CABIN_LABEL[r.cabin] || r.cabin, r.space,
+        nf.format(pointsN), taxesN === null ? "" : cf.format(taxesN)
+      ].join(" ").toLowerCase();
+      return item;
+    });
+
+    const programs = [...new Set(rows.map(r => r.program))].sort((a, b) => a.localeCompare(b));
+    addTab("", "All");
+    for (const p of programs) addTab(p, p);
+    fillSelect(fromEl, "Any origin", "from_iata", "from");
+    fillSelect(toEl, "Any destination", "to_iata", "to");
+
+    for (const r of rows) r.el = buildRow(r);
+
+    readInitialState(programs);
+    syncControls();
+
+    qEl.addEventListener("input", () => { state.q = qEl.value; apply(); });
+    cabinEl.addEventListener("change", () => { state.cabin = cabinEl.value; syncControls(); apply(); });
+    fromEl.addEventListener("change", () => { state.from = fromEl.value; syncControls(); apply(); });
+    toEl.addEventListener("change", () => { state.to = toEl.value; syncControls(); apply(); });
+    sortEl.addEventListener("change", () => { state.sort = sortEl.value; syncControls(); apply(); });
+
+    programmesEl.addEventListener("click", e => {
+      const b = e.target.closest(".tab");
+      if (!b) return;
+      state.programme = b.dataset.programme || "";
+      syncControls();
+      apply();
+    });
+
+    resetEl.addEventListener("click", () => {
+      state.q = ""; state.programme = ""; state.cabin = ""; state.from = ""; state.to = ""; state.sort = "points-asc";
+      syncControls();
+      apply();
+      qEl.focus();
+    });
+
+    qEl.addEventListener("keydown", e => {
+      if (e.key === "Escape" && qEl.value) {
+        e.preventDefault();
+        qEl.value = "";
+        state.q = "";
+        apply();
+      }
+    });
+
+    document.addEventListener("keydown", e => {
+      if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey) return;
+      const t = e.target;
+      if (t && (t.tagName === "INPUT" || t.tagName === "SELECT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+      e.preventDefault();
+      qEl.focus();
+      qEl.select();
+    });
+
+    rowsEl.setAttribute("aria-busy", "false");
+    render();
+  }
+
+  fetch("ffp-sweet-spots.tsv", { cache: "no-cache" })
+    .then(res => {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.text();
+    })
+    .then(text => init(parseTSV(text)))
+    .catch(err => {
+      console.error(err);
+      rowsEl.setAttribute("aria-busy", "false");
+      countEl.textContent = "—";
+      emptyEl.hidden = false;
+      emptyEl.textContent = "Unavailable";
+    });
+})();
+</script>
+</body>
+</html>
