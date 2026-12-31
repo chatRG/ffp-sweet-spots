@@ -6,6 +6,10 @@
 # Flying Club intra-Europe rows pulled 2026-12-19: https://x.com/PointsPro/status/2095143958297133065 (Ashwin @PointsPro, 2026-09-02; Air France/KLM booked with Virgin Points; screenshot)
 # Flying Club partner playbook rows pulled 2026-12-30: https://x.com/Kanna_Twister/status/2137927305850986875 (Arun Kanna @Kanna_Twister, 2026-12-29; 12-slide Virgin Atlantic Flying Club redemption playbook, points checked Dec 2026; partner-chart values, taxes/fees excluded)
 # Miles & More rows pulled 2026-12-19: https://x.com/cards_wizard/status/2129449262551580968 (Harshit Bohra @cards_wizard, 2026-12-06; 8 infographic images + thread text; live miles-and-more.com searches, Jan-Apr 2027 dates)
+# Flying Club partner transfer rows pulled 2026-12-30: https://x.com/CCMiles2Go/status/2116550363184828616 (Miles2Go @CCMiles2Go, 2026-10-31; Amex MR transfer examples; rupee taxes as quoted)
+# Asia Miles rows pulled 2026-12-30: https://x.com/CCMiles2Go/status/2116550363184828616 (Miles2Go @CCMiles2Go, 2026-10-31; Amex MR 2:1; origin not stated where noted, recorded as Delhi)
+# Qatar Avios rows pulled 2026-12-30: https://x.com/CCMiles2Go/status/2116550363184828616 (Miles2Go @CCMiles2Go, 2026-10-31; Amex MR 2:1; Qsuite; origin not stated where noted, recorded as Delhi)
+# British Airways Avios rows pulled 2026-12-30: https://x.com/CCMiles2Go/status/2116550363184828616 (Miles2Go @CCMiles2Go, 2026-10-31; Amex MR 2:1; cabin not labelled, recorded as economy)
 # one row per route+cabin · points = programme points per person, one way · taxes_inr = taxes in rupees per person, one way (blank = source lists no amount)
 # from_iata/to_iata = airport codes · via = nonstop, connection city, or blank when the source does not say · cabin = economy | premium economy | business | first (first = Singapore Airlines Suites)
 # space = how often an award seat was open across a year of searches: Wide (most days) > Regular (most weeks) > Some (a handful of dates a month) > Thin (few dates a year); blank = no data
@@ -1597,3 +1601,14 @@ Flying Club	South African Airways	Johannesburg	JNB	Perth	PER		business	55000			s
 Flying Club	KLM	Mumbai	BOM	Amsterdam	AMS		economy	15000			from 15,000; off-peak lowest; taxes/fees excluded; slide: India-Paris/Amsterdam DEL/BOM to CDG/AMS; example May-Sep 2027
 Flying Club	Air France	Mumbai	BOM	Paris	CDG		economy	15000			from 15,000; off-peak lowest; taxes/fees excluded; slide: India-Paris/Amsterdam DEL/BOM to CDG/AMS; example May-Sep 2027
 Flying Club	ANA	Mumbai	BOM	Tokyo Narita	NRT		business	37500			partner chart; taxes/fees excluded; slide: India-Japan DEL/BOM to HND/NRT; example 15 May 2027
+Flying Club	Virgin Atlantic	Delhi	DEL	London	LHR		business	23000	39800		thread: DEL to LHR Upper Class; Amex 28,750 MR; cash fare from ~₹1.7L
+Flying Club	Virgin Atlantic	Delhi	DEL	London	LHR		economy	6000	8800		thread: 6,000 Virgin Points; origin not stated, recorded as Delhi like the London business example
+Flying Club	Air France	Delhi	DEL	Paris	CDG		business	61000	25800		thread: Paris or Amsterdam business; origin not stated, recorded as Delhi; Amex 76,250 MR
+Flying Club	KLM	Delhi	DEL	Amsterdam	AMS		business	61000	25800		thread: Paris or Amsterdam business; origin not stated, recorded as Delhi; Amex 76,250 MR
+Asia Miles	Cathay Pacific	Delhi	DEL	Hong Kong	HKG		business	33000	11300		origin not stated, recorded as Delhi; Amex 66,000 MR
+Asia Miles	Cathay Pacific	Delhi	DEL	Hong Kong	HKG		economy	13000	10100		origin not stated, recorded as Delhi; Amex 26,000 MR
+Qatar Avios	Qatar Airways	Delhi	DEL	Doha	DOH		business	26000	6600		Qsuite; origin not stated, recorded as Delhi; Amex 52,000 MR
+Qatar Avios	Qatar Airways	Delhi	DEL	Doha	DOH		economy	13000			origin not stated, recorded as Delhi; Amex 26,000 MR; taxes not stated
+British Airways Avios	Finnair	Delhi	DEL	Helsinki	HEL	nonstop	economy	20750	2000		thread: nonstop Delhi-Helsinki on Finnair metal; cabin not labelled, recorded as economy
+Flying Club	ANA	Delhi	DEL	Tokyo Haneda	HND		economy	22500			partner chart; Japan-India band; taxes/fees excluded
+Flying Club	ANA	Mumbai	BOM	Tokyo Narita	NRT		economy	22500			partner chart; Japan-India band; taxes/fees excluded

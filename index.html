@@ -159,7 +159,7 @@
     align-items: start;
     width: 100%;
     max-width: 420px;
-    margin: max(18px, calc(50svh - 184px)) auto 0;
+    margin: max(18px, calc(50svh - 223px)) auto 0;
     transition: margin-top .58s cubic-bezier(.22, .85, .24, 1), margin-bottom .58s cubic-bezier(.22, .85, .24, 1);
   }
   body.has-results .controls { margin-top: 10px; margin-bottom: 14px; }
@@ -327,11 +327,11 @@
   /* Small tablet */
   @media (min-width: 640px) {
     .controls {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       column-gap: 12px;
       row-gap: 14px;
-      max-width: 840px;
-      margin-top: max(18px, calc(50svh - 102px));
+      max-width: 560px;
+      margin-top: max(18px, calc(50svh - 140px));
     }
     select { height: 42px; padding: 0 28px 0 11px; background-position: right 10px center; font-size: 15px; }
     .search-btn {
@@ -347,7 +347,7 @@
   /* Table, 5 columns */
   @media (min-width: 700px) {
     :root { --pad: 28px; }
-    .controls { margin-top: max(18px, calc(50svh - 115px)); }
+    .controls { margin-top: max(18px, calc(50svh - 153px)); }
     .top-inner { padding-block: 15px 14px; }
     .tagline { font-size: 24px; white-space: nowrap; }
     .ledger, .thead, .row { --cols: minmax(180px, 1.7fr) minmax(100px, .85fr) 90px 76px; }
@@ -377,6 +377,15 @@
     .sub { white-space: nowrap; }
     .m-meta { display: none; }
     .empty { padding: 24px 6px; }
+  }
+
+  /* Four filters in one row */
+  @media (min-width: 900px) {
+    .controls {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      max-width: 920px;
+      margin-top: max(18px, calc(50svh - 115px));
+    }
   }
 
   /* 6 columns */
@@ -443,6 +452,12 @@
         <option value="">Any region</option>
       </select>
     </label>
+    <label class="field">
+      <span>Cabin</span>
+      <select id="cabin">
+        <option value="">All</option>
+      </select>
+    </label>
     <button class="search-btn" id="search" type="button">Search</button>
   </div>
 
@@ -463,7 +478,7 @@
 </main>
 
 <footer class="wrap foot">
-  <p class="count" id="count" role="status" aria-live="polite">1,582 awards</p>
+  <p class="count" id="count" role="status" aria-live="polite">1,593 awards</p>
 </footer>
 
 <script>
@@ -474,6 +489,7 @@
   const programmeEl = document.getElementById("programme");
   const fromEl = document.getElementById("from");
   const toEl = document.getElementById("to");
+  const cabinEl = document.getElementById("cabin");
   const awardsEl = document.getElementById("awards");
   const rowsEl = document.getElementById("rows");
   const emptyEl = document.getElementById("empty");
@@ -486,10 +502,11 @@
     "business": "Business",
     "first": "First"
   };
+  const CABINS = ["economy", "premium economy", "business", "first"];
   const REGIONS = ["North America", "Europe", "Asia", "South America", "Africa", "Oceania"];
   const REGION_GROUPS = {
     "North America": ["EWR", "JFK", "ORD", "SEA", "SFO", "YVR", "YYZ"],
-    "Europe": ["AMS", "ATH", "BCN", "BHX", "CDG", "CPH", "FCO", "FRA", "IST", "KEF", "LGW", "LHR", "MAD", "MUC", "MXP", "VIE", "WAW", "ZRH"],
+    "Europe": ["AMS", "ATH", "BCN", "BHX", "CDG", "CPH", "FCO", "FRA", "HEL", "IST", "KEF", "LGW", "LHR", "MAD", "MUC", "MXP", "VIE", "WAW", "ZRH"],
     "Asia": ["AAN", "AMD", "ATQ", "AUH", "AYJ", "BAH", "BBI", "BDQ", "BHJ", "BHO", "BKK", "BLR", "BOM", "CCJ", "CCU", "CGK", "CJB", "CMB", "CNN", "COK", "DAC", "DED", "DEL", "DIB", "DMM", "DMU", "DOH", "DPS", "DXB", "GAU", "GOI", "GOX", "GWL", "HAN", "HJR", "HKG", "HKT", "HND", "HSR", "HWR", "HYD", "ICN", "IDR", "IMF", "ITM", "IXA", "IXB", "IXC", "IXE", "IXJ", "IXL", "IXM", "IXR", "IXU", "IXZ", "JAI", "JDH", "JED", "JGA", "JSA", "KTM", "KUL", "KWI", "LKO", "MAA", "MCT", "MLE", "MNL", "NAG", "NMI", "NRT", "PAT", "PEK", "PNQ", "PVG", "RGN", "RKT", "RPR", "RUH", "SGN", "SHJ", "SIN", "SLL", "STV", "SXR", "TIR", "TRV", "TRZ", "UDR", "UKB", "VGA", "VNS", "VTZ"],
     "South America": [],
     "Africa": ["ADD", "JNB", "MRU", "NBO"],
@@ -498,7 +515,7 @@
   const REGION_BY_IATA = {};
   for (const region of REGIONS) for (const code of REGION_GROUPS[region]) REGION_BY_IATA[code] = region;
 
-  const state = { programme: "", from: "", to: "" };
+  const state = { programme: "", from: "", to: "", cabin: "" };
   const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
   let rows = [];
   let total = 0;
@@ -580,6 +597,8 @@
     if (REGIONS.includes(from)) { state.from = from; searched = true; }
     const to = p.get("to") || "";
     if (REGIONS.includes(to)) { state.to = to; searched = true; }
+    const cabin = p.get("cabin") || "";
+    if (CABINS.includes(cabin)) { state.cabin = cabin; searched = true; }
     return searched;
   }
 
@@ -587,9 +606,11 @@
     programmeEl.value = state.programme;
     fromEl.value = state.from;
     toEl.value = state.to;
+    cabinEl.value = state.cabin;
     programmeEl.classList.toggle("on", !!state.programme);
     fromEl.classList.toggle("on", !!state.from);
     toEl.classList.toggle("on", !!state.to);
+    cabinEl.classList.toggle("on", !!state.cabin);
   }
 
   function writeURL() {
@@ -597,6 +618,7 @@
     if (state.programme) p.set("programme", state.programme);
     if (state.from) p.set("from", state.from);
     if (state.to) p.set("to", state.to);
+    if (state.cabin) p.set("cabin", state.cabin);
     const query = p.toString();
     const url = location.pathname + (query ? "?" + query : "") + location.hash;
     try { history.replaceState(null, "", url); } catch (_) {}
@@ -631,6 +653,7 @@
       if (state.programme && r.program !== state.programme) return false;
       if (state.from && r.fromRegion !== state.from) return false;
       if (state.to && r.toRegion !== state.to) return false;
+      if (state.cabin && r.cabin !== state.cabin) return false;
       return true;
     });
 
@@ -673,6 +696,12 @@
       opt.textContent = p;
       programmeEl.append(opt);
     }
+    for (const cabin of CABINS) {
+      const opt = document.createElement("option");
+      opt.value = cabin;
+      opt.textContent = CABIN_LABEL[cabin];
+      cabinEl.append(opt);
+    }
     for (const sel of [fromEl, toEl]) {
       const frag = document.createDocumentFragment();
       for (const region of REGIONS) {
@@ -697,6 +726,7 @@
     programmeEl.addEventListener("change", () => { state.programme = programmeEl.value; syncControls(); });
     fromEl.addEventListener("change", () => { state.from = fromEl.value; syncControls(); });
     toEl.addEventListener("change", () => { state.to = toEl.value; syncControls(); });
+    cabinEl.addEventListener("change", () => { state.cabin = cabinEl.value; syncControls(); });
 
     rowsEl.setAttribute("aria-busy", "false");
     render(false);
